@@ -1,6 +1,6 @@
-# Supuestos y pendientes (v0.2)
+# Supuestos y pendientes
 
-Estado al 2026-11-11. El detalle de cada verificación está en [verificacion_reglas.md](verificacion_reglas.md)
+Estado al 2026-11-24 (cierre hacia v1.0). El detalle de cada verificación está en [verificacion_reglas.md](verificacion_reglas.md)
 y las decisiones en [decisiones.md](decisiones.md).
 
 ## Supuestos de v0.1
@@ -11,9 +11,9 @@ y las decisiones en [decisiones.md](decisiones.md).
 | S2 | Horas extra = minutos que superan la jornada semanal, en orden cronológico (semana lunes–domingo) | por verificar | |
 | S3 | Recargo dominical/festivo se suma al nocturno o a la extra | parcialmente verificado | Los recargos del art. 168 se excluyen entre sí (verificado); la suma con el dominical sigue como supuesto |
 | S4 | El recargo dominical cambia el 1 de julio | **verificado** | Ley 2466, art. 14 |
-| S5 | SMMLV 2026 = $1.750.905; auxilio = $249.095 | por verificar | Decretos 1469 y 1470 de 2025 y 0159 de 2026 no leídos |
-| S6 | Festivo de la Virgen de Chiquinquirá incluido | por verificar | Se puede apagar en el YAML |
-| S7 | Exoneración de salud, ICBF y SENA para devengados < 10 SMMLV | por verificar | Concepto DIAN leído; el artículo no |
+| S5 | SMMLV 2026 = $1.750.905; auxilio = $249.095 | **verificado** | Decretos 1469 y 1470 de 2025 leídos en copia del Diario Oficial (Rama Judicial) el 2026-11-24 |
+| S6 | Festivo de la Virgen de Chiquinquirá incluido | **verificado** | Ley 2578 de 2026 (Senado). Hay una demanda en estudio; se apaga con `valor: false` |
+| S7 | Exoneración de salud, ICBF y SENA para devengados < 10 SMMLV | **verificado** | ET art. 114-1 leído en el Senado (2026-11-16) |
 | S8 | Tope de horas extra | **verificado** | 2 h diarias y 12 h semanales; seguridad y salud exceptuados |
 
 ## Supuestos nuevos (v0.2)
@@ -24,7 +24,7 @@ y las decisiones en [decisiones.md](decisiones.md).
 | S10 | Los festivos que no caen en domingo también generan compensatorio en el caso habitual | YAML `compensatorio_incluye_festivos` |
 | S11 | Un compensatorio vale un día de salario = salario mensual / 30 | `compensatorio.py` |
 | S12 | El compensatorio no otorgado se cuenta como pasivo de un día de salario | `compensatorio.py` |
-| S12b | En la cotización por semanas, la ARL se liquida sobre 1 SMMLV | YAML `cotizacion_por_semanas.arl_base` |
+| S12b | ~~En la cotización por semanas, la ARL se liquida sobre 1 SMMLV~~ **Verificado**: Decreto 2616 de 2013, art. 5 (2026-11-24) | YAML `cotizacion_por_semanas.arl_base` |
 | S13 | Tiempo parcial con 30 días laborados o salario ≥ 1 SMMLV: IBC mensual mínimo de 1 SMMLV | `tiempo_parcial.py` |
 | S14 | En la cotización por semanas, ICBF y SENA (si no hay exoneración) se liquidan sobre la nómina real | `tiempo_parcial.py` |
 | S15 | Sin lista de compensatorios, se infiere que el primer día laborable libre de la semana siguiente lo es | `compensatorio.py` |

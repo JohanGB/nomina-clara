@@ -10,7 +10,9 @@ Un commit por tarea (sin push). Última actualización: 2026-11-24.
   - [x] `pytest -q` en Windows (PowerShell, Python 3.11.9): 72 de 72 pasan; los 3 ejemplos corren con `PYTHONIOENCODING=cp1252`
   - [x] Corregir: la hora extra se pagaba solo con su recargo, sin la hora ordinaria (ver decisiones.md, C11); 74 pruebas
   - [x] Mensaje único al autor con las decisiones abiertas, cada una con propuesta, porqué y ejemplo numérico (A1–A7 en decisiones.md; enviado el 2026-11-24, sin respuesta aún)
-- [ ] **1. Reglas `por_verificar`** → fuente primaria con URL, fecha y cita; reporte X de Y
+- [x] **1. Reglas `por_verificar`** → **43 de 48** verificadas (eran 39 de 48). Quedan 5, con motivo en
+  `verificacion_reglas.md` (2 convenciones, 2 decisiones del autor, 1 histórica). Decreto 2616 leído: resuelve A6.
+  `verificacion_reglas.md` se genera desde el YAML (`python -m nomina_clara.tabla_reglas`) y una prueba vigila que coincidan.
 - [ ] **2. Doméstico, aprendices y salario integral** (reglas versionadas + pruebas por propiedades)
 - [ ] **3. Optimizador de turnos** (PuLP + CBC; verificado con el motor; fuerza bruta en un caso pequeño; tiempo de cómputo)
 - [ ] **4. Lectura de cuadros de turnos** (plantilla Excel/CSV, lector tolerante; OCR solo si sobra tiempo)

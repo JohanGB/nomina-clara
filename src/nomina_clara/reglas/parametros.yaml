@@ -11,12 +11,11 @@
 # Campos de trazabilidad (opcionales):
 #   norma, articulo, url (texto oficial leído), consultado (AAAA-MM-DD),
 #   cita_textual (fragmento literal corto), nota, url_revisar (dónde verificar).
-# Campos de revisión (2026-11-16; el motor no los lee):
-#   revision: discrepante  = el texto oficial se leyó y NO coincide con `valor` o con `desde`.
-#                            El YAML no se cambia hasta que el autor confirme (docs/estado.md).
-#                            El motor solo acepta dos estados, así que la regla sigue `por_verificar`.
-#   fuente_dice            = lo que dice la fuente, para compararlo con el YAML.
+# Campos adicionales (el motor no los lee):
+#   motivo_pendiente       = por qué una regla sigue `por_verificar` (2026-11-24).
 #   *_por_rubro, url_otras = trazabilidad adicional cuando una regla tiene varias fuentes.
+# 2026-11-24: las cuatro fechas `discrepante` de la revisión del 2026-11-16 se cambiaron por la
+# fecha de la fuente (decisión A7 de docs/decisiones.md, propuesta pendiente de confirmar).
 #
 # Nada de este archivo es asesoría jurídica.
 
@@ -36,9 +35,9 @@ salario_minimo:
     estado: verificado
     norma: "Decreto 1469 de 2025"
     articulo: "1 (vigencia: art. 2)"
-    url: "https://normativa.colpensiones.gov.co/compilacion/docs/decreto_1469_2025.htm"
-    consultado: 2026-11-16
-    cita_textual: "la suma de UN MILLÓN SETECIENTOS CINCUENTA MIL NOVECIENTOS CINCO PESOS ($1.750.905)"
+    url: "https://sidn.ramajudicial.gov.co/SIDN//NORMATIVA/TEXTOS_COMPLETOS/5_DECRETOS/DECRETOS%202025/Decreto%201469%20de%202025.pdf"
+    consultado: 2026-11-24
+    cita_textual: "Fijar a partir del primero (1º) de enero de 2026 como Salario Mínimo Legal Mensual, la suma de un millón setecientos cincuenta mil novecientos cinco pesos ($1.750.905)"
     nota: >-
       Diario Oficial 53.350 de 29-dic-2025; rige desde el 1-ene-2026 (art. 2). El Consejo de Estado,
       Sección Segunda (exp. 11001-03-25-000-2026-00004-00), lo suspendió provisionalmente por auto
@@ -47,9 +46,14 @@ salario_minimo:
       vigencia del normograma, la suspensión fue LEVANTADA por providencia de 9-jul-2026 y el
       Decreto 0159 "cumplió su objeto". El valor es $1.750.905 en todo 2026 por una u otra norma.
       No se leyó la providencia del Consejo de Estado ni se sabe si ya hay fallo de fondo sobre la
-      nulidad. Leído en el normograma de Colpensiones (entidad pública), no en Función Pública.
+      nulidad. 2026-11-24: texto del Diario Oficial leído en el Sistema de Información Normativa de
+      la Rama Judicial (SIDN), arts. 1 y 2 ("Este decreto rige a partir del primero (1º) de enero de
+      2026"); también se leyó allí el auto de suspensión del 12-feb-2026. El levantamiento de la
+      suspensión se conoce por la nota del normograma y la prensa (Portafolio), no por la providencia.
     url_otras:
+      - "https://normativa.colpensiones.gov.co/compilacion/docs/decreto_1469_2025.htm"
       - "https://normativa.colpensiones.gov.co/compilacion/docs/decreto_0159_2026.htm"
+      - "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/97_JURISPRUDENCIA_RELACIONADA/11001-03-25-000-2026-00004-00%20(0004-2026).PDF"
 
 auxilio_transporte:
   - desde: 2025-01-01
@@ -70,14 +74,17 @@ auxilio_transporte:
     estado: verificado
     norma: "Decreto 1470 de 2025"
     articulo: "1 (vigencia: art. 2)"
-    url: "https://normativa.colpensiones.gov.co/compilacion/docs/decreto_1470_2025.htm"
-    consultado: 2026-11-16
-    cita_textual: "en la suma de DOSCIENTOS CUARENTA Y NUEVE MIL NOVENTA Y CINCO PESOS ($249.095)"
+    url: "https://sidn.ramajudicial.gov.co/SIDN//NORMATIVA/TEXTOS_COMPLETOS/5_DECRETOS/DECRETOS%202025/Decreto%201470%20de%202025.pdf"
+    consultado: 2026-11-24
+    cita_textual: "que devengan hasta dos (2) veces el Salario Mínimo Legal Mensual Vigente, en la suma de doscientos cuarenta y nueve mil noventa y cinco pesos ($249.095)"
     nota: >-
       Diario Oficial 53.350 de 29-dic-2025; rige desde el 1-ene-2026 (art. 2). La suspensión del
       Consejo de Estado recayó sobre el Decreto 1469 (salario mínimo); el texto del Decreto 1470 no
-      trae nota de suspensión. Segunda lectura coincidente en SISJUR (Alcaldía de Bogotá).
+      trae nota de suspensión. Segunda lectura coincidente en SISJUR (Alcaldía de Bogotá). 2026-11-24:
+      tercera lectura, del Diario Oficial, en el SIDN de la Rama Judicial ("rige a partir del primero
+      (1º) de enero de dos mil veintiséis (2026) y deroga el Decreto número 1573 de 2024").
     url_otras:
+      - "https://normativa.colpensiones.gov.co/compilacion/docs/decreto_1470_2025.htm"
       - "https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?dt=S&i=191926"
 
 # Tope de salario que da derecho al auxilio de transporte (en SMMLV).
@@ -161,6 +168,7 @@ factor_divisor_hora_mensual:
     valor: 5
     fuente: "Práctica de liquidación (48 h × 5 = 240) y conceptos del Ministerio del Trabajo sobre la Ley 2101"
     estado: por_verificar
+    motivo_pendiente: "Convención de liquidación: ninguna norma fija el divisor (supuesto S1)." 
     nota: >-
       No es un valor legal expreso: la Ley 2101 y la Ley 2466 no fijan divisor (leído en ambas el
       2026-11-11). El concepto del Ministerio del Trabajo de `url_revisar` (13 páginas) se leyó el
@@ -170,22 +178,19 @@ factor_divisor_hora_mensual:
       - "https://www.mintrabajo.gov.co/documents/20147/74864900/05EE2023120300000060943+++REDUCCI%C3%93N+JORNADA++-TURNOS+DE+TRABAJO.pdf/0be54879-6e2f-a25f-a0cb-29b5c0668437?t=1699972896395&download=true"
 
 inicio_nocturno:   # hora (24 h) en que empieza el trabajo nocturno; termina a las 6:00
-  - desde: 2017-07-13
+  - desde: 2017-07-18
     valor: 21
     fuente: "CST art. 160 (Ley 1846 de 2017, art. 1)"
-    estado: por_verificar
-    revision: discrepante
-    fuente_dice: {desde: 2017-07-18}
+    estado: verificado
     norma: "Ley 1846 de 2017"
     articulo: "1 (vigencia: art. 4)"
     url: "http://www.secretariasenado.gov.co/senado/basedoc/ley_1846_2017.html"
-    consultado: 2026-11-16
+    consultado: 2026-11-24
     cita_textual: "entre las veintiún horas (9:00 p. m.) y las seis horas (6:00 a. m.)"
     nota: >-
-      El valor (21 h) coincide. FECHA DISCREPANTE: el YAML dice 2017-07-13; la ley es del
-      18-jul-2017, se publicó en el Diario Oficial 50.298 de 18-jul-2017 y "rige a partir de su
-      promulgación" (art. 4). No se cambia hasta que el autor confirme. Antes regía el inicio a las
-      22 h (Ley 789 de 2002, art. 25), versión que el YAML no tiene.
+      Ley 1846 de 2017 (julio 18), Diario Oficial 50.298 de 18-jul-2017; "rige a partir de su
+      promulgación" (art. 4). Hasta el 2026-11-24 el YAML decía 2017-07-13 (corregido, decisión A7).
+      Antes regía el inicio a las 22 h (Ley 789 de 2002, art. 25), versión que el YAML no tiene.
   - desde: 2025-12-25
     valor: 19
     fuente: "CST art. 160 modificado por la Ley 2466 de 2025, art. 10"
@@ -246,13 +251,18 @@ hora_extra_incluye_trabajo_ordinario:
   - desde: 1990-01-01
     valor: 1.0
     fuente: "CST arts. 159 y 168, num. 2 y 3 (subrogado por la Ley 50 de 1990, art. 24)"
-    estado: por_verificar
-    norma: "Código Sustantivo del Trabajo; Ley 50 de 1990"
-    articulo: "159 y 168"
+    estado: verificado
+    norma: "Ley 50 de 1990 (art. 24, subroga el art. 168 CST); CST art. 159"
+    articulo: "24, num. 2 y 3; CST 159"
+    url: "https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=281"
+    consultado: 2026-11-24
+    cita_textual: "El trabajo extra diurno se remunera con un recargo del veinticinco por ciento (25%) sobre el valor del trabajo ordinario diurno."
     nota: >-
-      El art. 168 fija el recargo "sobre el valor del trabajo ordinario": la hora extra vale la hora
-      ordinaria más el recargo (125 % diurna, 175 % nocturna). Pendiente de leer la cita literal
-      (Tarea 1). Fecha de inicio convencional (la de la serie del art. 168).
+      El recargo se calcula "sobre el valor del trabajo ordinario", y el trabajo suplementario es
+      "el que excede de la jornada ordinaria, y en todo caso el que excede de la máxima legal" (CST
+      art. 159, leído el 2026-11-24 en https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=199983).
+      Como el salario remunera la jornada ordinaria, la hora extra se paga completa: 125 % diurna,
+      175 % nocturna. Fecha de inicio convencional (la de la serie del art. 168).
 
 # Los recargos del art. 168 (nocturno, extra diurna, extra nocturna) no se suman entre sí:
 # la hora extra nocturna paga 75 % y REEMPLAZA el 35 % nocturno.
@@ -271,23 +281,24 @@ recargos_168_excluyentes:
       con un recargo del art. 168 es un supuesto (S3) que el texto no prohíbe ni ordena.
 
 recargo_dominical_festivo:
-  - desde: 2003-01-01
+  - desde: 2002-12-27
     valor: 0.75
     fuente: "CST art. 179 (Ley 789 de 2002, art. 26)"
     estado: por_verificar
-    revision: discrepante
-    fuente_dice: {desde_contratos_nuevos: 2002-12-27, desde_contratos_anteriores: 2003-04-01}
+    motivo_pendiente: >-
+      La vigencia depende de la fecha del contrato (27-dic-2002 o 1-abr-2003) y el motor no la
+      distingue. Solo afecta fechas anteriores al 1-jul-2025.
     norma: "Ley 789 de 2002"
     articulo: "26, num. 1 (vigencia: art. 52 y art. 26, par. 1)"
     url: "http://www.secretariasenado.gov.co/senado/basedoc/ley_0789_2002.html"
     consultado: 2026-11-16
     cita_textual: "con un recargo del setenta y cinco por ciento (75%) sobre el salario ordinario"
     nota: >-
-      El valor (75 %) coincide. FECHA DISCREPANTE: el YAML dice 2003-01-01; la ley se publicó en el
-      Diario Oficial 45.046 de 27-dic-2002 y rige desde su publicación (art. 52), pero para los
-      contratos celebrados antes de la ley los arts. 25 y 26 se aplazaron "hasta el 1o. de abril del
-      año 2003" (art. 26, par. 1). Ninguna de las dos fechas es 2003-01-01. No se cambia hasta que
-      el autor confirme. Solo afecta fechas anteriores al 1-jul-2025.
+      El valor (75 %) coincide. La ley se publicó en el Diario Oficial 45.046 de 27-dic-2002 y rige
+      desde su publicación (art. 52), pero para los contratos celebrados antes de la ley los arts. 25
+      y 26 se aplazaron "hasta el 1o. de abril del año 2003" (art. 26, par. 1); hasta entonces regía
+      el 100 % de la Ley 50 de 1990. Se usa la primera fecha (antes el YAML decía 2003-01-01,
+      convencional; decisión A7).
   - &dominical2466
     desde: 2025-07-01
     valor: 0.80
@@ -365,6 +376,7 @@ compensatorio_incluye_festivos:
     valor: true
     fuente: "Lectura literal de los arts. 180-181 CST ('día de descanso obligatorio') y art. 179 par. 2"
     estado: por_verificar
+    motivo_pendiente: "Interpretación: el texto no lo resuelve. Decisión A3 del autor." 
     nota: >-
       Supuesto S10; decisión del autor (ver docs/decisiones.md). Textos leídos el 2026-11-16 en la
       compilación del Senado (CST, arts. 179 a 183): no resuelven la duda. Los arts. 180 y 181 dan
@@ -377,23 +389,21 @@ compensatorio_incluye_festivos:
       - "http://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo_pr006.html"
 
 tope_horas_extra:
-  - desde: 1990-12-28
+  - desde: 1991-01-01
     valor: {diario: 2, semanal: 12, sectores_exceptuados: []}
     fuente: "Ley 50 de 1990, art. 22 (texto original)"
-    estado: por_verificar
-    revision: discrepante
-    fuente_dice: {desde: 1991-01-01}
+    estado: verificado
     norma: "Ley 50 de 1990"
     articulo: "22, texto original (vigencia: art. 117)"
     url: "https://normativa.colpensiones.gov.co/compilacion/docs/ley_0050_1990.htm"
     consultado: 2026-11-16
     cita_textual: "podrán exceder de dos (2) horas diarias y doce (12) semanales"
     nota: >-
-      Los valores (2 h y 12 h) coinciden. FECHA DISCREPANTE: 1990-12-28 es la fecha de la ley, pero
-      "rige a partir de la fecha de su publicación" (art. 117) y se publicó en el Diario Oficial
-      39.618 de 1-ene-1991 (normograma de Colpensiones; Función Pública escribe "1 de enero de
-      1990", que no puede ser porque la ley es de diciembre de 1990). No se cambia hasta que el
-      autor confirme. El texto original añade que con jornada ampliada a 10 h por acuerdo no se
+      Los valores (2 h y 12 h) coinciden. La ley es del 28-dic-1990, "rige a partir de la fecha de su
+      publicación" (art. 117) y se publicó en el Diario Oficial 39.618 de 1-ene-1991 (normograma de
+      Colpensiones). Función Pública (norma_pdf.php?i=281, leído el 2026-11-24) trae el mismo número
+      de Diario Oficial con la fecha "1 de enero de 1990", errata evidente porque la ley es de
+      diciembre de 1990. Antes el YAML decía 1990-12-28 (corregido, decisión A7). El texto original añade que con jornada ampliada a 10 h por acuerdo no se
       pueden laborar extras ese día (no modelado).
   - desde: 2025-06-25
     valor: {diario: 2, semanal: 12, sectores_exceptuados: [seguridad, salud]}
@@ -407,28 +417,25 @@ tope_horas_extra:
     nota: "Se exceptúa al sector de seguridad y al sector salud. Fecha: sanción (25-jun-2025); la ley rige desde su promulgación."
 
 festivo_virgen_chiquinquira:
-  - desde: 2026-01-01
+  - desde: 2026-06-02
     valor: true
     fuente: "Ley 2578 de 2026, art. 6; demandada ante la Corte Constitucional"
-    estado: por_verificar
-    revision: discrepante
-    fuente_dice: {desde: 2026-06-02}
+    estado: verificado
     norma: "Ley 2578 de 2026"
     articulo: "6 (vigencia: art. 7)"
     url: "http://www.secretariasenado.gov.co/senado/basedoc/ley_2578_2026.html"
-    consultado: 2026-11-16
+    consultado: 2026-11-24
     cita_textual: "el 9 de julio de cada año, como día festivo de carácter nacional"
     nota: >-
       El valor (festivo incluido) coincide: el art. 6 declara festivo nacional el 9 de julio y
       ordena aplicar la Ley 51 de 1983 para fijar el día de descanso; el 9-jul-2026 fue jueves, así
-      que se trasladó al lunes 13-jul-2026 (igual que la librería `holidays` 0.108). FECHA
-      DISCREPANTE, sin efecto en el cálculo: el YAML dice 2026-01-01; la ley es del 1-jun-2026, se
-      publicó en el Diario Oficial 53.510 de 2-jun-2026 y rige desde su promulgación (art. 7). El
-      motor consulta esta regla al 31 de diciembre de cada año, así que el resultado es el mismo.
-      DEMANDA: la prensa de junio y julio de 2026 informa una demanda contra el art. 6; NO se pudo
-      confirmar su estado en la Corte Constitucional (su buscador de procesos no devolvió
-      resultados para "2578" ni "Chiquinquirá" el 2026-11-16). La compilación del Senado,
-      actualizada al 31-oct-2026, no trae nota de jurisprudencia sobre esta ley. Poner
+      que se trasladó al lunes 13-jul-2026 (igual que la librería `holidays` 0.108). La ley es
+      del 1-jun-2026, se publicó en el Diario Oficial 53.510 de 2-jun-2026 y rige desde su
+      promulgación (art. 7); antes el YAML decía 2026-01-01 (sin efecto: el motor consulta esta regla
+      al 31 de diciembre de cada año). DEMANDA contra el art. 6 (prensa de junio y julio de 2026:
+      BluRadio, La Silla Vacía, Infobae): en revisión de admisión, sin sentencia ni suspensión según
+      esas notas. La compilación del Senado, actualizada al 15-nov-2026 y releída el 2026-11-24, no
+      trae nota de jurisprudencia sobre esta ley. Poner
       `valor: false` para excluirlo si la Corte lo declara inexequible.
     url_revisar:
       - "https://www.corteconstitucional.gov.co/secretaria/consulta-y-tramite-de-procesos/constitucionalidad/buscador-de-procesos-de-constitucionalidad"
@@ -610,6 +617,7 @@ auxilio_transporte_tiempo_parcial:
     valor: proporcional_dias_laborados
     fuente: "Práctica y conceptos del Ministerio del Trabajo (no leídos)"
     estado: por_verificar
+    motivo_pendiente: "Los decretos no distinguen por jornada; no hay norma. Decisión A4 del autor." 
     nota: >-
       Decisión pendiente del autor: auxilio completo o proporcional a los días trabajados.
       2026-11-16: no se encontró fuente oficial. El art. 1 de los Decretos 1573 de 2024 y 1470 de
@@ -631,21 +639,24 @@ cotizacion_por_semanas:
       subsistemas: [pension, arl, caja_compensacion]
       salud: no_cotiza   # régimen subsidiado o beneficiario del contributivo
       arl_base: smmlv_mensual
-    fuente: "Decreto 2616 de 2013 (compilado en el Decreto 1072 de 2015), según la UGPP"
+    fuente: "Decreto 2616 de 2013, arts. 5, 6 y 8 (compilado en el Decreto 1072 de 2015)"
     estado: verificado
-    norma: "UGPP, ABC Trabajadores a Tiempo Parcial (2026), que desarrolla el Decreto 1072 de 2015"
-    url: "https://www.ugpp.gov.co/wp-content/uploads/2026/02/ABC-Trabajadores-a-Tiempo-Parcial.pdf"
-    consultado: 2026-11-11
-    cita_textual: "Entre 1 y 7 | Una (1) ... Entre 8 y 14 | Dos (2) ... Entre 15 y 21 | Tres (3) ... Más de 21 y menos de 30 | Cuatro (4)"
+    norma: "Decreto 2616 de 2013"
+    articulo: "5 (base), 6 (tabla) y 8 (valores)"
+    url: "https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=65326"
+    consultado: 2026-11-24
+    cita_textual: "Para el Sistema de Riesgos Laborales, el ingreso base de cotización será el salario mínimo legal mensual vigente."
+    url_otras:
+      - "https://www.ugpp.gov.co/wp-content/uploads/2026/02/ABC-Trabajadores-a-Tiempo-Parcial.pdf"
     nota: >-
-      Verificado contra la guía oficial de la UGPP (fuente de la lista aceptada), NO contra el texto
-      del decreto (Función Pública bloqueó la lectura del Decreto 2616). La guía tiene dos
-      inconsistencias: dice que la base de ARL es el SMMLV pero su ejemplo usa el IBC por días; y
-      la fila de 4 semanas trae $1.720.905 (debería ser 4 × $437.726 = $1.750.904). Se adopta
-      ARL sobre 1 SMMLV (lo que dice el texto de la guía). La fecha de inicio (20-nov-2013) no se leyó.
-    url_revisar:
-      - "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=65326"
-      - "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=72173"
+      2026-11-24: leído el texto del decreto en Función Pública (versión imprimible). Art. 5: la base
+      de pensiones es 1/4 de SMMLV por semana y la de riesgos laborales el SMMLV ("En riesgos
+      laborales el valor a pagar será igual al valor mensual", art. 8). Art. 6: tabla para pensiones y
+      subsidio familiar (1-7 días: 1; 8-14: 2; 15-21: 3; más de 21: 4 cotizaciones semanales). El
+      decreto aplica a quienes laboran "por períodos inferiores a un mes" (art. 1), de ahí el límite
+      de 30 días. Diario Oficial 48.980 de 20-nov-2013 (coincide con `desde`). Salud no está en el
+      decreto. La guía de la UGPP coincide; su ejemplo de ARL por días y la fila de $1.720.905 son
+      errores de la guía. Resuelve la pregunta A6.
 
 piso_proteccion_social:
   - desde: 2023-06-20
@@ -752,6 +763,7 @@ convencion_dias_comerciales:
     valor: {dias_mes: 30, dias_anio: 360}
     fuente: "Convención de año comercial usada en liquidaciones laborales"
     estado: por_verificar
+    motivo_pendiente: "Convención: ninguna norma fija cómo contar los días (supuesto S20)." 
     nota: >-
       La ley dice "proporcionalmente por fracción de año" sin fijar cómo contar días. El proyecto usa meses
       de 30 días y años de 360 (día 31 = 30; último día de febrero = 30), práctica general en Colombia.

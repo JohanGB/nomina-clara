@@ -9,7 +9,7 @@ from __future__ import annotations
 import datetime as dt
 from dataclasses import dataclass
 
-from .reglas_motor import regla
+from .reglas_motor import campo_extra, regla
 
 
 @dataclass
@@ -61,8 +61,9 @@ def rubros_aportes(fecha: dt.date, ibc: float, clase_riesgo_arl: str, exon: bool
     ap_("Pensión (empleador)", "pension", ibc)
     b_arl = ibc if base_arl is None else base_arl
     tasa_arl = t["arl"][clase_riesgo_arl]
+    fuente_arl = (campo_extra("aportes_empleador", fecha, "fuentes_por_rubro") or {}).get("arl", ap.fuente)
     r.append(Rubro(f"ARL clase {clase_riesgo_arl}", b_arl, tasa_arl, b_arl * tasa_arl,
-                   f"arl={tasa_arl:.3%} sobre {b_arl:,.0f}; Decreto 1295 de 1994, art. 26 ({ap.estado})"))
+                   f"arl={tasa_arl:.3%} sobre {b_arl:,.0f}; {fuente_arl} ({ap.estado})"))
     ap_("Caja de compensación", "caja_compensacion", ibc if base_caja is None else base_caja)
     return r
 

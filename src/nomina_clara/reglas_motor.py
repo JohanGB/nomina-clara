@@ -94,6 +94,15 @@ def _a_regla(nombre: str, r: dict) -> Regla:
     )
 
 
+def campo_extra(nombre: str, fecha: dt.date, clave: str, defecto: Any = None) -> Any:
+    """Campo adicional de la versión vigente (p. ej. `fuentes_por_rubro`), leído tal cual del YAML."""
+    vigente = regla(nombre, fecha)
+    for r in _cargar()[nombre]:
+        if r["desde"] == vigente.desde:
+            return r.get(clave, defecto)
+    return defecto
+
+
 def regla(nombre: str, fecha: dt.date) -> Regla:
     """Devuelve la regla vigente para `nombre` en `fecha`."""
     if isinstance(fecha, dt.datetime):

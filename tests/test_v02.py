@@ -347,3 +347,11 @@ def test_propiedad_cada_minuto_extra_vale_al_menos_un_minuto_ordinario(extra_min
     sab = Turno(D(2026, 11, 14, 8), D(2026, 11, 14, 8) + dt.timedelta(minutes=extra_min))
     lineas = liquidar_turnos(base + [sab], SAL)
     assert total_recargos(lineas) >= extra_min * VH / 60 - 0.01
+
+
+def test_documento_de_verificacion_sincronizado_con_el_yaml():
+    # docs/verificacion_reglas.md se genera con `python -m nomina_clara.tabla_reglas`.
+    from pathlib import Path
+    from nomina_clara.tabla_reglas import tabla_completa
+    doc = (Path(__file__).resolve().parents[1] / "docs" / "verificacion_reglas.md").read_text(encoding="utf-8")
+    assert tabla_completa() in doc, "Regenere docs/verificacion_reglas.md desde el YAML"
