@@ -1,0 +1,24 @@
+# Cachés y artefactos
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.hypothesis/
+.playwright-mcp/
+build/
+dist/
+web/vendor/
+test-results/
+playwright-report/
+node_modules/
+
+# Prompts del autor (datos personales y de otros proyectos): no se publican
+PROMPT_MAESTRO.md
+PROMPT_CIERRE_NOMINA.md
+
+# Datos reales: nunca al repositorio
+data/
+*.xlsx
+!ejemplos/**/*.xlsx
+!web/plantillas/*.xlsx
+*.env
