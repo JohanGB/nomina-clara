@@ -121,11 +121,14 @@ def liquidar_turnos(
     jornada_semanal_pactada: float | None = None,
     tope_diario_horas: float | None = None,
     valor_hora_jornada_pactada: bool = False,
+    limite_semanal: bool = True,
 ) -> list[Linea]:
     """Valora cada minuto trabajado y agrupa por concepto con su cita legal.
 
     `valor_hora_jornada_pactada=True` calcula el valor hora con la jornada pactada (tiempo
     parcial: salario / (horas pactadas × factor)); por defecto usa la jornada máxima legal.
+    `limite_semanal=False` no cuenta horas extra por semana, solo por `tope_diario_horas`
+    (trabajadores excluidos de la jornada máxima, p. ej. el doméstico interno: CST art. 162).
     """
     _validar_jornada(jornada_semanal_pactada)
     if tope_diario_horas is not None and tope_diario_horas <= 0:
@@ -144,7 +147,7 @@ def liquidar_turnos(
             lunes = _lunes(f)
             usados_semana[lunes] += 1
             usados_dia[f] += 1
-            extra = usados_semana[lunes] > _limite_semana(lunes, jornada_semanal_pactada) * 60
+            extra = limite_semanal and usados_semana[lunes] > _limite_semana(lunes, jornada_semanal_pactada) * 60
             if tope_diario_horas is not None and usados_dia[f] > tope_diario_horas * 60:
                 extra = True
 

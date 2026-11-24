@@ -11,8 +11,11 @@ Alcance (v0.3):
 - Salario fijo o variable (con historial mensual de lo devengado).
 - Indemnización moratoria del art. 65, como cálculo aparte por días de retardo.
 
-Fuera de alcance, con error explícito: salario integral (no causa cesantías ni prima) y el
-régimen transitorio del art. 64 (10 o más años de servicio al 1-ene-1991).
+Salario integral (v1.0): no causa cesantías, intereses ni prima (CST art. 132); sí vacaciones e
+indemnización, sobre el salario integral completo.
+
+Fuera de alcance, con error explícito: el régimen transitorio del art. 64 (10 o más años de
+servicio al 1-ene-1991).
 
 Supuestos: año comercial de 360 días y meses de 30 (S20); la indemnización se calcula con el
 último salario ordinario aunque haya extras variables (S21); las cesantías de años anteriores
@@ -85,7 +88,8 @@ class Contrato:
         if self.dias_vacaciones_disfrutados < 0:
             raise ValueError("Los días de vacaciones disfrutados no pueden ser negativos")
         if self.salario_integral:
-            raise FueraDeAlcance("Salario integral: no causa cesantías ni prima (CST art. 132); aún no se liquida aquí.")
+            from .salario_integral import validar_salario_integral
+            validar_salario_integral(self.fecha_retiro, self.salario_mensual)
         if self.motivo in MOTIVOS_CON_INDEMNIZACION and self.tipo in {"fijo", "obra_labor"} and not self.fecha_fin_pactada:
             raise ValueError("Para indemnizar un contrato a término fijo u obra se necesita fecha_fin_pactada")
 
@@ -173,38 +177,13 @@ def liquidar(c: Contrato) -> Liquidacion:
     supuestos = [f"Días contados con año de {anio} y meses de {conv.valor['dias_mes']} [{conv.cita()}]"]
     servicio = dias_360(c.fecha_ingreso, f)
 
-    aux, cita_aux = _auxilio_vigente(c)
-    en_base = regla("auxilio_transporte_en_base_prestaciones", f)
-
-    # Cesantías (CST 249, 253) e intereses (Ley 52 de 1975)
-    desde_ces = max(c.cesantias_pendientes_desde or dt.date(f.year, 1, 1), c.fecha_ingreso)
-    if c.cesantias_pendientes_desde is None:
-        supuestos.append("Cesantías de años anteriores ya consignadas al fondo (Ley 50 de 1990, art. 99)")
-    dias_ces = dias_360(desde_ces, f)
-    b_ces, cita_b = base_cesantias(c)
-    if "ATENCIÓN" in cita_b:
-        alertas.append("El promedio para cesantías se calculó con un historial incompleto: " + cita_b.split("ATENCIÓN: ")[1].split(" [")[0])
-    aux_ces = aux if en_base.valor["cesantias"] else 0.0
     p = regla("prestaciones_dias_por_anio", f)
-    ces = (b_ces + aux_ces) * p.valor["cesantias"] / 30 * dias_ces / anio
-    rubros.append(Rubro(f"Cesantías ({dias_ces} días)", b_ces + aux_ces, dias_ces / anio, round(ces, 2),
-                        f"{cita_b}; {cita_aux}; auxilio en base [{en_base.cita()}]; [{p.cita()}]"))
-    i = regla("intereses_cesantias", f)
-    rubros.append(Rubro(f"Intereses de cesantías ({dias_ces} días)", round(ces, 2), i.valor * dias_ces / anio,
-                        round(ces * i.valor * dias_ces / anio, 2), f"12 % anual proporcional [{i.cita()}]"))
-
-    # Prima (CST 306)
-    sem = dt.date(f.year, 1, 1) if f.month <= 6 else dt.date(f.year, 7, 1)
-    desde_pri = max(c.prima_pendiente_desde or sem, c.fecha_ingreso)
-    if c.prima_pendiente_desde is None:
-        supuestos.append("La prima del semestre en curso no se ha pagado")
-    dias_pri = dias_360(desde_pri, f)
-    b_pri, cita_p = base_prima(c, desde_pri)
-    aux_pri = aux if en_base.valor["prima"] else 0.0
-    pr = regla("prima_servicios", f)
-    prima = (b_pri + aux_pri) * pr.valor["dias_por_anio"] / 30 * dias_pri / anio
-    rubros.append(Rubro(f"Prima de servicios ({dias_pri} días)", b_pri + aux_pri, dias_pri / anio, round(prima, 2),
-                        f"{cita_p}; {cita_aux}"))
+    if c.salario_integral:
+        si = regla("salario_integral", f)
+        rubros.append(Rubro("Cesantías, intereses y prima", c.salario_mensual, None, 0.0,
+                            f"compensadas en el factor prestacional del salario integral [{si.cita()}]"))
+    else:
+        _cesantias_y_prima(c, f, anio, rubros, alertas, supuestos, p)
 
     # Vacaciones (CST 186, 189; Ley 995 de 2005)
     vc = regla("vacaciones_compensacion_proporcional", f)
@@ -234,6 +213,40 @@ def liquidar(c: Contrato) -> Liquidacion:
     alertas.append("Pague la liquidación al terminar el contrato: el retardo genera la indemnización del CST art. 65 "
                    "(use indemnizacion_moratoria) y los intereses de cesantías no pagados se deben dobles (Decreto 116 de 1976, art. 5).")
     return Liquidacion(rubros, servicio, alertas, supuestos)
+
+
+def _cesantias_y_prima(c: Contrato, f: dt.date, anio: int, rubros: list[Rubro], alertas: list[str],
+                       supuestos: list[str], p) -> None:
+    aux, cita_aux = _auxilio_vigente(c)
+    en_base = regla("auxilio_transporte_en_base_prestaciones", f)
+    # Cesantías (CST 249, 253) e intereses (Ley 52 de 1975)
+    desde_ces = max(c.cesantias_pendientes_desde or dt.date(f.year, 1, 1), c.fecha_ingreso)
+    if c.cesantias_pendientes_desde is None:
+        supuestos.append("Cesantías de años anteriores ya consignadas al fondo (Ley 50 de 1990, art. 99)")
+    dias_ces = dias_360(desde_ces, f)
+    b_ces, cita_b = base_cesantias(c)
+    if "ATENCIÓN" in cita_b:
+        alertas.append("El promedio para cesantías se calculó con un historial incompleto: " + cita_b.split("ATENCIÓN: ")[1].split(" [")[0])
+    aux_ces = aux if en_base.valor["cesantias"] else 0.0
+    ces = (b_ces + aux_ces) * p.valor["cesantias"] / 30 * dias_ces / anio
+    rubros.append(Rubro(f"Cesantías ({dias_ces} días)", b_ces + aux_ces, dias_ces / anio, round(ces, 2),
+                        f"{cita_b}; {cita_aux}; auxilio en base [{en_base.cita()}]; [{p.cita()}]"))
+    i = regla("intereses_cesantias", f)
+    rubros.append(Rubro(f"Intereses de cesantías ({dias_ces} días)", round(ces, 2), i.valor * dias_ces / anio,
+                        round(ces * i.valor * dias_ces / anio, 2), f"12 % anual proporcional [{i.cita()}]"))
+
+    # Prima (CST 306)
+    sem = dt.date(f.year, 1, 1) if f.month <= 6 else dt.date(f.year, 7, 1)
+    desde_pri = max(c.prima_pendiente_desde or sem, c.fecha_ingreso)
+    if c.prima_pendiente_desde is None:
+        supuestos.append("La prima del semestre en curso no se ha pagado")
+    dias_pri = dias_360(desde_pri, f)
+    b_pri, cita_p = base_prima(c, desde_pri)
+    aux_pri = aux if en_base.valor["prima"] else 0.0
+    pr = regla("prima_servicios", f)
+    prima = (b_pri + aux_pri) * pr.valor["dias_por_anio"] / 30 * dias_pri / anio
+    rubros.append(Rubro(f"Prima de servicios ({dias_pri} días)", b_pri + aux_pri, dias_pri / anio, round(prima, 2),
+                        f"{cita_p}; {cita_aux}"))
 
 
 def _indemnizacion(c: Contrato, servicio: int, anio: int) -> Rubro:

@@ -143,8 +143,9 @@ def test_vacaciones_descuentan_las_disfrutadas_y_avisan_si_hubo_anticipo():
 
 
 def test_casos_fuera_de_alcance_fallan_con_mensaje():
-    with pytest.raises(FueraDeAlcance, match="integral"):
-        liquidar(Contrato(D(2024, 1, 1), D(2026, 1, 1), "indefinido", "renuncia", 30_000_000, salario_integral=True))
+    # v1.0: el salario integral ya se liquida (tests/test_regimenes.py); por debajo del mínimo es error.
+    with pytest.raises(ValueError, match="mínimo legal"):
+        liquidar(Contrato(D(2024, 1, 1), D(2026, 1, 1), "indefinido", "renuncia", 20_000_000, salario_integral=True))
     with pytest.raises(FueraDeAlcance, match="1991"):
         liquidar(Contrato(D(1980, 1, 1), D(2026, 1, 1), "indefinido", "sin_justa_causa", 3_000_000))
     with pytest.raises(ValueError, match="fecha_fin_pactada"):

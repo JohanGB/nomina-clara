@@ -2,7 +2,8 @@
 
 Alcance: contrato laboral ordinario a tiempo completo (`costo_mensual`) y, desde v0.2,
 tiempo parcial / por días / por horas (`nomina_clara.tiempo_parcial`), que reutiliza los
-bloques de este módulo. Pendiente: salario integral, aprendices, trabajo doméstico.
+bloques de este módulo. Regímenes especiales (v1.0), con los mismos bloques:
+`salario_integral.py`, `aprendiz.py` y `domestico.py`.
 """
 from __future__ import annotations
 

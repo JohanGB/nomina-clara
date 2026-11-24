@@ -768,3 +768,220 @@ convencion_dias_comerciales:
       La ley dice "proporcionalmente por fracción de año" sin fijar cómo contar días. El proyecto usa meses
       de 30 días y años de 360 (día 31 = 30; último día de febrero = 30), práctica general en Colombia.
       Supuesto S20 en docs/supuestos.md.
+
+
+# ------------------------------------------------- regímenes especiales (v1.0, Tarea 2, 2026-11-24)
+
+# Tasa TOTAL de la cotización a salud (empleador + trabajador) y su base mínima. Se usa cuando la
+# empresa paga la cotización completa (aprendiz en fase lectiva).
+cotizacion_salud_total:
+  - desde: 2007-01-01
+    valor: {total: 0.125, empleador: 0.085, trabajador: 0.04, base_minima_smmlv: 1}
+    fuente: "Ley 100 de 1993, art. 204, mod. Ley 1122 de 2007, art. 10"
+    estado: verificado
+    norma: "Ley 1122 de 2007"
+    articulo: "10 (modifica el art. 204 de la Ley 100 de 1993)"
+    url: "http://www.secretariasenado.gov.co/senado/basedoc/ley_1122_2007.html"
+    consultado: 2026-11-24
+    cita_textual: "del 12,5% del ingreso o salario base de cotización, el cual no podrá ser inferior al salario mínimo. La cotización a cargo del empleador será del 8.5% y a cargo del empleado del 4%"
+    nota: "Rige «a partir del primero (1o) de enero del año 2007» (texto del artículo)."
+
+# --- Salario integral
+salario_integral:
+  - desde: 1991-01-01
+    valor:
+      minimo_smmlv: 10                 # salario ordinario mínimo
+      factor_prestacional_minimo: 0.30 # sobre los 10 SMMLV: mínimo total 13 SMMLV
+      parafiscales_disminucion: 0.30   # SENA, ICBF y caja sobre el 70 %
+      compensa: [cesantias, intereses_cesantias, prima, recargos, horas_extra, dominicales]
+      no_compensa: [vacaciones]
+    fuente: "CST art. 132 (mod. Ley 50 de 1990, art. 18)"
+    estado: verificado
+    norma: "Código Sustantivo del Trabajo"
+    articulo: "132, num. 2 y 3"
+    url: "https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=199983"
+    consultado: 2026-11-24
+    cita_textual: "En ningún caso el salario integral podrá ser inferior al monto de diez (10) salarios mínimos legales mensuales, más el factor prestacional correspondiente a la empresa que no podrá ser inferior al treinta por ciento (30%) de dicha cuantía"
+    nota: >-
+      Compensa de antemano «prestaciones, recargos y beneficios tales como el correspondiente al
+      trabajo nocturno, extraordinario o al dominical y festivo, el de primas legales, extralegales,
+      las cesantías y sus intereses ... excepto las vacaciones». Exige estipulación escrita. Aportes
+      al SENA, ICBF y cajas «se disminuirán en un treinta por ciento (30%)». Fecha: publicación de la
+      Ley 50 de 1990 (1-ene-1991). El auxilio de transporte no aplica (supera 2 SMMLV).
+
+salario_integral_base_aportes:
+  - desde: 2003-01-01
+    valor: {salud: 0.70, pension: 0.70, arl: 0.70}
+    fuente: "Ley 100 de 1993, art. 18; Ley 789 de 2002, art. 49; Decreto 780 de 2016, art. 2.2.1.1.2.1 (según la UGPP)"
+    estado: verificado
+    norma: "UGPP, ABC Trabajadores dependientes que devengan salario integral (2026)"
+    url: "https://www.ugpp.gov.co/wp-content/uploads/2026/02/ABC-Trabajadores-dependientes-que-devengan-salario-integral.pdf"
+    consultado: 2026-11-24
+    cita_textual: "para el sistema de salud, pensión y riesgos laborales, el Ingreso Base de Cotización (IBC) debe ser sobre el 70% de ese salario"
+    nota: >-
+      Verificado contra la guía de la UGPP (fuente de la lista principal), no contra el texto de la
+      Ley 789 de 2002, art. 49, que la guía cita como aclaración de la Ley 50, art. 18. La guía
+      también dice que el IBC no supera 25 SMMLV y que no aplica la exoneración del art. 114-1 ET
+      (devengan 10 SMMLV o más). Fecha de inicio convencional (año de la Ley 789).
+
+# --- Contrato de aprendizaje (Ley 2466 de 2025, art. 21: contrato laboral especial a término fijo)
+aprendiz_apoyo_sostenimiento:
+  - desde: 2025-06-25
+    valor:
+      tradicional: {lectiva: 0.75, practica: 1.00}
+      dual: {primer_anio: 0.75, segundo_anio: 1.00}
+      universitario_minimo: 1.00
+      duracion_maxima_anios: 3
+    fuente: "CST art. 81, mod. Ley 2466 de 2025, art. 21"
+    estado: verificado
+    norma: "Ley 2466 de 2025"
+    articulo: "21 (modifica el art. 81 CST)"
+    url: "https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=260676"
+    consultado: 2026-11-24
+    cita_textual: "en la fase lectiva el equivalente al setenta y cinco por ciento (75%) de un (1) salario mínimo mensual vigente y en la parte práctica, el apoyo del sostenimiento será equivalente al cien por ciento (100%)"
+    nota: >-
+      Valores en fracción de 1 SMMLV, como mínimo. Formación dual: 75 % el primer año y 100 % el
+      segundo. Universitario: no menos de 1 SMMLV. No se puede regular por convención colectiva. Fecha:
+      sanción (25-jun-2025); la ley rige desde su promulgación. Antes regía la Ley 789 de 2002, art.
+      30 (50 % / 75 %), que el YAML no tiene.
+
+aprendiz_derechos_por_fase:
+  - desde: 2025-06-25
+    valor:
+      lectiva: {salud: empresa_paga_total, arl: true, pension: false, prestaciones: false, auxilio_transporte: false}
+      practica: {salud: dependiente, arl: true, pension: dependiente, prestaciones: true, auxilio_transporte: true}
+    fuente: "CST art. 81, mod. Ley 2466 de 2025, art. 21"
+    estado: verificado
+    norma: "Ley 2466 de 2025"
+    articulo: "21 (modifica el art. 81 CST)"
+    url: "https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=260676"
+    consultado: 2026-11-24
+    cita_textual: "tendrá derecho al reconocimiento y pago de todas las prestaciones, auxilios y demás derechos propios del contrato laboral"
+    nota: >-
+      Fase lectiva: «cubierto por el sistema de seguridad social en salud y riesgos laborales,
+      pagado plenamente por la empresa como dependiente». Fase práctica o formación dual: riesgos
+      laborales, pensiones y salud «conforme al régimen de trabajadores dependientes» y todas las
+      prestaciones (cambio de la Ley 2466: antes el aprendiz no tenía prestaciones). La ARL se cotiza
+      según el riesgo de la empresa. La base de salud no puede ser inferior a 1 SMMLV
+      (`cotizacion_salud_total`). La ley no menciona en la fase lectiva la pensión ni las
+      prestaciones: se leen como no causadas.
+
+aprendiz_parafiscales:
+  - desde: 2025-06-25
+    valor:
+      lectiva: {caja_compensacion: false, icbf: false, sena: false}
+      practica: {caja_compensacion: true, icbf: true, sena: true, exoneracion_art_114_1: true}
+      base_cotizacion_smmlv: 1
+      prestaciones_cuentan_solo_fase_practica: true
+    fuente: "Decreto 1072 de 2015, arts. 2.2.6.3.3.4 (par. 2) y 2.2.6.3.3.6 (par. 1 y 3), texto compilado vigente"
+    estado: verificado
+    norma: "Decreto 1072 de 2015 (Sección 3, Contrato de aprendizaje, reglamentaria de la Ley 2466 de 2025)"
+    articulo: "2.2.6.3.3.4, par. 2; 2.2.6.3.3.6, par. 1 y 3"
+    url: "https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=72173"
+    consultado: 2026-11-24
+    cita_textual: "El empleador tiene la obligación de realizar los aportes parafiscales durante la fase práctica o durante toda la formación dual, y se le aplicara la exoneración de dichos aportes en los términos del artículo 114-1 del Estatuto Tributario."
+    nota: >-
+      Par. 2 del art. 2.2.6.3.3.4: «el ingreso base de cotización a la seguridad social deberá
+      realizarse sobre un (1) salario mínimo legal mensual vigente». Par. 3 del art. 2.2.6.3.3.6: para
+      las prestaciones «solamente se contabilizará como tiempo de servicio la fase práctica o toda la
+      formación dual». En la fase lectiva el decreto no menciona parafiscales: se leen como no
+      causados. El texto compilado no indica qué decreto adicionó la sección (posterior a la Ley
+      2466); la fecha `desde` es la de la ley. Reemplaza el supuesto S24.
+
+# --- Servicio doméstico
+domestico_jornada_interno:
+  - desde: 1998-07-21
+    valor: {max_horas_diarias: 10, exceso_es_extra: true}
+    fuente: "Corte Constitucional, Sentencia C-372 de 1998 (CST art. 162, lit. b)"
+    estado: verificado
+    norma: "Sentencia C-372 de 1998"
+    articulo: "Resuelve, primero"
+    url: "https://www.corteconstitucional.gov.co/relatoria/1998/C-372-98.htm"
+    consultado: 2026-11-24
+    cita_textual: "los trabajadores domésticos que residen en la casa del patrono, no podrán tener una jornada superior a 10 horas diarias"
+    nota: >-
+      Sentencia de 21-jul-1998. En la parte motiva: si se requiere el servicio más allá de 10 horas,
+      «procederá entonces, el reconocimiento y pago de horas extras». El doméstico que NO reside en
+      la casa (externo o por días) tiene la jornada general. El art. 162 lit. b) sigue en el CST
+      (Función Pública, leído el 2026-11-24).
+
+domestico_contrato_escrito:
+  - desde: 2025-06-25
+    valor: {contrato_escrito: true, registro_pila: true, prestaciones_ley_1788: true}
+    fuente: "Ley 2466 de 2025, art. 33"
+    estado: verificado
+    norma: "Ley 2466 de 2025"
+    articulo: "33"
+    url: "https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=260676"
+    consultado: 2026-11-24
+    cita_textual: "los trabajadores y las trabajadoras del servicio doméstico deben ser vinculadas mediante contrato de trabajo escrito"
+    nota: >-
+      El registro en la PILA es de publicidad, no requisito de validez. Par. 1: pueden mantener el
+      régimen subsidiado de salud y los empleadores cotizan «a tiempos parciales» según los arts. 27
+      y 28 de la Ley 2381 de 2024 (reforma pensional): no modelado.
+
+prima_servicio_domestico:
+  - desde: 2016-07-07
+    valor: true
+    fuente: "CST art. 306, parágrafo (mod. Ley 1788 de 2016, art. 1)"
+    estado: verificado
+    norma: "Código Sustantivo del Trabajo"
+    articulo: "306, parágrafo"
+    url: "https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=199983"
+    consultado: 2026-11-24
+    cita_textual: "Se incluye en esta prestación económica a los trabajadores del servicio doméstico, choferes de servicio familiar, trabajadores por días o trabajadores de fincas"
+    nota: "Misma fecha que `prima_servicios` (Ley 1788 de 2016)."
+
+domestico_aportes_hogar:
+  - desde: 1990-01-01
+    valor: {caja_compensacion: true, icbf: false, sena: false}
+    fuente: "Decreto 1072 de 2015 (afiliación a caja por la persona natural); práctica sobre SENA e ICBF"
+    estado: por_verificar
+    motivo_pendiente: >-
+      La afiliación a caja la ordena el Decreto 1072 de 2015 (compilación de la Cancillería, no
+      leída aquí). Que el hogar no aporte al SENA ni al ICBF sale de fuentes secundarias; falta el
+      texto de la Ley 21 de 1982 y de la Ley 89 de 1988 sobre quién está obligado.
+    url_revisar:
+      - "https://www.cancilleria.gov.co/sites/default/files/Normograma/docs/pdf/decreto_1072_2015_pr023.pdf"
+    nota: >-
+      La exoneración de salud del art. 114-1 ET no aplica a la persona natural que emplea menos de
+      dos trabajadores (texto leído el 2026-11-16; Oficio DIAN 12990 de 2026, según prensa
+      especializada): el hogar con una sola trabajadora doméstica paga el 8,5 % de salud.
+
+domestico_auxilio_interno:
+  - desde: 1990-01-01
+    valor: false
+    fuente: "Supuesto S25: el auxilio paga el desplazamiento; quien reside en el sitio de trabajo no se desplaza"
+    estado: por_verificar
+    motivo_pendiente: "Los decretos del auxilio no excluyen al interno de forma expresa. Supuesto S25."
+
+salario_en_especie_tope:
+  - desde: 1991-01-01
+    valor: {general: 0.50, si_devenga_minimo: 0.30}
+    fuente: "CST art. 129 (mod. Ley 50 de 1990, art. 16)"
+    estado: verificado
+    norma: "Código Sustantivo del Trabajo"
+    articulo: "129"
+    url: "https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=199983"
+    consultado: 2026-11-24
+    cita_textual: "cuando un trabajador devengue el salario mínimo legal, el valor por el concepto de salario en especie no podrá exceder del treinta por ciento (30%)"
+    nota: >-
+      Sin acuerdo sobre su valor, el salario en especie no puede pasar del 50 % del total. Debe
+      valorarse expresamente en el contrato. Fecha: publicación de la Ley 50 de 1990.
+
+# --- Dotación (calzado y vestido de labor)
+dotacion:
+  - desde: 1984-01-01
+    valor: {entregas_por_anio: 3, tope_smmlv: 2, antiguedad_minima_meses: 3, fechas: ["04-30", "08-31", "12-20"]}
+    fuente: "CST arts. 230 y 232 (mod. Ley 11 de 1984, arts. 7 y 8)"
+    estado: verificado
+    norma: "Código Sustantivo del Trabajo"
+    articulo: "230 y 232"
+    url: "https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=199983"
+    consultado: 2026-11-24
+    cita_textual: "deberá suministrar cada cuatro (4) meses, en forma gratuita, un (1) par de zapatos y un (1) vestido de labor al trabajador, cuya remuneración mensual sea hasta dos (2) meses el salario mínimo"
+    nota: >-
+      Fechas (art. 232): «30 de abril, 31 de agosto y 20 de diciembre». Derecho si en la fecha de
+      entrega lleva más de tres meses. Aplica también al servicio doméstico (empleador con uno o más
+      trabajadores permanentes). El valor de cada entrega lo informa el usuario. Fecha de inicio
+      convencional (Ley 11 de 1984; no se leyó su fecha de publicación).

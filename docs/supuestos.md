@@ -41,9 +41,18 @@ y las decisiones en [decisiones.md](decisiones.md).
 | S22 | Las cesantías de años anteriores ya se consignaron al fondo, y la prima del semestre en curso no se ha pagado (se pueden cambiar con `cesantias_pendientes_desde` y `prima_pendiente_desde`) | `liquidacion.liquidar` |
 | S23 | El salario del último periodo, los recargos pendientes y los descuentos se liquidan en la nómina, no aquí | alcance |
 
+## Supuestos nuevos (v1.0, regímenes especiales)
+| # | Supuesto | Dónde |
+|---|---|---|
+| S24 | ~~El aprendiz no causa parafiscales~~ **Verificado y corregido**: en fase práctica o dual sí los causa, con la exoneración del art. 114-1 (Decreto 1072, art. 2.2.6.3.3.6, par. 1) | YAML `aprendiz_parafiscales` |
+| S25 | La trabajadora doméstica interna no recibe auxilio de transporte (no se desplaza) | YAML `domestico_auxilio_interno` |
+| S26 | El hogar empleador aporta a caja pero no a SENA ni ICBF | YAML `domestico_aportes_hogar` |
+| S27 | El salario en especie del doméstico se suma al costo del hogar con el valor pactado en el contrato | `domestico.py` |
+| S28 | La base de caja, ICBF y SENA del aprendiz es el apoyo pagado (nómina); la de seguridad social, 1 SMMLV | `aprendiz.py` |
+
 ## Pendientes (orden previsto)
 1. Verificar a mano las reglas `por_verificar` (lista en verificacion_reglas.md).
-2. Trabajo doméstico, aprendices (contrato laboral desde la Ley 2466, art. 21), salario integral.
+2. ~~Trabajo doméstico, aprendices, salario integral~~ (hecho en v1.0).
 3. Jornada de 36 h en turnos sucesivos, día de descanso distinto al domingo (art. 179, par. 3) y empleador que se acoge al 100 % dominical.
 4. Optimizador de turnos: cumplir la ley al menor costo (programación entera).
 5. Lectura de cuadros de turnos desde Excel o foto.

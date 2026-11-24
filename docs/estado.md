@@ -13,7 +13,9 @@ Un commit por tarea (sin push). Última actualización: 2026-11-24.
 - [x] **1. Reglas `por_verificar`** → **43 de 48** verificadas (eran 39 de 48). Quedan 5, con motivo en
   `verificacion_reglas.md` (2 convenciones, 2 decisiones del autor, 1 histórica). Decreto 2616 leído: resuelve A6.
   `verificacion_reglas.md` se genera desde el YAML (`python -m nomina_clara.tabla_reglas`) y una prueba vigila que coincidan.
-- [ ] **2. Doméstico, aprendices y salario integral** (reglas versionadas + pruebas por propiedades)
+- [x] **2. Doméstico, aprendices y salario integral**: `domestico.py`, `aprendiz.py`, `salario_integral.py`;
+  13 reglas nuevas (11 verificadas); la liquidación ya acepta salario integral; 93 pruebas (18 nuevas, 4 por propiedades).
+  Ley 2466 verificada: el aprendiz en fase práctica tiene todas las prestaciones y parafiscales (Decreto 1072 compilado).
 - [ ] **3. Optimizador de turnos** (PuLP + CBC; verificado con el motor; fuerza bruta en un caso pequeño; tiempo de cómputo)
 - [ ] **4. Lectura de cuadros de turnos** (plantilla Excel/CSV, lector tolerante; OCR solo si sobra tiempo)
 - [ ] **5. Interfaz web estática** (Pyodide; empleador, trabajador, liquidación; Playwright)
