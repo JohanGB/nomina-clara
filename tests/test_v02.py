@@ -102,9 +102,10 @@ def test_alerta_reparte_turno_que_cruza_a_la_semana_siguiente():
 def test_extra_nocturna_reemplaza_al_nocturno_no_se_suma():
     # Martes 10-nov-2026 19:00–21:00 con tope diario 1 h:
     #   19–20 ordinaria nocturna 35 %; 20–21 extra nocturna 75 % (no 35 % + 75 %).
-    #   Esperado = 8.337,64 × (0,35 + 0,75) = 9.171,41
+    #   La hora extra se paga completa (C11): 1 + 0,75.
+    #   Esperado = 8.337,64 × (0,35 + 1,75) = 17.509,05
     l = liquidar_turnos([Turno(D(2026, 11, 10, 19), D(2026, 11, 10, 21))], SAL, tope_diario_horas=1)
-    assert total_recargos(l) == pytest.approx(VH * 1.10, abs=0.01)
+    assert total_recargos(l) == pytest.approx(VH * 2.10, abs=0.01)
     assert {x.recargo for x in l} == {0.35, 0.75}
 
 
@@ -323,3 +324,26 @@ def test_propiedad_cotizacion_por_semanas_monotona_en_dias(d1, d2):
 def test_propiedad_minimo_proporcional_lineal_en_horas(h):
     m, _ = salario_minimo_proporcional(NOV, h)
     assert m == pytest.approx(SAL * h / 42)
+
+
+# ---------------------------------------------------------------- C11: la hora extra se paga completa
+def test_hora_extra_paga_hora_ordinaria_mas_recargo():
+    # Lunes 9 a sábado 14 de nov-2026, 8:00-16:00 = 48 h; jornada 42 h → 6 h extra diurnas.
+    # El salario cubre 42 h. Las 6 h extra valen 6 × 8.337,64 × 1,25 = 62.532,32.
+    # (Hasta v0.3 el motor daba 6 × 8.337,64 × 0,25 = 12.506,46: faltaba la hora.)
+    t = [Turno(D(2026, 11, d, 8), D(2026, 11, d, 16)) for d in range(9, 15)]
+    lineas = liquidar_turnos(t, SAL)
+    assert total_recargos(lineas) == pytest.approx(6 * VH * 1.25, abs=0.01)
+    assert recargos_por_componente(lineas)["extra"] == pytest.approx(6 * VH * 1.25, abs=0.01)
+    extra = [l for l in lineas if l.concepto.startswith("extra")][0]
+    assert extra.recargo == 0.25 and extra.hora_base == 1.0
+
+
+@settings(max_examples=40, deadline=None)
+@given(extra_min=st.integers(1, 600))
+def test_propiedad_cada_minuto_extra_vale_al_menos_un_minuto_ordinario(extra_min):
+    # Semana con 42 h ordinarias diurnas (lun-vie 8:00-16:24) y un turno el sábado desde las 8:00.
+    base = [Turno(D(2026, 11, d, 8), D(2026, 11, d, 16, 24)) for d in range(9, 14)]
+    sab = Turno(D(2026, 11, 14, 8), D(2026, 11, 14, 8) + dt.timedelta(minutes=extra_min))
+    lineas = liquidar_turnos(base + [sab], SAL)
+    assert total_recargos(lineas) >= extra_min * VH / 60 - 0.01

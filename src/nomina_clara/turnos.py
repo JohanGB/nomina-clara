@@ -9,6 +9,9 @@ Reglas y supuestos (ver docs/supuestos.md y docs/decisiones.md):
   el MENOR límite vigente en algún día de esa semana (D2, decisión del autor pendiente).
 - Recargos del art. 168 CST excluyentes entre sí (num. 4, verificado): la extra nocturna (75 %)
   reemplaza al nocturno (35 %). El recargo dominical/festivo (art. 179) se suma (S3).
+- Valor de cada línea = lo que se paga ADEMÁS del salario mensual. Una hora ordinaria ya está en
+  el salario y solo suma su recargo; una hora extra no lo está y se paga completa: hora ordinaria
+  + recargo (regla `hora_extra_incluye_trabajo_ordinario`; corrección C11).
 - Nocturno y dominical/festivo se evalúan minuto a minuto con la regla vigente ese día.
 """
 from __future__ import annotations
@@ -43,11 +46,14 @@ class Turno:
 class Linea:
     concepto: str          # p. ej. "ordinaria nocturna dominical/festiva"
     minutos: int
-    recargo: float         # fracción adicional sobre la hora ordinaria
-    valor: float
+    recargo: float         # suma de recargos legales (fracción de la hora ordinaria)
+    valor: float           # lo que se paga ADEMÁS del salario: (hora_base + recargo) × horas
     reglas: list[str] = field(default_factory=list)
-    # Valor del recargo separado por componente: "nocturno", "extra", "dominical".
+    # Valor separado por componente: "nocturno", "extra" (hora extra completa: hora + recargo),
+    # "dominical".
     componentes: dict[str, float] = field(default_factory=dict)
+    hora_base: float = 0.0  # 1.0 en horas extra (no están en el salario); 0 en horas ordinarias
+    valor_hora: float = 0.0
 
 
 def validar_turnos(turnos: list[Turno]) -> list[Turno]:
@@ -147,10 +153,14 @@ def liquidar_turnos(
             citas = [cita_noc]
             comp: dict[str, float] = {}
 
+            base = 0.0
             if extra:
                 r = regla("extra_nocturna" if nocturno else "extra_diurna", f)
-                comp["extra"] = r.valor
+                b = regla("hora_extra_incluye_trabajo_ordinario", f)
+                base = b.valor
+                comp["extra"] = base + r.valor   # la hora extra no está en el salario (C11)
                 citas.append(r.cita())
+                citas.append(b.cita())
                 citas.append(regla("recargos_168_excluyentes", f).cita())
             elif nocturno:
                 r = regla("recargo_nocturno", f)
@@ -160,7 +170,7 @@ def liquidar_turnos(
                 r = regla("recargo_dominical_festivo", f)
                 comp["dominical"] = r.valor
                 citas.append(r.cita())
-            recargo = sum(comp.values())
+            recargo = sum(comp.values()) - base
 
             vh, citas_vh = valor_hora(salario_mensual, f, jornada_vh)
             concepto = " ".join(x for x in [
@@ -170,10 +180,12 @@ def liquidar_turnos(
             ] if x)
             clave = f"{concepto}|{recargo:.4f}|{vh:.6f}"
             if clave not in agrupado:
-                agrupado[clave] = Linea(concepto, 0, recargo, 0.0, sorted(set(citas + citas_vh)), {})
+                agrupado[clave] = Linea(concepto, 0, recargo, 0.0, sorted(set(citas + citas_vh)), {},
+                                        hora_base=base, valor_hora=vh)
             lin = agrupado[clave]
             lin.minutos += 1
-            lin.valor += vh / 60 * recargo  # solo el recargo; la hora base va en el salario
+            # Hora ordinaria: solo el recargo (la hora va en el salario). Hora extra: hora + recargo.
+            lin.valor += vh / 60 * (base + recargo)
             for k, v in comp.items():
                 lin.componentes[k] = lin.componentes.get(k, 0.0) + vh / 60 * v
             m += UN_MIN
@@ -187,7 +199,7 @@ def total_recargos(lineas: list[Linea]) -> float:
 
 def recargos_por_componente(lineas: list[Linea]) -> dict[str, float]:
     """Suma del valor por componente. "nocturno" es el recargo nocturno ORDINARIO (entra en la
-    base de vacaciones, art. 192 CST); "extra" y "dominical" no entran."""
+    base de vacaciones, art. 192 CST); "extra" (hora extra completa) y "dominical" no entran."""
     tot = {"nocturno": 0.0, "extra": 0.0, "dominical": 0.0}
     for l in lineas:
         for k, v in l.componentes.items():

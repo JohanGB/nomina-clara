@@ -1,0 +1,36 @@
+# Estado del cierre v0.3 → v1.0
+
+Lista viva. Si la sesión se corta, la siguiente retoma desde la primera casilla sin marcar.
+Un commit por tarea (sin push). Última actualización: 2026-11-24.
+
+## Tareas
+
+- [x] **0. Base**
+  - [x] `git init` (no había repositorio) con `.gitignore` (cachés, datos y los dos PROMPT, que traen datos personales)
+  - [x] `pytest -q` en Windows (PowerShell, Python 3.11.9): 72 de 72 pasan; los 3 ejemplos corren con `PYTHONIOENCODING=cp1252`
+  - [x] Corregir: la hora extra se pagaba solo con su recargo, sin la hora ordinaria (ver decisiones.md, C11); 74 pruebas
+  - [x] Mensaje único al autor con las decisiones abiertas, cada una con propuesta, porqué y ejemplo numérico (A1–A7 en decisiones.md; enviado el 2026-11-24, sin respuesta aún)
+- [ ] **1. Reglas `por_verificar`** → fuente primaria con URL, fecha y cita; reporte X de Y
+- [ ] **2. Doméstico, aprendices y salario integral** (reglas versionadas + pruebas por propiedades)
+- [ ] **3. Optimizador de turnos** (PuLP + CBC; verificado con el motor; fuerza bruta en un caso pequeño; tiempo de cómputo)
+- [ ] **4. Lectura de cuadros de turnos** (plantilla Excel/CSV, lector tolerante; OCR solo si sobra tiempo)
+- [ ] **5. Interfaz web estática** (Pyodide; empleador, trabajador, liquidación; Playwright)
+- [ ] **6. Cierre** (casos validados a mano, README bilingüe, CI, revisión de datos sensibles, etiqueta v1.0.0)
+
+## Hallazgos de la sesión del 2026-11-16 (no documentada hasta hoy)
+
+Esa sesión verificó en el YAML varias reglas con el navegador (Senado, normograma de Colpensiones,
+SISJUR) y marcó cuatro fechas como `revision: discrepante`, pero no actualizó
+`verificacion_reglas.md` ni creó este archivo. Se recoge aquí:
+
+| Regla | YAML | Fuente dice |
+|---|---|---|
+| `inicio_nocturno` (21 h) | 2017-07-13 | 2017-07-18 (Ley 1846, D. O. 50.298) |
+| `recargo_dominical_festivo` (75 %) | 2003-01-01 | 2002-12-27; contratos anteriores: 2003-04-01 |
+| `tope_horas_extra` (texto original) | 1990-12-28 | 1991-01-01 (Ley 50, D. O. 39.618) |
+| `festivo_virgen_chiquinquira` | 2026-01-01 | 2026-06-02 (Ley 2578, D. O. 53.510) |
+
+## Decisiones del autor
+
+Ver la sección «Decisiones abiertas (2026-11-24)» de [decisiones.md](decisiones.md). Mientras el
+autor no responda, el motor usa la propuesta marcada como supuesto.

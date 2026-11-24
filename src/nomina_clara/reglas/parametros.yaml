@@ -238,6 +238,22 @@ extra_nocturna:
     cita_textual: "El trabajo extra nocturno se remunera con un recargo del setenta y cinco por ciento (75%)"
     nota: "Fecha de inicio convencional (ver recargo_nocturno)."
 
+# Fracción de la hora ordinaria que se paga, ADEMÁS del recargo, por cada hora extra. El salario
+# mensual remunera solo la jornada ordinaria (CST art. 159: el trabajo suplementario es "el que
+# excede de la jornada ordinaria"), así que la hora extra se paga completa: 1 + recargo.
+# Corrección C11 (2026-11-24): hasta v0.3 el motor pagaba solo el recargo.
+hora_extra_incluye_trabajo_ordinario:
+  - desde: 1990-01-01
+    valor: 1.0
+    fuente: "CST arts. 159 y 168, num. 2 y 3 (subrogado por la Ley 50 de 1990, art. 24)"
+    estado: por_verificar
+    norma: "Código Sustantivo del Trabajo; Ley 50 de 1990"
+    articulo: "159 y 168"
+    nota: >-
+      El art. 168 fija el recargo "sobre el valor del trabajo ordinario": la hora extra vale la hora
+      ordinaria más el recargo (125 % diurna, 175 % nocturna). Pendiente de leer la cita literal
+      (Tarea 1). Fecha de inicio convencional (la de la serie del art. 168).
+
 # Los recargos del art. 168 (nocturno, extra diurna, extra nocturna) no se suman entre sí:
 # la hora extra nocturna paga 75 % y REEMPLAZA el 35 % nocturno.
 recargos_168_excluyentes:
