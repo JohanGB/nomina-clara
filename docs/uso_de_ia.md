@@ -1,6 +1,6 @@
 # Declaración de uso de IA
 
-- **Claude (Anthropic)** redactó el código, las pruebas y la documentación de v0.1, v0.2 y v0.3.
+- **Claude (Anthropic)** redactó el código, las pruebas y la documentación de v0.1, v0.2, v0.3 y v1.0.
 - En v0.2, Claude consultó en la web el texto oficial de las normas (Gestor Normativo de Función
   Pública, Corte Constitucional, UGPP y DIAN) el 2026-11-11. Marcó como `verificado` solo las
   reglas cuyo texto leyó y que coinciden, y registró en el YAML la URL, la fecha de consulta y una
@@ -17,3 +17,11 @@
 - Verificación técnica: 72 pruebas automáticas (casos resueltos a mano con el cálculo en el
   comentario, regresiones de cada error corregido y pruebas por propiedades con `hypothesis`).
 - Nada de esto es asesoría jurídica.
+- En v1.0 (24-nov-2026) leyó con un navegador automático y descargando los PDF oficiales la Ley 50 de
+  1990, el CST, el Decreto 2616 de 2013, la Ley 2466 de 2025, el Decreto 1072 de 2015 compilado, la Ley
+  100 de 1993 y la Ley 1122 de 2007 (Senado), la sentencia C-372 de 1998, la guía de la UGPP sobre salario
+  integral y los Decretos 1469 y 1470 de 2025 (copia del Diario Oficial en la Rama Judicial). Algunos
+  datos de contexto (estado de demandas, doctrina sobre SENA e ICBF del hogar) salieron de fuentes
+  secundarias y quedaron `por_verificar` o como nota. Los casos de `docs/casos_validados.md` se
+  calcularon a mano y se compararon con el motor; al comparar aparecieron tres deslices en el cálculo a
+  mano, que se corrigieron. Ninguno estaba en el motor.

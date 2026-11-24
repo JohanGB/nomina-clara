@@ -29,7 +29,19 @@ Un commit por tarea (sin push). Última actualización: 2026-11-24.
   con citas), trabajador («¿me pagaron bien?») y liquidación. `web_api.py`, `web/construir.py` (holidays recortado
   a Colombia: 190 KB). Regla nueva `aportes_trabajador` (verificada). 8 pruebas Playwright (Chromium, 390×844) que
   comparan cada cifra con el motor y revisan que ningún dato salga del equipo. Primera carga unos 6 MB (D-W1).
-- [ ] **6. Cierre** (casos validados a mano, README bilingüe, CI, revisión de datos sensibles, etiqueta v1.0.0)
+- [x] **6. Cierre**:
+  - `docs/casos_validados.md`: 10 casos construidos (rotativo, por horas, doméstico interno y externo, aprendiz
+    lectivo y práctico, integral, liquidación integral y ordinaria, quincena); **10 de 10** coinciden con el motor
+    (`tests/test_casos_validados.py`). La comparación encontró tres deslices en el cálculo a mano, ninguno en el motor.
+  - README bilingüe (español primero), arquitectura en Mermaid, un comando (`pip install -e ".[dev]" && python
+    web/servir.py`) y la tabla de reglas con su estado.
+  - `.github/workflows/pruebas.yml`: Ubuntu con navegador (Playwright), Ubuntu 3.13 y Windows sin navegador.
+  - Revisión de datos sensibles (2026-11-24) sobre `git ls-files` (48 archivos) y el historial: sin correos, sin
+    nombres de personas, sin números tipo cédula, sin PDF, `.env` ni archivos de cuentas; salarios solo construidos
+    (múltiplos del SMMLV o cifras redondas); metadatos del .xlsx sin autor. `PROMPT_MAESTRO.md` y
+    `PROMPT_CIERRE_NOMINA.md` siguen fuera de git. Los commits llevan el nombre del autor y su correo noreply de
+    GitHub (decisión del autor al publicar).
+  - 159 pruebas en PowerShell (Windows 11), 80 s. Etiqueta `v1.0.0`. **Sin push.**
 
 ## Hallazgos de la sesión del 2026-11-16 (no documentada hasta hoy)
 

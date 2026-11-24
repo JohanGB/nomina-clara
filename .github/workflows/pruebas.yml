@@ -1,0 +1,47 @@
+name: pruebas
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    name: ${{ matrix.os }} · Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: "3.11"
+            marcas: ""                 # todas, incluidas las de navegador (Playwright)
+          - os: ubuntu-latest
+            python: "3.13"
+            marcas: "not e2e"
+          - os: windows-latest
+            python: "3.11"
+            marcas: "not e2e"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - name: Instalar
+        run: python -m pip install -e ".[dev,e2e]"
+      - name: Navegador para las pruebas de extremo a extremo
+        if: matrix.marcas == ''
+        run: python -m playwright install --with-deps chromium
+      - name: Pruebas
+        shell: bash
+        run: |
+          if [ -n "${{ matrix.marcas }}" ]; then
+            python -m pytest -q -m "${{ matrix.marcas }}"
+          else
+            python -m pytest -q
+          fi
+      - name: Tabla de reglas sincronizada
+        run: python -m nomina_clara.tabla_reglas --resumen
