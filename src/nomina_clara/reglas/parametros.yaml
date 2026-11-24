@@ -1002,3 +1002,29 @@ descanso_semanal_minimo_horas:
       semana lunes-domingo un intervalo libre continuo de al menos 24 h; el día de descanso puede ser
       distinto del domingo cuando se trabaja el domingo (compensatorio, arts. 180-183). Fecha:
       publicación de la Ley 50 de 1990.
+
+# --- Descuentos al trabajador (Tarea 5, vista «¿me pagaron bien?»; 2026-11-24)
+aportes_trabajador:
+  - desde: 2008-01-01
+    valor:
+      pension: 0.04
+      fondo_solidaridad:
+        - {desde_smmlv: 4, tasa: 0.010, incluye_limite: true}
+        - {desde_smmlv: 16, tasa: 0.012, incluye_limite: true}
+        - {desde_smmlv: 17, tasa: 0.014, incluye_limite: true}
+        - {desde_smmlv: 18, tasa: 0.016, incluye_limite: true}
+        - {desde_smmlv: 19, tasa: 0.018, incluye_limite: true}
+        - {desde_smmlv: 20, tasa: 0.020, incluye_limite: false}
+    fuente: "Ley 100 de 1993, arts. 20 y 27 (mod. Ley 797 de 2003, arts. 7 y 8); Decreto 4982 de 2007, art. 1"
+    estado: verificado
+    norma: "Ley 100 de 1993"
+    articulo: "20 (mod. Ley 797 de 2003, art. 7) y 27 (mod. Ley 797 de 2003, art. 8)"
+    url: "http://www.secretariasenado.gov.co/senado/basedoc/ley_0100_1993.html"
+    consultado: 2026-11-24
+    cita_textual: "Los empleadores pagarán el 75% de la cotización total y los trabajadores el 25% restante. [...] Los afiliados que tengan un ingreso mensual igual o superior a cuatro (4) salarios mínimos mensuales legales vigentes, tendrán a su cargo un aporte adicional de un uno por ciento (1%) [...] de 16 a 17 smlmv de un 0.2%, de 17 a 18 smlmv de un 0.4%, de 18 a 19 smlmv, de un 0.6%, de 19 a 20 smlmv, de un 0.8% y superiores a 20 smlmv de 1%"
+    nota: >-
+      Pensión del trabajador: 25 % de la cotización total del 16 % (Decreto 4982 de 2007, art. 1,
+      ver aportes_empleador) = 4 %. La salud del trabajador (4 %) está en cotizacion_salud_total.
+      Fondo de solidaridad: la tasa de cada fila ya suma el 1 % de la subcuenta de solidaridad y el
+      adicional de subsistencia. El tramo de 20 SMMLV dice «superiores a 20»: por eso
+      incluye_limite es false. Desde 2008 la cotización total es 16 %.

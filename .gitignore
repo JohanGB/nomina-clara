@@ -22,3 +22,4 @@ data/
 !ejemplos/**/*.xlsx
 !web/plantillas/*.xlsx
 *.env
+web/paquete/

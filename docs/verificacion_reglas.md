@@ -25,9 +25,9 @@ lectura en Función Pública queda para el autor (abajo).
 
 ## Resultado
 
-**55 de 62 versiones de reglas verificadas** (eran 20 de 41 en v0.2 y 39 de 48 al empezar el cierre). De
-las 62, 13 son de la Tarea 2 (salario integral, aprendices, servicio doméstico y dotación; 11 verificadas) y
-1 de la Tarea 3 (descanso semanal de 24 h, verificada).
+**56 de 63 versiones de reglas verificadas** (eran 20 de 41 en v0.2 y 39 de 48 al empezar el cierre). De
+las 63, 13 son de la Tarea 2 (salario integral, aprendices, servicio doméstico y dotación; 11 verificadas) y
+1 de la Tarea 3 (descanso semanal de 24 h) y 1 de la Tarea 5 (descuentos al trabajador, Ley 100 arts. 20 y 27), ambas verificadas.
 En esta revisión pasaron a `verificado`: el inicio nocturno de 2017 y el tope original de horas extra
 (con la fecha corregida), el festivo de la Virgen de Chiquinquirá (fecha corregida; la demanda sigue en
 estudio) y la regla nueva de la hora extra completa (C11). Se reforzaron con el texto del Diario Oficial
@@ -64,11 +64,12 @@ Oficial 51.736 de 15-jul-2021, y la ley «empezará a regir a partir de la fecha
 
 ## Tabla por regla
 
-**55 de 62** versiones de reglas verificadas contra el texto oficial.
+**56 de 63** versiones de reglas verificadas contra el texto oficial.
 
 | Regla | Desde | Valor | Norma | Estado | Consulta | Cita o motivo |
 |---|---|---|---|---|---|---|
 | `aportes_empleador` | 2017-01-01 | salud: 0.085; pension: 0.12; caja_compensacion: 0.04; icbf: 0.03; s… | Ley 1122 de 2007, Ley 100 de 1993, Decreto 4982 de 2007, Ley 21 de 1982, Ley 89 de 1988 y Decreto 1772 de 1994 | **verificado** | 2026-11-16 | [texto](http://www.secretariasenado.gov.co/senado/basedoc/ley_0100_1993.html) «Los empleadores pagarán el 75% de la cotización total» |
+| `aportes_trabajador` | 2008-01-01 | pension: 0.04; fondo_solidaridad: … | Ley 100 de 1993 | **verificado** | 2026-11-24 | [texto](http://www.secretariasenado.gov.co/senado/basedoc/ley_0100_1993.html) «Los empleadores pagarán el 75% de la cotización total y los trabajadores el 25% restante. [...] Los afiliados que tengan un ingreso mensual igual o superior a cuatro (4) salarios mínimos mensuales legales vigentes, tendrán a su cargo un aporte adicional de un uno por ciento (1%) [...] de 16 a 17 smlmv de un 0.2%, de 17 a 18 smlmv de un 0.4%, de 18 a 19 smlmv, de un 0.6%, de 19 a 20 smlmv, de un 0.8% y superiores a 20 smlmv de 1%» |
 | `aprendiz_apoyo_sostenimiento` | 2025-06-25 | tradicional: …; dual: …; universitario_minimo: 1.0; duracion_maxima… | Ley 2466 de 2025 | **verificado** | 2026-11-24 | [texto](https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=260676) «en la fase lectiva el equivalente al setenta y cinco por ciento (75%) de un (1) salario mínimo mensual vigente y en la parte práctica, el apoyo del sostenimiento será equivalente al cien por ciento (100%)» |
 | `aprendiz_derechos_por_fase` | 2025-06-25 | lectiva: …; practica: … | Ley 2466 de 2025 | **verificado** | 2026-11-24 | [texto](https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=260676) «tendrá derecho al reconocimiento y pago de todas las prestaciones, auxilios y demás derechos propios del contrato laboral» |
 | `aprendiz_parafiscales` | 2025-06-25 | lectiva: …; practica: …; base_cotizacion_smmlv: 1; prestaciones_cue… | Decreto 1072 de 2015 (Sección 3, Contrato de aprendizaje, reglamentaria de la Ley 2466 de 2025) | **verificado** | 2026-11-24 | [texto](https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=72173) «El empleador tiene la obligación de realizar los aportes parafiscales durante la fase práctica o durante toda la formación dual, y se le aplicara la exoneración de dichos aportes en los términos del artículo 114-1 del Estatuto Tributario.» |

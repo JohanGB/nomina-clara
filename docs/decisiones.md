@@ -107,6 +107,25 @@ Ningún valor legal **verificado** resultó distinto del que tenía v0.1: 19 h d
 - **D-O5. Objetivo: lo que se paga además del salario.** Recargos y horas extra. Los salarios son fijos;
   los aportes y prestaciones sobre los recargos crecen con ellos y no cambian el orden de los cuadros.
 
+- **D-W1. Pyodide sí, con paquete recortado.** Medido el 2026-11-24 (transferencia comprimida): núcleo
+  de Pyodide 0.29.5 unos 5,3 MB (wasm 2,7 + biblioteca estándar 2,4 + js 0,2), pyyaml, dateutil y six
+  unos 0,4 MB, motor 65 KB y `holidays` recortado a Colombia 190 KB (la librería completa pesa 1,7 MB);
+  openpyxl 250 KB solo si se sube un .xlsx. Primera visita: unos 6 MB, que el navegador guarda en caché.
+  En Chromium sin caché el motor queda listo en 6 a 12 s. Se juzgó aceptable porque la descarga empieza
+  al abrir la página y corre mientras la persona responde la primera pregunta. Alternativa descartada:
+  reescribir el motor en JavaScript, porque duplicaría las reglas, que es justo lo que el proyecto
+  prohíbe.
+- **D-W2. El motor corre en un Web Worker.** La interfaz no se congela mientras carga Pyodide. La página
+  tiene una CSP estricta (`script-src 'self'`, `connect-src 'self'`): el documento no puede enviar datos
+  a ningún sitio. El worker solo descarga código de jsDelivr. Una prueba de extremo a extremo comprueba
+  que todas las peticiones son GET a la propia página o a jsDelivr.
+- **D-W3. Textos con formato colombiano.** `web_api` convierte 1,750,905.50 en 1.750.905,50 en todo
+  texto dirigido a la persona, sin tocar las URL ni los valores numéricos.
+- **D-W4. Vista del trabajador con pocos datos.** Salario, quincena, horas por categoría y lo recibido.
+  Cada categoría se valora con el motor en una hora representativa de la quincena (día hábil o domingo,
+  a las 10:00 o a las 23:00). Descuentos: salud, pensión y fondo de solidaridad (regla
+  `aportes_trabajador`, verificada). No se calculan retención en la fuente ni libranzas, y se avisa.
+
 ## Decisiones abiertas (2026-11-24)
 
 Mientras el autor no responda, el motor usa la **propuesta** (marcada como supuesto). Montos de

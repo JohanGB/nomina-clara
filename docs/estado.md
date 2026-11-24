@@ -24,7 +24,11 @@ Un commit por tarea (sin push). Última actualización: 2026-11-24.
   plantillas en `web/plantillas/`, documentación en `docs/plantilla_cuadro.md`. Errores con fila y celda; cruces de
   medianoche, repetidos, nombres con otra escritura y solapes. 32 pruebas (1 por propiedades).
   **OCR de fotos: no hecho** (Tesseract no instalado; sin cifras de precisión). Documentado, no se promociona.
-- [ ] **5. Interfaz web estática** (Pyodide; empleador, trabajador, liquidación; Playwright)
+- [x] **5. Interfaz**: página estática en `web/` (Pyodide 0.29.5 en un Web Worker; primero celular; una pregunta
+  por pantalla; aviso «no es asesoría» con enlace al CST). Tres flujos: empleador (cuadro → recargos, alertas, costo
+  con citas), trabajador («¿me pagaron bien?») y liquidación. `web_api.py`, `web/construir.py` (holidays recortado
+  a Colombia: 190 KB). Regla nueva `aportes_trabajador` (verificada). 8 pruebas Playwright (Chromium, 390×844) que
+  comparan cada cifra con el motor y revisan que ningún dato salga del equipo. Primera carga unos 6 MB (D-W1).
 - [ ] **6. Cierre** (casos validados a mano, README bilingüe, CI, revisión de datos sensibles, etiqueta v1.0.0)
 
 ## Hallazgos de la sesión del 2026-11-16 (no documentada hasta hoy)

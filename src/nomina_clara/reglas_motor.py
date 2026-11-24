@@ -125,7 +125,7 @@ def _regla(nombre: str, fecha: dt.date) -> Regla:
 def _festivos(anio: int) -> dict[dt.date, str]:
     """Festivos de Colombia (Ley 51 de 1983, traslado a lunes) según la librería `holidays`,
     ajustados por las reglas del YAML (p. ej. excluir la Virgen de Chiquinquirá)."""
-    base = dict(holidays.CO(years=anio).items())
+    base = dict(holidays.CO(years=anio, language="es").items())   # nombres en español en todo sistema
     try:
         incluir_chiq = regla("festivo_virgen_chiquinquira", dt.date(anio, 12, 31)).valor
     except ValueError:
