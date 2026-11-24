@@ -13,7 +13,7 @@ from nomina_clara.optimizador import Plantilla, Problema, Trabajador, demanda_po
 lunes = dt.date(2026, 11, 9)
 plantillas = [Plantilla("M", 6, 8), Plantilla("T", 14, 8), Plantilla("N", 22, 8)]
 trabajadores = [Trabajador("Persona 1", 1_750_905), Trabajador("Persona 2", 1_750_905, no_disponible={lunes}),
-                Trabajador("Persona 3", 1_000_517, jornada_semanal_pactada=24)]   # tiempo parcial
+                Trabajador("Persona 3", 1_000_518, jornada_semanal_pactada=24)]   # tiempo parcial
 demanda = demanda_por_horas(lunes, 2, {h: 1 for h in range(6, 22)},             # entre semana
                             {h: 1 for h in range(8, 20)})                         # fin de semana y festivos
 pr = Problema(lunes, 2, plantillas, trabajadores, demanda)

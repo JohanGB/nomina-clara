@@ -1,0 +1,6 @@
+﻿empleado;fecha;entrada;salida;salario_mensual;jornada_semanal;sector;nota
+Vigilante 1;2026-11-09;06:00;18:00;1750905;;seguridad;turno de 12 h (sector exceptuado)
+Vigilante 1;2026-11-10;18:00;06:00;;;;cruza la medianoche
+Vigilante 2;2026-11-09;18:00;06:00;1750905;;seguridad;
+Cajera 1;2026-11-15;08:00;14:00;1000518;24;;"domingo; tiempo parcial 24 h"
+Cajera 1;2026-11-16;08:00;14:00;;;;lunes festivo
