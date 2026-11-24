@@ -16,7 +16,10 @@ Un commit por tarea (sin push). Última actualización: 2026-11-24.
 - [x] **2. Doméstico, aprendices y salario integral**: `domestico.py`, `aprendiz.py`, `salario_integral.py`;
   13 reglas nuevas (11 verificadas); la liquidación ya acepta salario integral; 93 pruebas (18 nuevas, 4 por propiedades).
   Ley 2466 verificada: el aprendiz en fase práctica tiene todas las prestaciones y parafiscales (Decreto 1072 compilado).
-- [ ] **3. Optimizador de turnos** (PuLP + CBC; verificado con el motor; fuerza bruta en un caso pequeño; tiempo de cómputo)
+- [x] **3. Optimizador de turnos**: `optimizador.py` (PuLP + CBC), costo exacto del motor vía `turnos.valor_tramo`;
+  regla nueva `descanso_semanal_minimo_horas` (verificada) y `turnos.alertas_descanso_semanal`. Verificado con el
+  motor en 6 casos aleatorios; coincide con la fuerza bruta. 16 personas × 4 semanas: 4,3 s (CBC), 12 s de punta
+  a punta en 7,8 GB. Detalle en `docs/optimizador.md`.
 - [ ] **4. Lectura de cuadros de turnos** (plantilla Excel/CSV, lector tolerante; OCR solo si sobra tiempo)
 - [ ] **5. Interfaz web estática** (Pyodide; empleador, trabajador, liquidación; Playwright)
 - [ ] **6. Cierre** (casos validados a mano, README bilingüe, CI, revisión de datos sensibles, etiqueta v1.0.0)

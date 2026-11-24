@@ -59,13 +59,16 @@ Ningún valor legal **verificado** resultó distinto del que tenía v0.1: 19 h d
   Social (inexequible desde el 20-jun-2023, C-276 de 2021); el redondeo del IBC al peso o al
   múltiplo que exija la planilla PILA.
 - **D9. Rendimiento.** `regla()` usa caché; un mes de turnos de un trabajador se liquida en
-  milisegundos y la suite completa corre en unos 1–2 s (cabe sin problema en 8 GB de RAM).
+  milisegundos. La suite completa (v1.0, con el optimizador) corre en unos 25 s en el portátil de
+  referencia (8 GB, i3-1115G4); el grueso es el optimizador, que se verifica minuto a minuto con el motor.
 
 ## v0.3 · Liquidación del contrato (11-nov-2026)
 
 - **D-L1. Alcance.** Contrato ordinario (indefinido, fijo, obra o labor) y siete motivos de terminación.
   Lo que la ley prevé pero el motor no calcula falla con `FueraDeAlcance` y un mensaje claro, en vez de
-  dar un número equivocado: salario integral y régimen transitorio del art. 64 (10 años al 1-ene-1991).
+  dar un número equivocado: régimen transitorio del art. 64 (10 años al 1-ene-1991). El salario integral
+  se liquida desde v1.0 (sin cesantías, intereses ni prima; vacaciones e indemnización sobre el salario
+  integral completo).
 - **D-L2. Base de cesantías (art. 253).** Si hay historial y los 3 últimos meses son iguales, se usa ese
   valor; si varió, el promedio de 12 meses. Si al historial le faltan meses, se promedia lo que hay y se
   emite una alerta (no se rellena nada).
@@ -78,6 +81,31 @@ Ningún valor legal **verificado** resultó distinto del que tenía v0.1: 19 h d
 - **D-L6. Verificación sin el Gestor Normativo para dos leyes.** La Ley 1 de 1963 y la Ley 995 de 2005 se
   leyeron en el normograma de Colpensiones (entidad pública) y quedan `verificado` con esa URL. Se pide al
   autor contrastarlas con Función Pública (`verificacion_reglas.md`, punto 8).
+
+## v1.0 · Regímenes especiales y optimizador (24-nov-2026)
+
+- **D-R1. Un módulo por régimen, mismos bloques.** `salario_integral.py`, `aprendiz.py` y `domestico.py`
+  arman sus rubros con `rubros_aportes`, `rubros_parafiscales_icbf_sena` y `rubros_provisiones` de
+  `costo_empleador.py`; solo cambian bases y exclusiones, y esas diferencias son reglas del YAML.
+- **D-R2. Doméstico interno: extra solo por día.** Excluido de la jornada máxima (CST art. 162) pero con
+  10 h diarias como límite (C-372 de 1998): `liquidar_turnos(tope_diario_horas=10, limite_semanal=False)`.
+- **D-O1. Optimizador con el costo exacto del motor.** El motor marca como extra los últimos minutos de
+  la semana que pasan del límite; el costo se descompone en valor ordinario por hora más la prima de
+  la «cola extra», ambas calculadas con `turnos.valor_tramo` (que llama al motor). No hay tarifas
+  copiadas en el modelo; el costo del modelo y el del motor coinciden al centavo en todas las pruebas.
+- **D-O2. PuLP + CBC, no OR-Tools.** PuLP ya estaba instalado y trae CBC; OR-Tools no y pesa más. Con
+  los tamaños de una tienda o un turno de vigilancia (hasta 16 personas, 4 semanas) CBC resuelve en
+  segundos.
+- **D-O3. Descanso semanal conservador.** El modelo exige un día calendario libre por semana (siempre da
+  24 h continuas o más). La ley pide 24 h continuas, que también se pueden lograr a caballo entre dos
+  días (salir el martes a las 14:00 y entrar el miércoles a las 14:00). El cuadro nunca viola la regla,
+  pero en casos así puede costar algo más que el óptimo legal estricto. El verificador usa la regla exacta.
+- **D-O4. Compensatorio dentro del horizonte.** Por cada domingo o festivo trabajado, un día laborable
+  libre en la semana siguiente; los de la última semana vencen fuera del cuadro y no se exigen (el
+  motor los reporta como «no verificables»). El modelo trata todo trabajo dominical como si diera
+  compensatorio (habitual, u ocasional con compensatorio elegido): es lo más exigente.
+- **D-O5. Objetivo: lo que se paga además del salario.** Recargos y horas extra. Los salarios son fijos;
+  los aportes y prestaciones sobre los recargos crecen con ellos y no cambian el orden de los cuadros.
 
 ## Decisiones abiertas (2026-11-24)
 

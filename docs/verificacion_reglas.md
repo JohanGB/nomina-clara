@@ -25,9 +25,9 @@ lectura en Función Pública queda para el autor (abajo).
 
 ## Resultado
 
-**54 de 61 versiones de reglas verificadas** (eran 20 de 41 en v0.2 y 39 de 48 al empezar el cierre). De
-las 61, 13 son de la Tarea 2 (salario integral, aprendices, servicio doméstico y dotación); 11 de ellas quedaron
-verificadas.
+**55 de 62 versiones de reglas verificadas** (eran 20 de 41 en v0.2 y 39 de 48 al empezar el cierre). De
+las 62, 13 son de la Tarea 2 (salario integral, aprendices, servicio doméstico y dotación; 11 verificadas) y
+1 de la Tarea 3 (descanso semanal de 24 h, verificada).
 En esta revisión pasaron a `verificado`: el inicio nocturno de 2017 y el tope original de horas extra
 (con la fecha corregida), el festivo de la Virgen de Chiquinquirá (fecha corregida; la demanda sigue en
 estudio) y la regla nueva de la hora extra completa (C11). Se reforzaron con el texto del Diario Oficial
@@ -64,6 +64,8 @@ Oficial 51.736 de 15-jul-2021, y la ley «empezará a regir a partir de la fecha
 
 ## Tabla por regla
 
+**55 de 62** versiones de reglas verificadas contra el texto oficial.
+
 | Regla | Desde | Valor | Norma | Estado | Consulta | Cita o motivo |
 |---|---|---|---|---|---|---|
 | `aportes_empleador` | 2017-01-01 | salud: 0.085; pension: 0.12; caja_compensacion: 0.04; icbf: 0.03; s… | Ley 1122 de 2007, Ley 100 de 1993, Decreto 4982 de 2007, Ley 21 de 1982, Ley 89 de 1988 y Decreto 1772 de 1994 | **verificado** | 2026-11-16 | [texto](http://www.secretariasenado.gov.co/senado/basedoc/ley_0100_1993.html) «Los empleadores pagarán el 75% de la cotización total» |
@@ -82,6 +84,7 @@ Oficial 51.736 de 15-jul-2021, y la ley «empezará a regir a partir de la fecha
 | `cotizacion_por_semanas` | 2013-11-20 | dias_menos_de: 30; salario_menor_a_smmlv: 1; tabla: …; valor_semana… | Decreto 2616 de 2013 | **verificado** | 2026-11-24 | [texto](https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=65326) «Para el Sistema de Riesgos Laborales, el ingreso base de cotización será el salario mínimo legal mensual vigente.» |
 | `cotizacion_salud_total` | 2007-01-01 | total: 0.125; empleador: 0.085; trabajador: 0.04; base_minima_smmlv: 1 | Ley 1122 de 2007 | **verificado** | 2026-11-24 | [texto](http://www.secretariasenado.gov.co/senado/basedoc/ley_1122_2007.html) «del 12,5% del ingreso o salario base de cotización, el cual no podrá ser inferior al salario mínimo. La cotización a cargo del empleador será del 8.5% y a cargo del empleado del 4%» |
 | `derechos_trabajo_dominical` | 1990-01-01 | ocasional: eleccion_trabajador; habitual: recargo_y_compensatorio | Ley 50 de 1990 | **verificado** | 2026-11-11 | [texto](https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=281) «tiene derecho a un descanso compensatorio remunerado, o a una retribución en dinero» |
+| `descanso_semanal_minimo_horas` | 1991-01-01 | 24 | Ley 50 de 1990 | **verificado** | 2026-11-24 | [texto](https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=281) «el empleador está obligado a dar descanso dominical remunerado a todos sus trabajadores. Este descanso tiene una duración mínima de veinticuatro (24) horas.» |
 | `domestico_aportes_hogar` | 1990-01-01 | caja_compensacion: True; icbf: False; sena: False | Decreto 1072 de 2015 (afiliación a caja por la persona natural); práctica sobre SENA e ICBF | por verificar | — | Pendiente: La afiliación a caja la ordena el Decreto 1072 de 2015 (compilación de la Cancillería, no leída aquí). Que el hogar no aporte al SENA ni al ICBF sale de fuentes secundarias; falta el texto de la Ley 21 de 1982 y de la Ley 89 de 1988 sobre quién está obligado. |
 | `domestico_auxilio_interno` | 1990-01-01 | False | Supuesto S25: el auxilio paga el desplazamiento; quien reside en el sitio de trabajo no se desplaza | por verificar | — | Pendiente: Los decretos del auxilio no excluyen al interno de forma expresa. Supuesto S25. |
 | `domestico_contrato_escrito` | 2025-06-25 | contrato_escrito: True; registro_pila: True; prestaciones_ley_1788:… | Ley 2466 de 2025 | **verificado** | 2026-11-24 | [texto](https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=260676) «los trabajadores y las trabajadoras del servicio doméstico deben ser vinculadas mediante contrato de trabajo escrito» |

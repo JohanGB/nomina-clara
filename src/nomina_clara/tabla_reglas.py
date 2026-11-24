@@ -2,6 +2,7 @@
 
     python -m nomina_clara.tabla_reglas            # tabla completa (docs/verificacion_reglas.md)
     python -m nomina_clara.tabla_reglas --resumen  # conteo y una fila por regla (README)
+    python -m nomina_clara.tabla_reglas --escribir # reescribe la tabla en docs/verificacion_reglas.md
 
 Así la documentación no se desfasa del YAML: el YAML es la única fuente.
 """
@@ -68,9 +69,30 @@ def tabla_resumen() -> str:
     return "\n".join(filas)
 
 
+MARCA = "## Tabla por regla"
+
+
+def escribir(doc) -> None:
+    """Reemplaza todo lo que sigue a MARCA en `doc` por el conteo y la tabla completa."""
+    from pathlib import Path
+    doc = Path(doc)
+    texto = doc.read_text(encoding="utf-8")
+    if MARCA not in texto:
+        raise ValueError(f"{doc} no tiene la sección '{MARCA}'")
+    ver, tot = conteo()
+    cabeza = texto.split(MARCA)[0]
+    doc.write_text(f"{cabeza}{MARCA}\n\n**{ver} de {tot}** versiones de reglas verificadas contra el texto "
+                   f"oficial.\n\n{tabla_completa()}\n", encoding="utf-8")
+
+
 def main(argv: list[str]) -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
+    if "--escribir" in argv:
+        from pathlib import Path
+        escribir(Path(__file__).resolve().parents[2] / "docs" / "verificacion_reglas.md")
+        print("docs/verificacion_reglas.md actualizado:", "%d de %d" % conteo())
+        return
     ver, tot = conteo()
     print(f"**{ver} de {tot}** versiones de reglas verificadas contra el texto oficial.\n")
     print(tabla_resumen() if "--resumen" in argv else tabla_completa())

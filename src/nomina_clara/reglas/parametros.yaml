@@ -985,3 +985,20 @@ dotacion:
       entrega lleva más de tres meses. Aplica también al servicio doméstico (empleador con uno o más
       trabajadores permanentes). El valor de cada entrega lo informa el usuario. Fecha de inicio
       convencional (Ley 11 de 1984; no se leyó su fecha de publicación).
+
+# Descanso semanal obligatorio (Tarea 3, 2026-11-24).
+descanso_semanal_minimo_horas:
+  - desde: 1991-01-01
+    valor: 24
+    fuente: "CST art. 172 (subrogado por la Ley 50 de 1990, art. 25)"
+    estado: verificado
+    norma: "Ley 50 de 1990"
+    articulo: "25 (subroga el art. 172 CST)"
+    url: "https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=281"
+    consultado: 2026-11-24
+    cita_textual: "el empleador está obligado a dar descanso dominical remunerado a todos sus trabajadores. Este descanso tiene una duración mínima de veinticuatro (24) horas."
+    nota: >-
+      Salvo la jornada de 36 h del art. 20 lit. c) de la Ley 50 (no modelada). El motor exige en cada
+      semana lunes-domingo un intervalo libre continuo de al menos 24 h; el día de descanso puede ser
+      distinto del domingo cuando se trabaja el domingo (compensatorio, arts. 180-183). Fecha:
+      publicación de la Ley 50 de 1990.

@@ -122,6 +122,7 @@ def liquidar_turnos(
     tope_diario_horas: float | None = None,
     valor_hora_jornada_pactada: bool = False,
     limite_semanal: bool = True,
+    todo_extra: bool = False,
 ) -> list[Linea]:
     """Valora cada minuto trabajado y agrupa por concepto con su cita legal.
 
@@ -129,6 +130,7 @@ def liquidar_turnos(
     parcial: salario / (horas pactadas × factor)); por defecto usa la jornada máxima legal.
     `limite_semanal=False` no cuenta horas extra por semana, solo por `tope_diario_horas`
     (trabajadores excluidos de la jornada máxima, p. ej. el doméstico interno: CST art. 162).
+    `todo_extra=True` valora todos los minutos como extra (lo usa `valor_tramo`).
     """
     _validar_jornada(jornada_semanal_pactada)
     if tope_diario_horas is not None and tope_diario_horas <= 0:
@@ -147,7 +149,8 @@ def liquidar_turnos(
             lunes = _lunes(f)
             usados_semana[lunes] += 1
             usados_dia[f] += 1
-            extra = limite_semanal and usados_semana[lunes] > _limite_semana(lunes, jornada_semanal_pactada) * 60
+            extra = todo_extra or (limite_semanal and
+                                   usados_semana[lunes] > _limite_semana(lunes, jornada_semanal_pactada) * 60)
             if tope_diario_horas is not None and usados_dia[f] > tope_diario_horas * 60:
                 extra = True
 
@@ -194,6 +197,18 @@ def liquidar_turnos(
             m += UN_MIN
 
     return sorted(agrupado.values(), key=lambda l: (-l.valor, l.concepto))
+
+
+def valor_tramo(inicio: dt.datetime, fin: dt.datetime, salario_mensual: float, extra: bool,
+                jornada_valor_hora: float | None = None) -> float:
+    """Lo que el motor paga ADEMÁS del salario por el tramo [inicio, fin), todo ordinario o todo
+    extra. Usa `liquidar_turnos`, así que aplica exactamente las mismas reglas. El optimizador de
+    turnos arma su función de costo con esto (sin copiar reglas)."""
+    lineas = liquidar_turnos([Turno(inicio, fin)], salario_mensual,
+                             jornada_semanal_pactada=jornada_valor_hora,
+                             valor_hora_jornada_pactada=jornada_valor_hora is not None,
+                             limite_semanal=False, todo_extra=extra)
+    return sum(l.valor for l in lineas)
 
 
 def total_recargos(lineas: list[Linea]) -> float:
@@ -265,3 +280,30 @@ def alertas_legales(
         if h > 12:
             alertas.append(f"Turno {t.inicio:%Y-%m-%d %H:%M} de {h:.1f} h: revisar jornada y descansos")
     return alertas
+
+
+def alertas_descanso_semanal(turnos: list[Turno], semanas: list[dt.date] | None = None) -> list[str]:
+    """Cada semana (lunes 00:00 a lunes siguiente 00:00) debe tener un intervalo libre continuo de
+    al menos `descanso_semanal_minimo_horas` (CST art. 172; verificado). `semanas`: lunes a revisar
+    (por defecto, las semanas con algún turno)."""
+    orden = validar_turnos(turnos)
+    if semanas is None:
+        semanas = sorted({_lunes(t.inicio.date()) for t in orden} | {_lunes(t.fin.date()) for t in orden
+                                                                       if t.fin.time() != dt.time()})
+    out = []
+    for lunes in semanas:
+        r = regla("descanso_semanal_minimo_horas", lunes)
+        ini = dt.datetime.combine(lunes, dt.time())
+        fin = ini + dt.timedelta(days=7)
+        cursor, mayor = ini, dt.timedelta(0)
+        for t in orden:
+            if t.fin <= ini or t.inicio >= fin:
+                continue
+            mayor = max(mayor, max(t.inicio, ini) - cursor)
+            cursor = max(cursor, min(t.fin, fin))
+        mayor = max(mayor, fin - cursor)
+        if mayor < dt.timedelta(hours=r.valor):
+            anio, sem, _ = lunes.isocalendar()
+            out.append(f"Semana {anio}-S{sem}: el descanso continuo más largo es de "
+                       f"{mayor.total_seconds() / 3600:.1f} h; el mínimo es {r.valor} h [{r.cita()}]")
+    return out
