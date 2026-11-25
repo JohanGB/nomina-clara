@@ -11,7 +11,7 @@ Reglas (parametros.yaml):
 
 Supuestos (docs/supuestos.md): un día de descanso obligatorio "trabajado" es una fecha con al
 menos un minuto de trabajo (S9); los festivos que no caen en domingo también generan
-compensatorio en el caso habitual (S10, lectura literal del art. 181); el valor de un
+compensatorio en el caso habitual (S10, verificado: Corte Suprema, SL3567-2019); el valor de un
 compensatorio es un día de salario ordinario = salario mensual / 30 (S11).
 """
 from __future__ import annotations

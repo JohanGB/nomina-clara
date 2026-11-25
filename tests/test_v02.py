@@ -46,7 +46,7 @@ def test_cita_expone_estado_y_fecha_de_consulta():
 
 def test_valores_verificados_en_texto_oficial():
     assert regla("salario_minimo", dt.date(2025, 6, 1)).valor == 1_423_500          # Decreto 1572/2024
-    assert regla("inicio_nocturno", dt.date(2025, 12, 25)).valor == 19              # Ley 2466 art. 10
+    assert regla("inicio_nocturno", dt.date(2025, 12, 26)).valor == 19              # Ley 2466 art. 10
     assert regla("tope_horas_extra", NOV).valor["diario"] == 2                      # Ley 2466 art. 13
     assert regla("tope_horas_extra", NOV).valor["semanal"] == 12
     assert regla("dominical_habitual_desde_dias", NOV).valor == 3                   # Ley 2466 art. 14 par. 1

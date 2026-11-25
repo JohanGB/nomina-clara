@@ -21,16 +21,16 @@ y las decisiones en [decisiones.md](decisiones.md).
 | # | Supuesto | Dónde |
 |---|---|---|
 | S9 | Un día de descanso obligatorio cuenta como trabajado con 1 minuto de trabajo | `compensatorio.py` |
-| S10 | Los festivos que no caen en domingo también generan compensatorio en el caso habitual | YAML `compensatorio_incluye_festivos` |
+| S10 | ~~Los festivos que no caen en domingo también generan compensatorio~~ **Verificado**: Corte Suprema, SL3567-2019 (2026-11-24) | YAML `compensatorio_incluye_festivos` |
 | S11 | Un compensatorio vale un día de salario = salario mensual / 30 | `compensatorio.py` |
 | S12 | El compensatorio no otorgado se cuenta como pasivo de un día de salario | `compensatorio.py` |
 | S12b | ~~En la cotización por semanas, la ARL se liquida sobre 1 SMMLV~~ **Verificado**: Decreto 2616 de 2013, art. 5 (2026-11-24) | YAML `cotizacion_por_semanas.arl_base` |
 | S13 | Tiempo parcial con 30 días laborados o salario ≥ 1 SMMLV: IBC mensual mínimo de 1 SMMLV | `tiempo_parcial.py` |
 | S14 | En la cotización por semanas, ICBF y SENA (si no hay exoneración) se liquidan sobre la nómina real | `tiempo_parcial.py` |
 | S15 | Sin lista de compensatorios, se infiere que el primer día laborable libre de la semana siguiente lo es | `compensatorio.py` |
-| S16 | Auxilio de transporte a tiempo parcial proporcional a los días laborados | YAML `auxilio_transporte_tiempo_parcial` |
-| S17 | Semana que cruza un cambio de jornada máxima: se usa el menor límite | `turnos.py` (D2) |
-| S18 | El inicio nocturno a las 7 p. m. rige el 25-dic-2025 (sanción + 6 meses), no el 26 | YAML `inicio_nocturno` |
+| S16 | ~~Auxilio de transporte a tiempo parcial proporcional a los días laborados~~ **Verificado**: Decreto 1258 de 1959, art. 5 (2026-11-24) | YAML `auxilio_transporte_tiempo_parcial` |
+| S17 | Semana que cruza un cambio de jornada máxima: se usa el menor límite (**confirmado por el autor**, A1) | `turnos.py` (D2) |
+| S18 | ~~El inicio nocturno a las 7 p. m. rige el 25-dic-2025~~ **Decisión del autor (A2)**: rige el 26-dic-2025 (Ley 4 de 1913, arts. 59 y 60) | YAML `inicio_nocturno` |
 
 ## Supuestos nuevos (v0.3, liquidación)
 | # | Supuesto | Dónde |
@@ -45,8 +45,8 @@ y las decisiones en [decisiones.md](decisiones.md).
 | # | Supuesto | Dónde |
 |---|---|---|
 | S24 | ~~El aprendiz no causa parafiscales~~ **Verificado y corregido**: en fase práctica o dual sí los causa, con la exoneración del art. 114-1 (Decreto 1072, art. 2.2.6.3.3.6, par. 1) | YAML `aprendiz_parafiscales` |
-| S25 | La trabajadora doméstica interna no recibe auxilio de transporte (no se desplaza) | YAML `domestico_auxilio_interno` |
-| S26 | El hogar empleador aporta a caja pero no a SENA ni ICBF | YAML `domestico_aportes_hogar` |
+| S25 | ~~La trabajadora doméstica interna no recibe auxilio de transporte~~ **Verificado**: Corte Suprema, 30-jun-1989, citada por Función Pública (2026-11-24) | YAML `domestico_auxilio_interno` |
+| S26 | El hogar empleador aporta a caja (verificado, Decreto 721 de 2013) pero no a SENA ni ICBF (sigue por verificar: ningún texto leído lo excluye) | YAML `domestico_aportes_hogar` |
 | S27 | El salario en especie del doméstico se suma al costo del hogar con el valor pactado en el contrato | `domestico.py` |
 | S28 | La base de caja, ICBF y SENA del aprendiz es el apoyo pagado (nómina); la de seguridad social, 1 SMMLV | `aprendiz.py` |
 

@@ -20,6 +20,7 @@ Cada decisión dice qué se hizo, por qué y qué tiene que decidir el autor (si
 
 Ningún valor legal **verificado** resultó distinto del que tenía v0.1: 19 h desde el 25-dic-2025,
 80/90/100 % cada 1 de julio, 35/25/75 %, 2 h/12 h y SMMLV 2025 coinciden con el texto oficial.
+(El 2026-11-24 el autor movió el inicio de las 19 h al 26-dic-2025: decisión A2.)
 
 ## Decisiones de diseño
 
@@ -29,20 +30,22 @@ Ningún valor legal **verificado** resultó distinto del que tenía v0.1: 19 h d
   queda `por_verificar` porque lo que falta es justamente la fecha.
 - **D2. Semana con cambio de jornada máxima** (lunes 13 a domingo 19 de jul-2026, 44 → 42 h): se
   usa el **menor** límite vigente en algún día de la semana, que es lo más favorable al trabajador.
-  *El autor decide.* Alternativas: el límite del lunes (44) o un límite proporcional por días.
+  **Confirmado por el autor el 2026-11-24 (A1).** Alternativas descartadas: el límite del lunes (44)
+  o un límite proporcional por días. No se halló norma ni concepto que lo resuelva.
   Ejemplo: con 55,5 h esa semana, la regla elegida da 13,5 h extra; con la del lunes, 11,5 h.
 - **D3. Recargos.** Los del art. 168 se excluyen entre sí (verificado: la extra nocturna paga 75 %,
   no 35 % + 75 %). El dominical/festivo se **suma** (S3, por verificar).
 - **D4. Descanso compensatorio.** Se cuenta un día de descanso obligatorio "trabajado" con al menos
   1 minuto de trabajo (S9). Los festivos cuentan para la habitualidad (verificado) y, por defecto,
-  también generan compensatorio (S10, regla `compensatorio_incluye_festivos`). El valor de un
+  también generan compensatorio (S10, regla `compensatorio_incluye_festivos`, verificada con la
+  Corte Suprema, SL3567-2019). El valor de un
   compensatorio es un día de salario (salario / 30, S11). Si el cuadro no lo otorga, se reporta un
   pasivo igual a ese valor (S12). Si no se pasa la lista de compensatorios, se *infiere* que el
   primer día laborable libre de la semana siguiente lo es (S15). Esta inferencia es generosa para
   quien trabaja a tiempo parcial y ya tiene días libres: para auditar, use `descansos_otorgados`.
 - **D5. Tiempo parcial.** El salario mínimo es proporcional a las horas pactadas (art. 147). El
   valor hora usa la jornada pactada: salario / (horas × 5). El auxilio de transporte es
-  proporcional a los días laborados (S16, *decisión del autor*). La cotización es por semanas
+  proporcional a los días laborados (S16; verificado: Decreto 1258 de 1959, art. 5). La cotización es por semanas
   solo si se cumplen **las dos** condiciones: menos de 30 días laborados **y** salario menor a
   1 SMMLV. Si no, se cotiza el mes completo con IBC mínimo de 1 SMMLV (S13). La base de la ARL por
   semanas es 1 SMMLV (S12b), según el texto de la guía de la UGPP, cuyo ejemplo se contradice.
@@ -55,7 +58,9 @@ Ningún valor legal **verificado** resultó distinto del que tenía v0.1: 19 h d
 - **D8. No modelado (se documenta):** el empleador que se acoge al 100 % dominical antes de 2027;
   la jornada de 36 h en turnos sucesivos (excepción en los arts. 168, 180 y 181); el día de
   descanso pactado distinto al domingo (art. 179, par. 3); la cotización a tiempo parcial de
-  microempresas y hogares (Ley 2466, art. 34, pendiente de reglamentación); el Piso de Protección
+  microempresas y hogares (Ley 2466, art. 34, «Medidas de formalización y aportes a la Seguridad
+  Social en Microempresas y hogares», releído el 2026-11-24; para el servicio doméstico, art. 33,
+  par. 1, con remisión a la Ley 2381 de 2024; no se halló decreto que lo reglamente); el Piso de Protección
   Social (inexequible desde el 20-jun-2023, C-276 de 2021); el redondeo del IBC al peso o al
   múltiplo que exija la planilla PILA.
 - **D9. Rendimiento.** `regla()` usa caché; un mes de turnos de un trabajador se liquida en
@@ -79,8 +84,9 @@ Ningún valor legal **verificado** resultó distinto del que tenía v0.1: 19 h d
 - **D-L5. Moratoria (art. 65).** Se calcula aparte, por días de retardo. Desde el mes 25 corren intereses
   a una tasa que cambia cada mes: no se calculan y se avisa.
 - **D-L6. Verificación sin el Gestor Normativo para dos leyes.** La Ley 1 de 1963 y la Ley 995 de 2005 se
-  leyeron en el normograma de Colpensiones (entidad pública) y quedan `verificado` con esa URL. Se pide al
-  autor contrastarlas con Función Pública (`verificacion_reglas.md`, punto 8).
+  leyeron en el normograma de Colpensiones (entidad pública) y quedan `verificado` con esa URL. El
+  2026-11-24 la Ley 995 se releyó en Función Pública (coincide; pasa a esa URL). La Ley 1 de 1963 no tiene
+  ficha propia en Función Pública y se queda con Colpensiones.
 
 ## v1.0 · Regímenes especiales y optimizador (24-nov-2026)
 
@@ -126,17 +132,35 @@ Ningún valor legal **verificado** resultó distinto del que tenía v0.1: 19 h d
   a las 10:00 o a las 23:00). Descuentos: salud, pensión y fondo de solidaridad (regla
   `aportes_trabajador`, verificada). No se calculan retención en la fuente ni libranzas, y se avisa.
 
-## Decisiones abiertas (2026-11-24)
+## Decisiones del autor (2026-11-24)
 
-Mientras el autor no responda, el motor usa la **propuesta** (marcada como supuesto). Montos de
+Planteadas y cerradas el 2026-11-24: A1 y A2 las decidió el autor; A3 y A4 las resolvió el texto
+leído tras la consulta a Gemini ([consulta_gemini.md](consulta_gemini.md)); A5 y A6, el Decreto 2616 de
+2013. Ya no hay decisiones abiertas. Montos de
 noviembre de 2026: SMMLV 1.750.905, jornada 42 h, valor hora 8.337,64.
 
 | # | Decisión | Propuesta | Por qué | Ejemplo: cómo cambia el resultado |
 |---|---|---|---|---|
-| A1 (D2, S17) | Semana que cruza el cambio de jornada (13 al 19-jul-2026: 44 → 42 h) | **Menor límite** (42 h), como hoy | Favorabilidad (CST art. 21): ante dos lecturas, la más favorable al trabajador. Solo afecta una semana | 55,5 h esa semana: 13,5 h extra (menor) vs 11,5 h (lunes) vs 12,93 h (proporcional). Son 2 h que pasan de ordinarias a extra: **+20.844** frente a «lunes»; +5.955 frente a «proporcional» |
-| A2 (S18) | Inicio nocturno a las 7 p. m.: ¿25 o 26-dic-2025? | **25-dic-2025**, como hoy | «Seis meses después de la sanción» (25-jun) contados de fecha a fecha (Ley 4 de 1913, art. 59) dan el 25-dic; es además lo más favorable | Turno del 25-dic-2025 de 7 a 9 p. m.: 2 h × 6.470,45 × 35 % = **4.529** de recargo con la propuesta; 0 si rige el 26 |
-| A3 (S10) | ¿Los festivos generan compensatorio en el trabajo habitual? | **Sí**, como hoy | Los arts. 180–181 están en el capítulo «Remuneración del trabajo en días de descanso obligatorio», que cubre domingos y festivos; el texto no los distingue. Hay quien lee el art. 183 («descanso semanal») como solo domingos: por eso es decisión | Nov-2026 trabajando 5 domingos y 2 festivos (2 y 16): 7 compensatorios = 408.544,50 con la propuesta; 5 = 291.817,50 sin ella (**116.727** de diferencia) |
-| A4 (S16) | Auxilio de transporte a tiempo parcial | **Proporcional a los días laborados**, como hoy | El auxilio paga el desplazamiento; los decretos no lo dividen, pero no hay desplazamiento los días que no se trabaja. Es la práctica general | 18 h/sem, 13 días en el mes: auxilio 107.941 (propuesta) vs 249.095 (completo). Con el efecto en cesantías, intereses y prima, el costo baja **≈ 166.000** al mes |
-| A5 (S13) | Tiempo parcial que trabaja los 30 días (o gana ≥ 1 SMMLV): ¿IBC mínimo de 1 SMMLV? | **Sí**, como hoy | Ley 100, art. 18: el IBC no puede ser inferior a 1 SMMLV; la cotización por semanas exige trabajar **menos** de 30 días. La Ley 2466, art. 34, abre otra vía para micro y hogares, aún sin reglamentar | 21 h/sem todos los días, salario 875.453: pensión 210.109 + caja 70.036 + ARL 9.140 (propuesta) vs la mitad sobre el salario real: **+144.643** al mes |
+| A1 (D2, S17) · **decidida: menor límite** | Semana que cruza el cambio de jornada (13 al 19-jul-2026: 44 → 42 h) | **Menor límite** (42 h), como hoy | Favorabilidad (CST art. 21): ante dos lecturas, la más favorable al trabajador. Solo afecta una semana | 55,5 h esa semana: 13,5 h extra (menor) vs 11,5 h (lunes) vs 12,93 h (proporcional). Son 2 h que pasan de ordinarias a extra: **+20.844** frente a «lunes»; +5.955 frente a «proporcional» |
+| A2 (S18) · **decidida: 26-dic-2025** | Inicio nocturno a las 7 p. m.: ¿25 o 26-dic-2025? | **25-dic-2025**, como hoy | «Seis meses después de la sanción» (25-jun) contados de fecha a fecha (Ley 4 de 1913, art. 59) dan el 25-dic; es además lo más favorable | Turno del 25-dic-2025 de 7 a 9 p. m.: 2 h × 6.470,45 × 35 % = **4.529** de recargo con la propuesta; 0 si rige el 26 |
+| A3 (S10) · **resuelta: sí** | ¿Los festivos generan compensatorio en el trabajo habitual? | **Sí**, como hoy | Los arts. 180–181 están en el capítulo «Remuneración del trabajo en días de descanso obligatorio», que cubre domingos y festivos; el texto no los distingue. Hay quien lee el art. 183 («descanso semanal») como solo domingos: por eso es decisión | Nov-2026 trabajando 5 domingos y 2 festivos (2 y 16): 7 compensatorios = 408.544,50 con la propuesta; 5 = 291.817,50 sin ella (**116.727** de diferencia) |
+| A4 (S16) · **resuelta: proporcional** | Auxilio de transporte a tiempo parcial | **Proporcional a los días laborados**, como hoy | El auxilio paga el desplazamiento; los decretos no lo dividen, pero no hay desplazamiento los días que no se trabaja. Es la práctica general | 18 h/sem, 13 días en el mes: auxilio 107.941 (propuesta) vs 249.095 (completo). Con el efecto en cesantías, intereses y prima, el costo baja **≈ 166.000** al mes |
+| A5 (S13) · **resuelta: sí** | Tiempo parcial que trabaja los 30 días (o gana ≥ 1 SMMLV): ¿IBC mínimo de 1 SMMLV? | **Sí**, como hoy | Ley 100, art. 18: el IBC no puede ser inferior a 1 SMMLV; la cotización por semanas exige trabajar **menos** de 30 días. La Ley 2466, art. 34, abre otra vía para micro y hogares, aún sin reglamentar | 21 h/sem todos los días, salario 875.453: pensión 210.109 + caja 70.036 + ARL 9.140 (propuesta) vs la mitad sobre el salario real: **+144.643** al mes |
 | A6 (S12b) · **resuelta** | Base de la ARL en la cotización por semanas | **1 SMMLV**, como hoy. Resuelta en la Tarea 1: el Decreto 2616 de 2013, art. 5, dice «Para el Sistema de Riesgos Laborales, el ingreso base de cotización será el salario mínimo legal mensual vigente» | Es lo que dice el texto de la guía de la UGPP; su ejemplo usa el IBC por días y se contradice. Se intenta leer el Decreto 2616 en la Tarea 1 | 13 días (2 semanas), riesgo I: 9.139,72 (propuesta) vs 4.569,86 sobre 2 semanas: **4.570** al mes |
 | A7 | Cuatro fechas que la sesión del 16-nov marcó como `discrepante` (`docs/estado.md`) | **Adoptar la fecha de la fuente** (aplicado en la Tarea 1) | Son fechas leídas en el texto oficial; las del YAML eran convencionales | **Ningún efecto** en cálculos de 2025 en adelante. El 75 % dominical tiene dos fechas (27-dic-2002 para contratos nuevos, 1-abr-2003 para los anteriores): se usa la primera y queda `por_verificar` porque depende del contrato |
+
+### Cómo se cerraron (2026-11-24)
+
+- **A1.** El autor confirma el menor límite. Gemini no halló norma ni concepto (punto 7).
+- **A2.** El autor elige el **26-dic-2025**. La Ley 4 de 1913 (leída en Función Pública) dice que los
+  plazos terminan «a la medianoche del último día del plazo» (art. 59) y que los derechos que esperan un
+  plazo nacen «a la medianoche del día en que termine» (art. 60): seis meses desde el 25-jun vencen al
+  terminar el 25-dic y la regla rige el 26. Cambia el YAML (`inicio_nocturno` desde 2025-12-26). Efecto:
+  el turno del 25-dic-2025 de 7 a 9 p. m. ya no lleva recargo nocturno (4.529 pesos menos).
+- **A3.** Corte Suprema, SL3567-2019 (ficha de relatoría): los compensatorios «proceden cuando se labora
+  un día de descanso obligatorio, esto es, un domingo o un festivo». Gemini la citó al revés. Sin cambio
+  en el motor.
+- **A4.** Decreto 1258 de 1959, art. 5: el auxilio «se pagará únicamente en los días en que el
+  trabajador preste sus servicios». Sin cambio en el motor.
+- **A5.** Ley 100, art. 18 (IBC no inferior a 1 SMMLV), y Decreto 2616 de 2013 (cotización por semanas
+  solo con menos de 30 días y salario menor a 1 SMMLV), ya leído en la Tarea 1. Sin cambio en el motor.

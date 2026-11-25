@@ -11,8 +11,8 @@ SAL = 1750905
 
 
 def test_reglas_por_vigencia():
-    assert regla("inicio_nocturno", dt.date(2025, 12, 24)).valor == 21
-    assert regla("inicio_nocturno", dt.date(2025, 12, 25)).valor == 19
+    assert regla("inicio_nocturno", dt.date(2025, 12, 25)).valor == 21   # decisión A2
+    assert regla("inicio_nocturno", dt.date(2025, 12, 26)).valor == 19
     assert regla("recargo_dominical_festivo", dt.date(2026, 6, 30)).valor == 0.80
     assert regla("recargo_dominical_festivo", dt.date(2026, 7, 1)).valor == 0.90
     assert regla("recargo_dominical_festivo", dt.date(2027, 7, 1)).valor == 1.00

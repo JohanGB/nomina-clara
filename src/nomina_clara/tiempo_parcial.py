@@ -2,14 +2,14 @@
 
 - Salario mínimo proporcional a las horas efectivamente trabajadas (CST art. 147; verificado).
 - Valor hora = salario / (horas semanales pactadas × factor) (S1, por verificar).
-- Auxilio de transporte proporcional a los días laborados (por verificar; decisión del autor).
+- Auxilio de transporte proporcional a los días laborados (Decreto 1258 de 1959, art. 5; verificado).
 - Prestaciones proporcionales: mismas fórmulas que a tiempo completo sobre el salario pactado.
 - Cotización por semanas para quienes laboran menos de 30 días en el mes y ganan menos de
   1 SMMLV (Decreto 2616 de 2013 compilado en el Decreto 1072 de 2015; tabla verificada contra
   la guía de la UGPP): 1-7 días = 1 semana, 8-14 = 2, 15-21 = 3, 22-29 = 4; cada semana vale
   1/4 de SMMLV; se cotiza a pensión, ARL y caja; salud NO (régimen subsidiado o beneficiario).
 - Si no se cumplen ambas condiciones, se cotiza el mes completo con IBC mínimo de 1 SMMLV
-  (S13, por verificar; decisión del autor para quien trabaja todos los días pocas horas).
+  (S13: Ley 100, art. 18, y Decreto 2616 de 2013; decisión A5 resuelta).
 - El Piso de Protección Social (art. 193 Ley 1955 de 2019) es inexequible desde el 20-jun-2023
   (C-276 de 2021; verificado) y no se modela.
 """

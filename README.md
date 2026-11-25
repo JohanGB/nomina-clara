@@ -10,7 +10,7 @@ desde cuándo rige, de qué norma sale y si esa regla ya se contrastó con el te
 > real, lea el texto oficial ([Código Sustantivo del Trabajo](http://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html))
 > o consulte a un abogado laboral.
 
-Versión **1.0.0** (24-nov-2026). **56 de 63** versiones de reglas verificadas contra la fuente primaria.
+Versión **1.0.0** (24-nov-2026). **59 de 63** versiones de reglas verificadas contra la fuente primaria.
 
 ## Cómo correrlo
 
@@ -41,7 +41,7 @@ descarga el código de Pyodide, desde jsDelivr.
 | Regímenes | Tiempo parcial y por horas, servicio doméstico (interno, externo, por días), aprendices (Ley 2466) y salario integral | `tiempo_parcial.py`, `domestico.py`, `aprendiz.py`, `salario_integral.py` |
 
 La Ley 2466 de 2025 y la Ley 2101 de 2021 cambian las reglas en fechas escalonadas: el trabajo
-nocturno empieza a las 7 p. m. desde el 25-dic-2025; el recargo dominical sube de 75 % a 100 % entre 2025
+nocturno empieza a las 7 p. m. desde el 26-dic-2025; el recargo dominical sube de 75 % a 100 % entre 2025
 y 2027; la jornada baja a 42 h el 15-jul-2026. El motor evalúa **cada minuto con la regla vigente ese día**.
 
 ## Arquitectura
@@ -82,10 +82,10 @@ Detalle, motivos de lo pendiente y enlaces en [docs/verificacion_reglas.md](docs
 | `aprendiz_parafiscales` | 1 | 1 | lectiva: …; practica: …; base_cotizacion_smmlv: 1; prestaciones_cue… (verificado) |
 | `auxilio_transporte` | 2 | 2 | 249095 (verificado) |
 | `auxilio_transporte_en_base_prestaciones` | 1 | 1 | cesantias: True; prima: True; vacaciones: False; ibc: False (verificado) |
-| `auxilio_transporte_tiempo_parcial` | 1 | 0 | proporcional_dias_laborados (por verificar) |
+| `auxilio_transporte_tiempo_parcial` | 1 | 1 | proporcional_dias_laborados (verificado) |
 | `auxilio_transporte_tope_smmlv` | 1 | 1 | 2 (verificado) |
 | `cesantias_base_salario` | 1 | 1 | meses_sin_variacion: 3; meses_promedio: 12 (verificado) |
-| `compensatorio_incluye_festivos` | 1 | 0 | True (por verificar) |
+| `compensatorio_incluye_festivos` | 1 | 1 | True (verificado) |
 | `compensatorio_plazo` | 1 | 1 | semana_siguiente (verificado) |
 | `convencion_dias_comerciales` | 1 | 0 | dias_mes: 30; dias_anio: 360 (por verificar) |
 | `cotizacion_por_semanas` | 1 | 1 | dias_menos_de: 30; salario_menor_a_smmlv: 1; tabla: …; valor_semana… (verificado) |
@@ -93,7 +93,7 @@ Detalle, motivos de lo pendiente y enlaces en [docs/verificacion_reglas.md](docs
 | `derechos_trabajo_dominical` | 1 | 1 | ocasional: eleccion_trabajador; habitual: recargo_y_compensatorio (verificado) |
 | `descanso_semanal_minimo_horas` | 1 | 1 | 24 (verificado) |
 | `domestico_aportes_hogar` | 1 | 0 | caja_compensacion: True; icbf: False; sena: False (por verificar) |
-| `domestico_auxilio_interno` | 1 | 0 | False (por verificar) |
+| `domestico_auxilio_interno` | 1 | 1 | False (verificado) |
 | `domestico_contrato_escrito` | 1 | 1 | contrato_escrito: True; registro_pila: True; prestaciones_ley_1788:… (verificado) |
 | `domestico_jornada_interno` | 1 | 1 | max_horas_diarias: 10; exceso_es_extra: True (verificado) |
 | `dominical_habitual_desde_dias` | 1 | 1 | 3 (verificado) |
@@ -151,7 +151,7 @@ from and whether it was checked against the official text.
 > **This is not legal advice.** It is an educational tool. Every value cites its legal source; read the
 > official text or ask a labor lawyer before relying on it.
 
-Version **1.0.0**. **56 de 63** rule versions verified against primary sources.
+Version **1.0.0**. **59 de 63** rule versions verified against primary sources.
 
 ### Run it
 

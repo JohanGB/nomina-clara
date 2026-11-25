@@ -1,7 +1,7 @@
 """Ejemplo: trabajadora por horas en una cafetería, noviembre de 2026.
 
 Pacta 20 h a la semana: jueves a domingo de 4:00 p. m. a 9:00 p. m. (5 h por turno).
-Desde el 25-dic-2025 el trabajo nocturno empieza a las 7:00 p. m., así que cada turno tiene
+Desde el 26-dic-2025 el trabajo nocturno empieza a las 7:00 p. m., así que cada turno tiene
 2 h nocturnas. Trabaja todos los domingos del mes → trabajo dominical HABITUAL → además del
 recargo, debe recibir un descanso compensatorio remunerado la semana siguiente.
 El cuadro de turnos solo marca dos compensatorios.

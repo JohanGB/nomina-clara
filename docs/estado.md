@@ -9,7 +9,7 @@ Un commit por tarea (sin push). Última actualización: 2026-11-24.
   - [x] `git init` (no había repositorio) con `.gitignore` (cachés, datos y los dos PROMPT, que traen datos personales)
   - [x] `pytest -q` en Windows (PowerShell, Python 3.11.9): 72 de 72 pasan; los 3 ejemplos corren con `PYTHONIOENCODING=cp1252`
   - [x] Corregir: la hora extra se pagaba solo con su recargo, sin la hora ordinaria (ver decisiones.md, C11); 74 pruebas
-  - [x] Mensaje único al autor con las decisiones abiertas, cada una con propuesta, porqué y ejemplo numérico (A1–A7 en decisiones.md; enviado el 2026-11-24, sin respuesta aún)
+  - [x] Mensaje único al autor con las decisiones abiertas, cada una con propuesta, porqué y ejemplo numérico (A1–A7 en decisiones.md; enviado el 2026-11-24 y cerrado ese día, Tarea 7)
 - [x] **1. Reglas `por_verificar`** → **43 de 48** verificadas (eran 39 de 48). Quedan 5, con motivo en
   `verificacion_reglas.md` (2 convenciones, 2 decisiones del autor, 1 histórica). Decreto 2616 leído: resuelve A6.
   `verificacion_reglas.md` se genera desde el YAML (`python -m nomina_clara.tabla_reglas`) y una prueba vigila que coincidan.
@@ -43,6 +43,13 @@ Un commit por tarea (sin push). Última actualización: 2026-11-24.
     GitHub (decisión del autor al publicar).
   - 159 pruebas en PowerShell (Windows 11), 80 s. Etiqueta `v1.0.0`. **Sin push.**
 
+- [x] **7. Consulta a Gemini y decisiones del autor** (2026-11-24, tarde): diez puntos contrastados en la
+  fuente oficial (detalle en `consulta_gemini.md`). Gemini se equivocó en tres (compensatorio por festivos,
+  aportes del hogar, transición del 75 %). **59 de 63** verificadas (eran 56). Decisiones A1 (menor límite) y
+  A2 (nocturno desde el **26-dic-2025**) tomadas por el autor; A3 a A5, resueltas por el texto. Ya no quedan
+  decisiones abiertas. Sigue por verificar: el divisor de 210 h, los días comerciales, SENA e ICBF del
+  hogar y el 75 % de 2002. **Sin push.**
+
 ## Hallazgos de la sesión del 2026-11-16 (no documentada hasta hoy)
 
 Esa sesión verificó en el YAML varias reglas con el navegador (Senado, normograma de Colpensiones,
@@ -58,5 +65,4 @@ SISJUR) y marcó cuatro fechas como `revision: discrepante`, pero no actualizó
 
 ## Decisiones del autor
 
-Ver la sección «Decisiones abiertas (2026-11-24)» de [decisiones.md](decisiones.md). Mientras el
-autor no responda, el motor usa la propuesta marcada como supuesto.
+Ver la sección «Decisiones del autor (2026-11-24)» de [decisiones.md](decisiones.md): todas cerradas.

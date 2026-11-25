@@ -5,12 +5,13 @@ Reglas (parametros.yaml):
 - Prima de servicios desde la Ley 1788 de 2016 (CST art. 306, parágrafo; verificado).
 - Interno (reside en la casa): excluido de la jornada máxima (CST art. 162), pero nunca más de
   10 horas diarias; lo que exceda se paga como extra (C-372 de 1998; verificado). Sin auxilio de
-  transporte (supuesto S25, por verificar).
+  transporte (Corte Suprema, 30-jun-1989: no lo causa quien reside en el sitio de trabajo; verificado).
 - Externo: jornada general y auxilio de transporte si gana hasta 2 SMMLV.
 - Por días: tiempo parcial (`tiempo_parcial.py`): mínimo proporcional, cotización por semanas.
 - Salario en especie (alimentación, habitación): máximo 30 % si devenga el mínimo, 50 % en otro
   caso (CST art. 129; verificado). Es salario: entra en el IBC y en las prestaciones.
-- Hogar: caja de compensación sí; SENA e ICBF no (regla `domestico_aportes_hogar`, por verificar).
+- Hogar: caja de compensación sí (Decreto 721 de 2013); SENA e ICBF no (práctica; regla
+  `domestico_aportes_hogar`, por verificar porque ningún texto leído los excluye).
   La exoneración de salud del art. 114-1 ET solo si la persona natural emplea dos o más trabajadores.
 - Dotación: tres entregas al año si gana hasta 2 SMMLV y lleva más de 3 meses (CST arts. 230 y 232;
   verificado). El valor de cada entrega lo informa el usuario; se provisiona por mes.
