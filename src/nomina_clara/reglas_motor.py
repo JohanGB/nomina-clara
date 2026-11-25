@@ -145,3 +145,30 @@ def nombre_festivo(fecha: dt.date) -> str | None:
 
 def es_dominical_o_festivo(fecha: dt.date) -> bool:
     return fecha.weekday() == 6 or es_festivo(fecha)
+
+
+DIAS_SEMANA = ("lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo")
+
+
+def validar_dia_descanso(dia_descanso: int | None, fecha: dt.date) -> None:
+    """Error si `dia_descanso` (0 = lunes ... 6 = domingo) no se podía pactar en `fecha`
+    (regla `dia_descanso_pactado`: sábado o domingo desde la Ley 789 de 2002; cualquiera desde la
+    Ley 2466 de 2025). None = no pactado (descansa el domingo)."""
+    if dia_descanso is None:
+        return
+    if dia_descanso not in range(7):
+        raise ValueError("dia_descanso va de 0 (lunes) a 6 (domingo)")
+    try:
+        r = regla("dia_descanso_pactado", fecha)
+    except ValueError:
+        raise ValueError(f"En {fecha} la ley no permitía pactar un día de descanso distinto al domingo") from None
+    if dia_descanso not in r.valor:
+        permitidos = " o ".join(DIAS_SEMANA[d] for d in r.valor)
+        raise ValueError(f"En {fecha} solo se podía pactar como descanso el {permitidos}, no el "
+                         f"{DIAS_SEMANA[dia_descanso]} [{r.cita()}]")
+
+
+def es_dia_descanso_obligatorio(fecha: dt.date, dia_descanso: int | None = None) -> bool:
+    """Festivo, o el día de descanso semanal: el domingo, o el día pactado por escrito (CST art. 179,
+    par. 3). Con día pactado, el domingo que no es festivo es un día ordinario."""
+    return es_festivo(fecha) or fecha.weekday() == (6 if dia_descanso is None else dia_descanso)

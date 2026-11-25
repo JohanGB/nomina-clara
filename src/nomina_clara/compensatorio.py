@@ -21,7 +21,7 @@ import datetime as dt
 from collections import defaultdict
 from dataclasses import dataclass, field
 
-from .reglas_motor import es_dominical_o_festivo, es_festivo, regla
+from .reglas_motor import es_dia_descanso_obligatorio, regla, validar_dia_descanso
 from .turnos import Turno, liquidar_turnos, validar_turnos
 
 
@@ -55,10 +55,12 @@ def _minutos_por_dia(turnos: list[Turno]) -> dict[dt.date, int]:
     return por_dia
 
 
-def dias_descanso_trabajados(turnos: list[Turno], anio: int, mes: int) -> list[dt.date]:
-    """Domingos y festivos del mes calendario con al menos un minuto trabajado (S9)."""
+def dias_descanso_trabajados(turnos: list[Turno], anio: int, mes: int,
+                             dia_descanso: int | None = None) -> list[dt.date]:
+    """Días de descanso obligatorio (domingo o día pactado, y festivos) del mes calendario con al menos
+    un minuto trabajado (S9)."""
     return sorted(d for d, mins in _minutos_por_dia(turnos).items()
-                  if d.year == anio and d.month == mes and mins > 0 and es_dominical_o_festivo(d))
+                  if d.year == anio and d.month == mes and mins > 0 and es_dia_descanso_obligatorio(d, dia_descanso))
 
 
 def clasificar(n_dias: int, fecha: dt.date) -> tuple[str, str]:
@@ -84,21 +86,26 @@ def descanso_compensatorio(
     eleccion_ocasional: str = "dinero",
     descansos_otorgados: list[dt.date] | None = None,
     turnos_semana_siguiente_incluidos: bool = False,
+    dia_descanso: int | None = None,
 ) -> ResultadoCompensatorio:
     """Clasifica el trabajo en días de descanso obligatorio del mes y revisa compensatorios.
 
     `descansos_otorgados`: días que el cuadro marca como compensatorio. Si es None, se INFIERE:
-    cuenta como compensatorio un día laborable (lunes a sábado, no festivo) de la semana
+    cuenta como compensatorio un día laborable (ni festivo ni el día de descanso semanal) de la semana
     siguiente sin ningún minuto trabajado (cada día libre cubre un solo compensatorio).
     `turnos_semana_siguiente_incluidos`: True si `turnos` trae también la semana siguiente al
     fin de mes; si no, los domingos de la última semana quedan como "no verificables".
+    `dia_descanso`: día de descanso pactado por escrito (0 = lunes ... 6 = domingo; CST art. 179,
+    par. 3). Reemplaza al domingo en todo el cálculo; None = domingo.
     """
     if eleccion_ocasional not in ("dinero", "compensatorio"):
         raise ValueError("eleccion_ocasional debe ser 'dinero' o 'compensatorio'")
     if salario_mensual <= 0:
         raise ValueError("salario_mensual debe ser positivo")
     ultimo = dt.date(anio, mes, calendar.monthrange(anio, mes)[1])
-    trabajados = dias_descanso_trabajados(turnos, anio, mes)
+    validar_dia_descanso(dia_descanso, ultimo)
+    semanal = 6 if dia_descanso is None else dia_descanso
+    trabajados = dias_descanso_trabajados(turnos, anio, mes, dia_descanso)
     caso, cita_caso = clasificar(len(trabajados), ultimo)
     derechos = regla("derechos_trabajo_dominical", ultimo)
     plazo = regla("compensatorio_plazo", ultimo)
@@ -106,7 +113,7 @@ def descanso_compensatorio(
 
     incl_fest = regla("compensatorio_incluye_festivos", ultimo)
     citas.append(incl_fest.cita())
-    con_derecho = [d for d in trabajados if incl_fest.valor or d.weekday() == 6]
+    con_derecho = [d for d in trabajados if incl_fest.valor or d.weekday() == semanal]
     if caso == "habitual":
         exigidos = con_derecho
         eleccion = None
@@ -137,7 +144,7 @@ def descanso_compensatorio(
             if descansos_otorgados is not None:
                 if c in explicitos:
                     candidatos.append(c)
-            elif c.weekday() < 6 and not es_festivo(c):
+            elif not es_dia_descanso_obligatorio(c, dia_descanso):
                 candidatos.append(c)
         if candidatos:
             otorgados[d] = candidatos[0]
@@ -163,7 +170,7 @@ def descanso_compensatorio(
         for d in exigidos:
             dia_turnos = [_recortar(t, d) for t in turnos]
             dia_turnos = [t for t in dia_turnos if t is not None]
-            for lin in liquidar_turnos(dia_turnos, salario_mensual):
+            for lin in liquidar_turnos(dia_turnos, salario_mensual, dia_descanso=dia_descanso):
                 recargo_no_causado += lin.componentes.get("dominical", 0.0)
 
     debidos = len(otorgados) + len(faltantes) + len(no_verif)

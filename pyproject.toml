@@ -1,6 +1,6 @@
 [project]
 name = "nomina-clara"
-version = "1.0.0"
+version = "1.1.0"
 description = "Nómina colombiana con cada peso explicado: recargos, costo, quincena, liquidación y cuadros de turnos (no es asesoría jurídica)"
 requires-python = ">=3.10"
 dependencies = ["holidays>=0.108", "pyyaml>=6"]

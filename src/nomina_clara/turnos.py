@@ -21,7 +21,7 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from functools import lru_cache
 
-from .reglas_motor import es_dominical_o_festivo, regla
+from .reglas_motor import es_dia_descanso_obligatorio, regla, validar_dia_descanso
 
 UN_MIN = dt.timedelta(minutes=1)
 
@@ -123,6 +123,7 @@ def liquidar_turnos(
     valor_hora_jornada_pactada: bool = False,
     limite_semanal: bool = True,
     todo_extra: bool = False,
+    dia_descanso: int | None = None,
 ) -> list[Linea]:
     """Valora cada minuto trabajado y agrupa por concepto con su cita legal.
 
@@ -131,6 +132,8 @@ def liquidar_turnos(
     `limite_semanal=False` no cuenta horas extra por semana, solo por `tope_diario_horas`
     (trabajadores excluidos de la jornada máxima, p. ej. el doméstico interno: CST art. 162).
     `todo_extra=True` valora todos los minutos como extra (lo usa `valor_tramo`).
+    `dia_descanso` (0 = lunes ... 6 = domingo): día de descanso pactado por escrito (CST art. 179,
+    par. 3). Ese día lleva el recargo del art. 179 y el domingo que no es festivo no; None = domingo.
     """
     _validar_jornada(jornada_semanal_pactada)
     if tope_diario_horas is not None and tope_diario_horas <= 0:
@@ -141,6 +144,7 @@ def liquidar_turnos(
     usados_semana: dict[dt.date, int] = defaultdict(int)
     usados_dia: dict[dt.date, int] = defaultdict(int)
     agrupado: dict[str, Linea] = {}
+    validados: set[dt.date] = set()
 
     for t in orden:
         m = t.inicio
@@ -155,7 +159,10 @@ def liquidar_turnos(
                 extra = True
 
             nocturno, cita_noc = _es_nocturno(m)
-            dom = es_dominical_o_festivo(f)
+            if f not in validados:
+                validar_dia_descanso(dia_descanso, f)
+                validados.add(f)
+            dom = es_dia_descanso_obligatorio(f, dia_descanso)
             citas = [cita_noc]
             comp: dict[str, float] = {}
 
@@ -176,13 +183,15 @@ def liquidar_turnos(
                 r = regla("recargo_dominical_festivo", f)
                 comp["dominical"] = r.valor
                 citas.append(r.cita())
+                if dia_descanso is not None:
+                    citas.append(regla("dia_descanso_pactado", f).cita())
             recargo = sum(comp.values()) - base
 
             vh, citas_vh = valor_hora(salario_mensual, f, jornada_vh)
             concepto = " ".join(x for x in [
                 "extra" if extra else "ordinaria",
                 "nocturna" if nocturno else "diurna",
-                "dominical/festiva" if dom else "",
+                ("dominical/festiva" if dia_descanso is None else "en día de descanso") if dom else "",
             ] if x)
             clave = f"{concepto}|{recargo:.4f}|{vh:.6f}"
             if clave not in agrupado:

@@ -50,6 +50,15 @@ Un commit por tarea (sin push). Última actualización: 2026-11-24.
   decisiones abiertas. Sigue por verificar: el divisor de 210 h, los días comerciales, SENA e ICBF del
   hogar y el 75 % de 2002. **Sin push.**
 
+- [x] **8. Casos no modelados y v1.1** (2026-11-24): sondeo de cinco casos de D8 con pruebas `xfail`
+  (`no_modelado.md`). Modelados dos: **retención en la fuente** en la vista del trabajador (`retencion.py`,
+  veredicto «revisar»; la vista decía «faltarían 595.000» a quien solo tenía retención) y **día de descanso
+  pactado** (`dia_descanso` en motor, compensatorio, cuadro y página del empleador). 3 reglas nuevas
+  (4 versiones, verificadas): **63 de 67**. Corregido de paso: el lector procesaba los datos de cada
+  persona una vez por columna opcional (avisos repetidos). Siguen sin modelar: 36 h sucesivas, 100 %
+  dominical voluntario y cotización del art. 34.
+- [ ] **9. OCR de fotos de cuadros** (Tesseract 5.4 instalado el 2026-11-24): en curso.
+
 ## Hallazgos de la sesión del 2026-11-16 (no documentada hasta hoy)
 
 Esa sesión verificó en el YAML varias reglas con el navegador (Senado, normograma de Colpensiones,

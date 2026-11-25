@@ -1,5 +1,8 @@
 """Casos que la ley prevé y el motor NO modela (docs/decisiones.md, D8).
 
+El día de descanso pactado y la retención en la fuente salieron de aquí el 2026-11-24, cuando se
+modelaron: sus pruebas están en `test_descanso_y_retencion.py`.
+
 Cada prueba dice qué debería pasar según el texto leído y está marcada `xfail(strict=True)`: hoy
 falla a propósito. Si alguien modela el caso, la prueba empieza a pasar, pytest lo marca como error
 (XPASS estricto) y hay que quitar la marca. Lo que el motor calcula hoy en cada caso está en
@@ -14,7 +17,6 @@ import pytest
 
 from nomina_clara.tiempo_parcial import costo_mensual_tiempo_parcial
 from nomina_clara.turnos import Turno, liquidar_turnos, total_recargos
-from nomina_clara.web_api import revisar_quincena
 
 SAL = 1_750_905
 VH = SAL / 210                     # 8.337,64
@@ -43,27 +45,6 @@ def test_turnos_sucesivos_36h_sin_recargo_nocturno_ni_dominical():
     assert total_recargos(lineas) == pytest.approx(0, abs=0.01)
 
 
-# 2. Día de descanso distinto al domingo ------------------------------------------------------
-# CST art. 179, par. 3 (Ley 2466 de 2025, art. 14, leído en el Senado el 2026-11-24): «Las partes
-# del contrato de trabajo podrán convenir por escrito que su día de descanso sea distinto al
-# domingo». Si se pacta el miércoles, el miércoles es el día de descanso obligatorio y el domingo
-# (que no sea festivo) es un día ordinario.
-
-@pytest.mark.xfail(strict=True, reason="No modelado: el motor trata siempre el domingo como día de descanso")
-def test_descanso_pactado_miercoles_domingo_trabajado_es_ordinario():
-    # Lunes, martes y jueves a domingo de 8:00 a 15:00 (6 × 7 h = 42 h); descansa el miércoles 11.
-    turnos = [_t(d, 8, 15) for d in (9, 10, 12, 13, 14, 15)]
-    lineas = liquidar_turnos(turnos, SAL, dia_descanso=2)          # 2 = miércoles (weekday)
-    assert total_recargos(lineas) == pytest.approx(0, abs=0.01)
-
-
-@pytest.mark.xfail(strict=True, reason="No modelado: el día pactado de descanso no lleva recargo en el motor")
-def test_descanso_pactado_miercoles_trabajado_lleva_recargo():
-    # Trabaja el miércoles 11 (su día de descanso pactado) de 8:00 a 15:00.
-    lineas = liquidar_turnos([_t(11, 8, 15)], SAL, dia_descanso=2)
-    assert total_recargos(lineas) == pytest.approx(7 * VH * 0.90, abs=0.01)    # 52.527,13
-
-
 # 3. Empleador que se acoge al 100 % dominical antes de 2027 ------------------------------------
 # CST art. 179, parágrafo transitorio: «Lo anterior, sin perjuicio de que, a la entrada en vigencia de
 # la presente Ley, el empleador se acoja al recargo del 100%».
@@ -89,21 +70,3 @@ def test_micro_u_hogar_tiempo_parcial_avisa_art_34():
                                               empleador_micro_u_hogar=True)
     # Hoy el resumen no trae avisos: cotiza el mes completo con IBC de 1 SMMLV (Decreto 2616 de 2013).
     assert any("2466" in a and "34" in a for a in getattr(resumen, "avisos", []))
-
-
-# 5. Retención en la fuente en la vista del trabajador ----------------------------------------
-# Quien gana 15.000.000 al mes tiene retención (ET arts. 383 y 206, num. 10; UVT 2026 = 52.374,
-# Resolución DIAN 000238 de 2025, verificada en Factura Viva). Estimación del mes, procedimiento 1:
-#   ingreso 15.000.000 − salud 600.000 − pensión 600.000 − solidaridad 150.000 = 13.650.000
-#   renta exenta 25 % = 3.412.500 (por debajo del tope de 790 UVT al año)  → base 10.237.500 = 195,47 UVT
-#   (195,47 − 150) × 28 % + 10 UVT = 22,73 UVT ≈ 1.190.600 al mes, unos 595.000 por quincena.
-# (La tabla del art. 383 se tomó de memoria y no se ha leído en el texto oficial: es una estimación.)
-# Si el desprendible trae esa retención, el pago está bien; la vista no puede decir «falta».
-
-@pytest.mark.xfail(strict=True, reason="No modelado: la vista no calcula retención y declara «falta» un "
-                                        "pago que la retención explica")
-def test_quincena_con_retencion_no_se_declara_faltante():
-    base = {"salario_mensual": 15_000_000, "anio": 2026, "mes": 11, "quincena": 2, "horas": {}}
-    neto_sin_retencion = revisar_quincena(base)["neto_esperado"]        # 6.825.000
-    r = revisar_quincena({**base, "pagado": neto_sin_retencion - 595_000})
-    assert r["veredicto"] != "falta"

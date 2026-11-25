@@ -56,8 +56,7 @@ Ningún valor legal **verificado** resultó distinto del que tenía v0.1: 19 h d
   Chiquinquirá desde 2026, trasladada a lunes. Si la Corte la tumba, basta con poner
   `valor: false` en `festivo_virgen_chiquinquira`, sin tocar el código.
 - **D8. No modelado (se documenta):** el empleador que se acoge al 100 % dominical antes de 2027;
-  la jornada de 36 h en turnos sucesivos (excepción en los arts. 168, 180 y 181); el día de
-  descanso pactado distinto al domingo (art. 179, par. 3); la cotización a tiempo parcial de
+  la jornada de 36 h en turnos sucesivos (excepción en los arts. 168, 180 y 181); la cotización a tiempo parcial de
   microempresas y hogares (Ley 2466, art. 34, «Medidas de formalización y aportes a la Seguridad
   Social en Microempresas y hogares», releído el 2026-11-24; para el servicio doméstico, art. 33,
   par. 1, con remisión a la Ley 2381 de 2024; no se halló decreto que lo reglamente); el Piso de Protección
@@ -133,6 +132,28 @@ Ningún valor legal **verificado** resultó distinto del que tenía v0.1: 19 h d
   Cada categoría se valora con el motor en una hora representativa de la quincena (día hábil o domingo,
   a las 10:00 o a las 23:00). Descuentos: salud, pensión y fondo de solidaridad (regla
   `aportes_trabajador`, verificada). No se calculan retención en la fuente ni libranzas, y se avisa.
+
+## v1.1 · Retención en la fuente y día de descanso pactado (24-nov-2026)
+
+- **D-T1. Retención: se estima el tope, no la cifra.** Procedimiento 1 (ET arts. 383, 388 y 206 num. 10,
+  leídos en el Senado): pago laboral − aportes obligatorios − renta exenta del 25 % (tope de 790 UVT al
+  año), y tabla del art. 383. No se restan las deducciones personales (dependientes, vivienda, medicina
+  prepagada, aportes voluntarios), que el motor no conoce y que solo bajan la retención. Por eso el
+  resultado es el **máximo** que se le puede retener a quien no las reporta.
+- **D-T2. Veredicto «revisar».** La empresa puede retener todo el mes en una quincena o repartirlo, así
+  que en una quincena la retención va de 0 al tope del mes. Si lo pagado está por debajo del neto sin
+  retención pero la diferencia cabe en el tope, la vista dice «revisar» (busque la retención en el
+  desprendible) en vez de «falta». Si la diferencia pasa del tope, dice «falta» y cuánto faltaría aun con
+  la retención más alta. El neto esperado sigue sin restar la retención. Costo: una diferencia que cabe
+  en el tope no se señala como faltante aunque lo sea; se prefirió no acusar en falso.
+- **D-T3. Mes para la retención.** Se toma el salario mensual más los recargos de la quincena (los de la
+  otra quincena no se conocen) y los aportes en la misma proporción. Antes de 2026 no hay UVT verificada:
+  no se estima y se avisa.
+- **D-T4. Día de descanso pactado** (`dia_descanso`, 0 = lunes … 6 = domingo). Reemplaza al domingo en
+  recargos (`liquidar_turnos`), habitualidad y compensatorio (`descanso_compensatorio`) y en el cuadro
+  (columna `dia_descanso`). Los festivos siguen siendo descanso obligatorio. La regla
+  `dia_descanso_pactado` limita los días: sábado o domingo desde la Ley 789 de 2002, cualquiera desde la
+  Ley 2466 de 2025. El optimizador sigue suponiendo el domingo (no modelado allí).
 
 ## Decisiones del autor (2026-11-24)
 

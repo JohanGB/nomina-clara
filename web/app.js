@@ -349,6 +349,10 @@ function resultadoTrabajador(r) {
       renglon("Total devengado", r.devengado, null, { total: true })),
     el("div", { class: "tarjeta" }, el("h3", { texto: "Descuentos de ley" }), r.descuentos.map((p) => renglon(p.concepto, p.valor, p.cita)),
       renglon("Total descuentos", r.total_descuentos, null, { total: true })),
+    r.retencion && r.retencion.tope_mes > 0 ? el("div", { class: "tarjeta", id: "retencion" },
+      el("h3", { texto: "Retención en la fuente" }),
+      el("p", { class: "ayuda", texto: "Lo máximo que la empresa puede retener en el mes, sin deducciones. No está restado del neto: búsquelo en el desprendible." }),
+      renglon("Tope del mes", r.retencion.tope_mes, r.retencion.detalle.join(" · ") + " [" + r.retencion.cita + "]")) : null,
     lista("alertas", r.alertas),
     bloqueFuentes(r));
 }

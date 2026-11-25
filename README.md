@@ -10,7 +10,7 @@ desde cuándo rige, de qué norma sale y si esa regla ya se contrastó con el te
 > real, lea el texto oficial ([Código Sustantivo del Trabajo](http://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html))
 > o consulte a un abogado laboral.
 
-Versión **1.0.0** (24-nov-2026). **59 de 63** versiones de reglas verificadas contra la fuente primaria.
+Versión **1.1.0** (24-nov-2026). **63 de 67** versiones de reglas verificadas contra la fuente primaria.
 
 ## Cómo correrlo
 
@@ -34,9 +34,9 @@ descarga el código de Pyodide, desde jsDelivr.
 
 | Para | Qué | Dónde |
 |---|---|---|
-| Empleador | Carga un cuadro de turnos (Excel o CSV) → recargos, alertas legales y costo total por persona, cada peso con su cita | página, `lector_cuadros.py`, `turnos.py`, `costo_empleador.py` |
+| Empleador | Carga un cuadro de turnos (Excel o CSV) → recargos, alertas legales y costo total por persona, cada peso con su cita. Acepta un día de descanso pactado distinto al domingo (CST art. 179, par. 3) | página, `lector_cuadros.py`, `turnos.py`, `costo_empleador.py` |
 | Empleador | Arma el cuadro más barato que cubre la demanda y cumple jornada, topes de extras, descanso y compensatorios | `optimizador.py` (PuLP + CBC) |
-| Trabajador | «¿Me pagaron bien esta quincena?» con salario, quincena, horas especiales y lo recibido | página, `web_api.revisar_quincena` |
+| Trabajador | «¿Me pagaron bien esta quincena?» con salario, quincena, horas especiales y lo recibido; estima el tope de la retención en la fuente para no confundirla con un faltante | página, `web_api.revisar_quincena`, `retencion.py` |
 | Ambos | Liquidación: cesantías, intereses, prima, vacaciones e indemnización | página, `liquidacion.py` |
 | Regímenes | Tiempo parcial y por horas, servicio doméstico (interno, externo, por días), aprendices (Ley 2466) y salario integral | `tiempo_parcial.py`, `domestico.py`, `aprendiz.py`, `salario_integral.py` |
 
@@ -92,6 +92,7 @@ Detalle, motivos de lo pendiente y enlaces en [docs/verificacion_reglas.md](docs
 | `cotizacion_salud_total` | 1 | 1 | total: 0.125; empleador: 0.085; trabajador: 0.04; base_minima_smmlv: 1 (verificado) |
 | `derechos_trabajo_dominical` | 1 | 1 | ocasional: eleccion_trabajador; habitual: recargo_y_compensatorio (verificado) |
 | `descanso_semanal_minimo_horas` | 1 | 1 | 24 (verificado) |
+| `dia_descanso_pactado` | 2 | 2 | 0, 1, 2, 3, 4, 5, 6 (verificado) |
 | `domestico_aportes_hogar` | 1 | 0 | caja_compensacion: True; icbf: False; sena: False (por verificar) |
 | `domestico_auxilio_interno` | 1 | 1 | False (verificado) |
 | `domestico_contrato_escrito` | 1 | 1 | contrato_escrito: True; registro_pila: True; prestaciones_ley_1788:… (verificado) |
@@ -119,12 +120,14 @@ Detalle, motivos de lo pendiente y enlaces en [docs/verificacion_reglas.md](docs
 | `recargo_dominical_festivo` | 4 | 3 | 1.0 (verificado) |
 | `recargo_nocturno` | 1 | 1 | 0.35 (verificado) |
 | `recargos_168_excluyentes` | 1 | 1 | True (verificado) |
+| `retencion_salarios` | 1 | 1 | tabla: …; no_constitutivos: …; renta_exenta_tasa: 0.25; renta_exent… (verificado) |
 | `salario_en_especie_tope` | 1 | 1 | general: 0.5; si_devenga_minimo: 0.3 (verificado) |
 | `salario_integral` | 1 | 1 | minimo_smmlv: 10; factor_prestacional_minimo: 0.3; parafiscales_dis… (verificado) |
 | `salario_integral_base_aportes` | 1 | 1 | salud: 0.7; pension: 0.7; arl: 0.7 (verificado) |
 | `salario_minimo` | 2 | 2 | 1750905 (verificado) |
 | `salario_minimo_proporcional` | 1 | 1 | horas_efectivamente_trabajadas (verificado) |
 | `tope_horas_extra` | 2 | 2 | diario: 2; semanal: 12; sectores_exceptuados: … (verificado) |
+| `uvt` | 1 | 1 | 52374 (verificado) |
 | `vacaciones_base_excluye` | 1 | 1 | trabajo_dominical_festivo, horas_extra (verificado) |
 | `vacaciones_compensacion_proporcional` | 1 | 1 | True (verificado) |
 
@@ -151,7 +154,7 @@ from and whether it was checked against the official text.
 > **This is not legal advice.** It is an educational tool. Every value cites its legal source; read the
 > official text or ask a labor lawyer before relying on it.
 
-Version **1.0.0**. **59 de 63** rule versions verified against primary sources.
+Version **1.1.0**. **63 de 67** rule versions verified against primary sources.
 
 ### Run it
 
@@ -170,7 +173,8 @@ and network access; skip them with `-m "not e2e"`).
   surcharges, legal alerts and total cost per person, each peso with its citation. An integer-programming
   optimizer (PuLP + CBC) builds the cheapest roster that covers demand and meets hours, overtime caps,
   weekly rest and compensatory rest. Every roster it returns is re-checked by the engine.
-- **Worker:** "Was I paid correctly this fortnight?" with a few inputs.
+- **Worker:** "Was I paid correctly this fortnight?" with a few inputs. It estimates the maximum income-tax
+  withholding so that a withheld amount is not reported as underpayment.
 - **Settlement:** severance (cesantías), interest, service bonus, vacation pay and dismissal indemnity.
 - **Special regimes:** part-time and hourly work, domestic workers, apprentices (Law 2466 of 2025) and
   integral salary.

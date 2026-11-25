@@ -50,6 +50,14 @@ y las decisiones en [decisiones.md](decisiones.md).
 | S27 | El salario en especie del doméstico se suma al costo del hogar con el valor pactado en el contrato | `domestico.py` |
 | S28 | La base de caja, ICBF y SENA del aprendiz es el apoyo pagado (nómina); la de seguridad social, 1 SMMLV | `aprendiz.py` |
 
+## Supuestos nuevos (v1.1, retención y día de descanso)
+| # | Supuesto | Dónde |
+|---|---|---|
+| S29 | El aporte al fondo de solidaridad pensional es aporte obligatorio a pensiones y no entra en la base de retención (ET art. 55; Ley 100, art. 27) | YAML `retencion_salarios` |
+| S30 | La retención se estima sin deducciones personales: es el tope, no la cifra (D-T1) | `retencion.py` |
+| S31 | En una quincena la retención puede ir de 0 al tope del mes (D-T2) | `web_api.revisar_quincena` |
+| S32 | Con día de descanso pactado, la «semana siguiente» del compensatorio sigue siendo de lunes a domingo | `compensatorio.py` |
+
 ## Pendientes (orden previsto)
 1. Verificar a mano las reglas `por_verificar` (lista en verificacion_reglas.md).
 2. ~~Trabajo doméstico, aprendices, salario integral~~ (hecho en v1.0).

@@ -1,5 +1,9 @@
 # Casos no modelados: qué calcula hoy el motor
 
+**Actualización (v1.1, mismo día):** los casos **2a, 2b y 5 ya están modelados** (decisiones D-T1 a D-T4):
+el día de descanso pactado (`dia_descanso`) y la retención en la fuente (veredicto «revisar»). Sus pruebas
+pasaron a `tests/test_descanso_y_retencion.py`. Siguen sin modelar los casos 1, 3 y 4.
+
 Sondeo del 2026-11-24 sobre los cinco casos de la decisión D8 ([decisiones.md](decisiones.md)). Cada uno
 tiene una prueba en `tests/test_no_modelado.py` con el resultado que pide la ley, marcada
 `xfail(strict=True)`: hoy falla a propósito, y cuando alguien lo modele pytest avisará para quitar la marca.
@@ -14,7 +18,7 @@ Montos de noviembre de 2026 (SMMLV 1.750.905, valor hora 8.337,64, dominical 90 
 | 4 | Microempresa u hogar; tiempo parcial de 21 h los 30 días del mes | Ley 2466, art. 34: «podrán realizar pagos a la seguridad social a tiempo parcial» (sin reglamentación conocida) | Sin cifra: falta el reglamento | Cotiza el mes completo con IBC de 1 SMMLV (Decreto 2616): costo 1.648.980, sin aviso | Ninguna cifra es incorrecta según la regla vigente. Falta avisar que puede haber otra vía |
 | 5 | Vista del trabajador: 15.000.000 al mes, segunda quincena, le pagan el neto menos la retención | ET arts. 383 y 206 (tabla tomada de memoria, **no leída**) y UVT 2026 = 52.374 (verificada) | Retención ≈ 595.000 en la quincena: el pago está bien | **«Faltarían 595.000»** (veredicto «falta») | **Error visible**: la página le dice a la persona que le pagaron mal. Hoy solo hay una nota de que no se calcula la retención |
 
-## Orden sugerido
+## Orden sugerido (escrito antes de modelar 2 y 5)
 
 1. **Caso 5.** Es el único que produce un mensaje equivocado en pantalla. Arreglo mínimo: si el salario
    pasa del umbral de retención, no declarar «falta» por una diferencia menor que la retención estimada.

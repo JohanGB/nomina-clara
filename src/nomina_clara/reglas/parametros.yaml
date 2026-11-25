@@ -1102,3 +1102,84 @@ aportes_trabajador:
       Fondo de solidaridad: la tasa de cada fila ya suma el 1 % de la subcuenta de solidaridad y el
       adicional de subsistencia. El tramo de 20 SMMLV dice «superiores a 20»: por eso
       incluye_limite es false. Desde 2008 la cotización total es 16 %.
+
+# Unidad de Valor Tributario (pesos). La fija la DIAN cada año (ET art. 868).
+uvt:
+  - desde: 2026-01-01
+    valor: 52374
+    fuente: "Resolución DIAN 000238 de 2025, art. 1"
+    estado: verificado
+    norma: "Resolución DIAN 000238 de 2025"
+    articulo: "1 (sustituye el art. 1.2.1 de la Resolución 000227 de 2025)"
+    url: "https://gestornormativo.creg.gov.co/gestor/entorno/docs/resolucion_dian_0238_2025.htm"
+    consultado: 2026-11-24
+    cita_textual: "Fijar en cincuenta y dos mil trescientos setenta y cuatro pesos ($52.374) el valor de la Unidad de Valor Tributario -UVT que regirá durante el año 2026"
+    nota: >-
+      Diario Oficial 53.338 de 17-dic-2025. Leída en la compilación jurídica de la DIAN que publica la
+      CREG (entidad pública). Antes de 2026 el motor no estima retención (no hay UVT verificada).
+
+# Retención en la fuente por salarios, procedimiento 1 (ET arts. 383, 388 y 206 num. 10).
+# El motor solo estima el TOPE: resta los aportes obligatorios (no constitutivos de renta) y la renta
+# exenta del 25 %; no conoce las deducciones de cada persona (dependientes, intereses de vivienda,
+# medicina prepagada, aportes voluntarios), que solo pueden bajar la retención.
+retencion_salarios:
+  - desde: 2023-01-01
+    valor:
+      tabla:                # base mensual en UVT: (base − desde_uvt) × tarifa + mas_uvt
+        - {desde_uvt: 0, tarifa: 0.00, mas_uvt: 0}
+        - {desde_uvt: 95, tarifa: 0.19, mas_uvt: 0}
+        - {desde_uvt: 150, tarifa: 0.28, mas_uvt: 10}
+        - {desde_uvt: 360, tarifa: 0.33, mas_uvt: 69}
+        - {desde_uvt: 640, tarifa: 0.35, mas_uvt: 162}
+        - {desde_uvt: 945, tarifa: 0.37, mas_uvt: 268}
+        - {desde_uvt: 2300, tarifa: 0.39, mas_uvt: 770}
+      no_constitutivos: [salud, pension, fondo_solidaridad]
+      renta_exenta_tasa: 0.25
+      renta_exenta_tope_uvt_anual: 790
+      limite_exentas_y_deducciones: 0.40
+    fuente: "Estatuto Tributario arts. 383 (Ley 2010 de 2019, art. 42), 388 y 206 num. 10 (Ley 2277 de 2022, art. 2)"
+    estado: verificado
+    norma: "Estatuto Tributario (Decreto 624 de 1989)"
+    articulo: "383 (tabla), 388 (depuración y límite del 40 %), 206 num. 10 (renta exenta), 55 y 56 (aportes obligatorios)"
+    url: "http://www.secretariasenado.gov.co/senado/basedoc/estatuto_tributario_pr015.html"
+    consultado: 2026-11-24
+    cita_textual: "El veinticinco por ciento (25%) del valor total de los pagos laborales limitada anualmente a setecientos noventa (790) UVT"
+    nota: >-
+      Leídos en el Senado el 2026-11-24. Tabla del art. 383: es una imagen en la compilación
+      (graficas/estatuto_tributario_obj_37.gif), leída directamente: >0 a 95 UVT 0 %; >95 a 150, 19 %;
+      >150 a 360, 28 % + 10 UVT; >360 a 640, 33 % + 69 UVT; >640 a 945, 35 % + 162 UVT; >945 a 2300,
+      37 % + 268 UVT; más de 2300, 39 % + 770 UVT. Art. 388: la suma de deducciones y rentas exentas
+      «no podrá superar el cuarenta por ciento (40%)» del pago menos los ingresos no constitutivos. Arts.
+      55 y 56: los aportes obligatorios a pensiones y a salud «no harán parte de la base para aplicar la
+      retención en la fuente». El fondo de solidaridad pensional se trata como aporte obligatorio a
+      pensiones (Ley 100, art. 27: es parte de la cotización); es interpretación. Desde 2023 por el tope
+      de 790 UVT (Ley 2277 de 2022); la tabla rige desde 2020.
+    url_otras:
+      - "http://www.secretariasenado.gov.co/senado/graficas/estatuto_tributario_obj_37.gif"
+      - "http://www.secretariasenado.gov.co/senado/basedoc/estatuto_tributario_pr008.html"
+      - "http://www.secretariasenado.gov.co/senado/basedoc/estatuto_tributario_pr002.html"
+
+# Días de la semana (0 = lunes ... 6 = domingo) que se pueden pactar como día de descanso obligatorio.
+dia_descanso_pactado:
+  - desde: 2002-12-27
+    valor: [5, 6]
+    fuente: "CST art. 179, par. 1 (Ley 789 de 2002, art. 26)"
+    estado: verificado
+    norma: "Ley 789 de 2002"
+    articulo: "26, parágrafo 1 (modifica el art. 179 CST)"
+    url: "http://www.secretariasenado.gov.co/senado/basedoc/ley_0789_2002.html"
+    consultado: 2026-11-24
+    cita_textual: "El trabajador podrá convenir con el empleador su día de descanso obligatorio el día sábado o domingo, que será reconocido en todos sus aspectos como descanso dominical obligatorio institucionalizado."
+  - desde: 2025-06-25
+    valor: [0, 1, 2, 3, 4, 5, 6]
+    fuente: "CST art. 179, par. 3 (Ley 2466 de 2025, art. 14)"
+    estado: verificado
+    norma: "Ley 2466 de 2025"
+    articulo: "14, parágrafo 3 (modifica el art. 179 CST)"
+    url: "http://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo_pr006.html"
+    consultado: 2026-11-24
+    cita_textual: "Las partes del contrato de trabajo podrán convenir por escrito que su día de descanso sea distinto al domingo. En caso de que las partes no lo hagan expreso en el contrato u otro sí, se presumirá como día de descanso obligatorio el domingo."
+    nota: >-
+      El día pactado ocupa el lugar del domingo: trabajar ese día lleva el recargo del art. 179 y
+      cuenta para la habitualidad y el compensatorio; el domingo pasa a ser un día ordinario, salvo que
+      sea festivo. Los festivos siguen siendo días de descanso obligatorio. Debe pactarse por escrito.

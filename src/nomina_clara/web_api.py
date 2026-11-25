@@ -17,7 +17,8 @@ from .compensatorio import descanso_compensatorio
 from .costo_empleador import costo_mensual, total
 from .lector_cuadros import leer_bytes
 from .liquidacion import Contrato, FueraDeAlcance, liquidar
-from .reglas_motor import es_dominical_o_festivo, regla, versiones
+from .reglas_motor import DIAS_SEMANA, es_dominical_o_festivo, regla, versiones
+from .retencion import retencion_mensual
 from .tiempo_parcial import costo_mensual_tiempo_parcial, dias_laborados_en_mes
 from .turnos import Linea, Turno, alertas_descanso_semanal, alertas_legales, liquidar_turnos, total_recargos
 
@@ -124,12 +125,14 @@ def analizar_cuadro(contenido: bytes, nombre: str, salario_por_defecto: float | 
         salario = (d.salario_mensual if d and d.salario_mensual else None) or salario_por_defecto
         jornada = d.jornada_semanal if d else None
         sector = d.sector if d else None
+        dia_descanso = d.dia_descanso if d else None
         if not salario:
             personas.append({"empleado": emp, "error": "Falta el salario mensual (columna salario_mensual o "
                                                        "salario por defecto)"})
             continue
         try:
-            personas.append(_persona(emp, ts, float(salario), jornada, sector, clase_riesgo_arl, exonerado_art_114_1))
+            personas.append(_persona(emp, ts, float(salario), jornada, sector, clase_riesgo_arl, exonerado_art_114_1,
+                                     dia_descanso))
         except ValueError as e:
             personas.append({"empleado": emp, "error": str(e)})
     avisos_generales = []
@@ -147,16 +150,22 @@ def analizar_cuadro(contenido: bytes, nombre: str, salario_por_defecto: float | 
     }
 
 
-def _persona(emp, ts, salario, jornada, sector, clase, exon) -> dict:
-    lineas = liquidar_turnos(ts, salario, jornada, valor_hora_jornada_pactada=jornada is not None)
+def _persona(emp, ts, salario, jornada, sector, clase, exon, dia_descanso=None) -> dict:
+    lineas = liquidar_turnos(ts, salario, jornada, valor_hora_jornada_pactada=jornada is not None,
+                             dia_descanso=dia_descanso)
     rec = total_recargos(lineas)
     noct_ord = sum(l.componentes.get("nocturno", 0.0) for l in lineas if l.hora_base == 0)
     alertas = list(alertas_legales(ts, jornada, sector_exceptuado=sector))
     alertas += alertas_descanso_semanal(ts)
+    if dia_descanso is not None:
+        r_dp = regla("dia_descanso_pactado", max(t.inicio for t in ts).date())
+        alertas.append(f"Día de descanso pactado: {DIAS_SEMANA[dia_descanso]}. Ese día lleva el recargo de descanso "
+                       f"obligatorio y el domingo que no es festivo es un día ordinario. El pacto debe constar por "
+                       f"escrito [{r_dp.cita()}].")
     ultimo = max(t.fin for t in ts) - dt.timedelta(minutes=1)
     fecha = ultimo.date()
     for anio, mes in sorted({(t.inicio.year, t.inicio.month) for t in ts}):
-        r = descanso_compensatorio(ts, anio, mes, salario)
+        r = descanso_compensatorio(ts, anio, mes, salario, dia_descanso=dia_descanso)
         alertas += r.alertas
     if jornada is not None:
         dias = dias_laborados_en_mes(ts, fecha.year, fecha.month)
@@ -169,6 +178,7 @@ def _persona(emp, ts, salario, jornada, sector, clase, exon) -> dict:
         "salario": _f(salario),
         "jornada_semanal": jornada,
         "sector": sector,
+        "dia_descanso": DIAS_SEMANA[dia_descanso] if dia_descanso is not None else None,
         "turnos": len(ts),
         "horas": round(sum(t.minutos for t in ts) / 60, 2),
         "lineas": [_linea(l) for l in lineas],
@@ -274,12 +284,31 @@ def revisar_quincena(datos: dict) -> dict:
     if tasa_fsp:
         desc.append({"concepto": f"Fondo de solidaridad pensional ({tasa_fsp:.1%})", "valor": _f(ibc * tasa_fsp),
                      "cita": f"IBC mensual {ibc_mes:,.0f} [{at.cita()}]"})
-    alertas.append("No se calculan retención en la fuente, libranzas, embargos ni otros descuentos que usted haya "
-                   "autorizado: si aparecen en el desprendible, revíselos aparte.")
     descuentos = sum(x["valor"] for x in desc)
     neto = devengado - descuentos
+
+    # Retención en la fuente: tope del mes (sin deducciones personales). El empleador puede retenerla
+    # entera en una quincena o repartirla, así que en esta quincena va de 0 a ese tope.
+    pago_mes = salario + recargos
+    aportes_mes = descuentos * pago_mes / salarial if salarial else 0.0
+    try:
+        ret = retencion_mensual(fin, pago_mes, aportes_mes)
+    except ValueError:
+        ret = None
+        alertas.append("No se estimó la retención en la fuente: para esa fecha no hay UVT verificada en las reglas.")
+    tope_ret = ret.valor if ret else 0.0
+    if ret and tope_ret > 0:
+        alertas.append(f"Con su salario puede haber retención en la fuente: hasta {tope_ret:,.0f} en el mes, según la "
+                       "tabla del Estatuto Tributario y sin deducciones. Si usted reportó dependientes, intereses de "
+                       "vivienda, medicina prepagada o aportes voluntarios, la retención es menor. La empresa puede "
+                       "descontarla toda en una quincena o repartirla.")
+    alertas.append("No se calculan libranzas, embargos ni otros descuentos que usted haya autorizado: si aparecen en "
+                   "el desprendible, revíselos aparte.")
     out = {"periodo": f"{ini:%d/%m/%Y} a {fin:%d/%m/%Y}", "pagos": pagos, "devengado": _f(devengado),
            "descuentos": desc, "total_descuentos": _f(descuentos), "neto_esperado": _f(neto), "alertas": alertas}
+    if ret:
+        out["retencion"] = {"tope_mes": _f(tope_ret), "base_uvt": round(ret.base_uvt, 2), "detalle": ret.detalle,
+                            "cita": "; ".join(ret.citas)}
     if datos.get("pagado") not in (None, ""):
         pagado = float(datos["pagado"])
         dif = pagado - neto
@@ -289,10 +318,18 @@ def revisar_quincena(datos: dict) -> dict:
             out["veredicto"] = "bien"
             out["mensaje"] = (f"Le pagaron {pagado:,.0f}. Según lo que usted contó, lo mínimo era {neto:,.0f}: "
                               "le pagaron al menos lo que dice la ley.")
+        elif dif >= -tope_ret - 1:
+            out["veredicto"] = "revisar"
+            out["mensaje"] = (f"Le pagaron {pagado:,.0f}; sin retención en la fuente serían {neto:,.0f}. La diferencia "
+                              f"({-dif:,.0f}) cabe en la retención que la empresa puede hacer (hasta {tope_ret:,.0f} en "
+                              "el mes). Busque la retención en el desprendible: si aparece por ese valor, el pago "
+                              "está bien.")
         else:
             out["veredicto"] = "falta"
+            sobra = (f" Aun descontando la retención más alta posible ({tope_ret:,.0f}), faltarían "
+                     f"{-dif - tope_ret:,.0f}." if tope_ret > 0 else "")
             out["mensaje"] = (f"Le pagaron {pagado:,.0f}, pero según lo que usted contó debían ser al menos {neto:,.0f}. "
-                              f"Faltarían {-dif:,.0f}. Pida el desprendible y compare línea por línea.")
+                              f"Faltarían {-dif:,.0f}.{sobra} Pida el desprendible y compare línea por línea.")
     return out
 
 

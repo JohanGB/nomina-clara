@@ -26,8 +26,8 @@ en Función Pública el 2026-11-24 y coincide; la Ley 1 de 1963 no tiene ficha p
 
 ## Resultado
 
-**59 de 63 versiones de reglas verificadas** (eran 20 de 41 en v0.2, 39 de 48 al empezar el cierre y
-56 de 63 en v1.0.0). De
+**63 de 67 versiones de reglas verificadas** (eran 20 de 41 en v0.2, 39 de 48 al empezar el cierre,
+56 de 63 en v1.0.0 y 59 de 63 tras la consulta a Gemini). De
 las 63, 13 son de la Tarea 2 (salario integral, aprendices, servicio doméstico y dotación; 11 verificadas) y
 1 de la Tarea 3 (descanso semanal de 24 h) y 1 de la Tarea 5 (descuentos al trabajador, Ley 100 arts. 20 y 27), ambas verificadas.
 En esta revisión pasaron a `verificado`: el inicio nocturno de 2017 y el tope original de horas extra
@@ -49,6 +49,11 @@ para cambiar un estado se releyó en la fuente oficial (detalle punto por punto 
 
 Y cambió una fecha por decisión del autor: el inicio nocturno a las 7 p. m. rige desde el
 **26-dic-2025** (Ley 4 de 1913, arts. 59 y 60; antes, 25-dic).
+
+**v1.1 (2026-11-24).** Cuatro versiones nuevas, todas verificadas: `uvt` 2026 (Resolución DIAN 000238 de
+2025, compilación de la DIAN en la CREG), `retencion_salarios` (ET arts. 383, 388, 206 num. 10, 55 y 56 en
+el Senado; la tabla del art. 383 es una imagen y se leyó como tal) y `dia_descanso_pactado` (Ley 789 de
+2002, art. 26, par. 1, y CST art. 179, par. 3). Total: **63 de 67**.
 
 La **fecha de publicación de la Ley 2101 de 2021** quedó verificada el 2026-11-16 en el Senado: Diario
 Oficial 51.736 de 15-jul-2021, y la ley «empezará a regir a partir de la fecha de su publicación»
@@ -75,7 +80,7 @@ Oficial 51.736 de 15-jul-2021, y la ley «empezará a regir a partir de la fecha
 
 ## Tabla por regla
 
-**59 de 63** versiones de reglas verificadas contra el texto oficial.
+**63 de 67** versiones de reglas verificadas contra el texto oficial.
 
 | Regla | Desde | Valor | Norma | Estado | Consulta | Cita o motivo |
 |---|---|---|---|---|---|---|
@@ -97,6 +102,8 @@ Oficial 51.736 de 15-jul-2021, y la ley «empezará a regir a partir de la fecha
 | `cotizacion_salud_total` | 2007-01-01 | total: 0.125; empleador: 0.085; trabajador: 0.04; base_minima_smmlv: 1 | Ley 1122 de 2007 | **verificado** | 2026-11-24 | [texto](http://www.secretariasenado.gov.co/senado/basedoc/ley_1122_2007.html) «del 12,5% del ingreso o salario base de cotización, el cual no podrá ser inferior al salario mínimo. La cotización a cargo del empleador será del 8.5% y a cargo del empleado del 4%» |
 | `derechos_trabajo_dominical` | 1990-01-01 | ocasional: eleccion_trabajador; habitual: recargo_y_compensatorio | Ley 50 de 1990 | **verificado** | 2026-11-11 | [texto](https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=281) «tiene derecho a un descanso compensatorio remunerado, o a una retribución en dinero» |
 | `descanso_semanal_minimo_horas` | 1991-01-01 | 24 | Ley 50 de 1990 | **verificado** | 2026-11-24 | [texto](https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=281) «el empleador está obligado a dar descanso dominical remunerado a todos sus trabajadores. Este descanso tiene una duración mínima de veinticuatro (24) horas.» |
+| `dia_descanso_pactado` | 2002-12-27 | 5, 6 | Ley 789 de 2002 | **verificado** | 2026-11-24 | [texto](http://www.secretariasenado.gov.co/senado/basedoc/ley_0789_2002.html) «El trabajador podrá convenir con el empleador su día de descanso obligatorio el día sábado o domingo, que será reconocido en todos sus aspectos como descanso dominical obligatorio institucionalizado.» |
+| `dia_descanso_pactado` | 2025-06-25 | 0, 1, 2, 3, 4, 5, 6 | Ley 2466 de 2025 | **verificado** | 2026-11-24 | [texto](http://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo_pr006.html) «Las partes del contrato de trabajo podrán convenir por escrito que su día de descanso sea distinto al domingo. En caso de que las partes no lo hagan expreso en el contrato u otro sí, se presumirá como día de descanso obligatorio el domingo.» |
 | `domestico_aportes_hogar` | 1990-01-01 | caja_compensacion: True; icbf: False; sena: False | Decreto 721 de 2013, arts. 1 y 2 (caja); práctica sobre SENA e ICBF | por verificar | — | Pendiente: La caja está leída (Decreto 721 de 2013). Ningún texto leído excluye al hogar del SENA ni del ICBF; la Ley 21 de 1982, art. 7, num. 4, leída a la letra, podría incluirlo. |
 | `domestico_auxilio_interno` | 1990-01-01 | False | Corte Suprema de Justicia, Sala de Casación Laboral, sentencia de 30-jun-1989; Decreto 1258 de 1959, art. 4 | **verificado** | 2026-11-24 | [texto](https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=210595) «no hay lugar al auxilio si el empleado no lo necesita realmente, como por ejemplo cuando reside en el mismo sitio de trabajo» |
 | `domestico_contrato_escrito` | 2025-06-25 | contrato_escrito: True; registro_pila: True; prestaciones_ley_1788:… | Ley 2466 de 2025 | **verificado** | 2026-11-24 | [texto](https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=260676) «los trabajadores y las trabajadoras del servicio doméstico deben ser vinculadas mediante contrato de trabajo escrito» |
@@ -132,6 +139,7 @@ Oficial 51.736 de 15-jul-2021, y la ley «empezará a regir a partir de la fecha
 | `recargo_dominical_festivo` | 2027-07-01 | 1.0 | Ley 2466 de 2025 | **verificado** | 2026-11-11 | [texto](https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=260676) «A partir del primero de julio de 2027, se dará plena aplicación al recargo por laborar día de descanso obligatorio» |
 | `recargo_nocturno` | 1990-01-01 | 0.35 | Ley 50 de 1990 | **verificado** | 2026-11-11 | [texto](https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=281) «El trabajo nocturno, por el solo hecho de ser nocturno se remunera con un recargo del treinta y cinco por ciento (35%)» |
 | `recargos_168_excluyentes` | 1990-01-01 | True | Ley 50 de 1990 | **verificado** | 2026-11-11 | [texto](https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=281) «Cada uno de los recargos antedichos se produce de manera exclusiva, es decir, sin acumularlo con alguno otro.» |
+| `retencion_salarios` | 2023-01-01 | tabla: …; no_constitutivos: …; renta_exenta_tasa: 0.25; renta_exent… | Estatuto Tributario (Decreto 624 de 1989) | **verificado** | 2026-11-24 | [texto](http://www.secretariasenado.gov.co/senado/basedoc/estatuto_tributario_pr015.html) «El veinticinco por ciento (25%) del valor total de los pagos laborales limitada anualmente a setecientos noventa (790) UVT» |
 | `salario_en_especie_tope` | 1991-01-01 | general: 0.5; si_devenga_minimo: 0.3 | Código Sustantivo del Trabajo | **verificado** | 2026-11-24 | [texto](https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=199983) «cuando un trabajador devengue el salario mínimo legal, el valor por el concepto de salario en especie no podrá exceder del treinta por ciento (30%)» |
 | `salario_integral` | 1991-01-01 | minimo_smmlv: 10; factor_prestacional_minimo: 0.3; parafiscales_dis… | Código Sustantivo del Trabajo | **verificado** | 2026-11-24 | [texto](https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=199983) «En ningún caso el salario integral podrá ser inferior al monto de diez (10) salarios mínimos legales mensuales, más el factor prestacional correspondiente a la empresa que no podrá ser inferior al treinta por ciento (30%) de dicha cuantía» |
 | `salario_integral_base_aportes` | 2003-01-01 | salud: 0.7; pension: 0.7; arl: 0.7 | UGPP, ABC Trabajadores dependientes que devengan salario integral (2026) | **verificado** | 2026-11-24 | [texto](https://www.ugpp.gov.co/wp-content/uploads/2026/02/ABC-Trabajadores-dependientes-que-devengan-salario-integral.pdf) «para el sistema de salud, pensión y riesgos laborales, el Ingreso Base de Cotización (IBC) debe ser sobre el 70% de ese salario» |
@@ -140,5 +148,6 @@ Oficial 51.736 de 15-jul-2021, y la ley «empezará a regir a partir de la fecha
 | `salario_minimo_proporcional` | 1990-12-28 | horas_efectivamente_trabajadas | Código Sustantivo del Trabajo | **verificado** | 2026-11-11 | [texto](https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=199983) «en proporción al número de horas efectivamente trabajadas» |
 | `tope_horas_extra` | 1991-01-01 | diario: 2; semanal: 12; sectores_exceptuados: … | Ley 50 de 1990 | **verificado** | 2026-11-16 | [texto](https://normativa.colpensiones.gov.co/compilacion/docs/ley_0050_1990.htm) «podrán exceder de dos (2) horas diarias y doce (12) semanales» |
 | `tope_horas_extra` | 2025-06-25 | diario: 2; semanal: 12; sectores_exceptuados: … | Ley 2466 de 2025 | **verificado** | 2026-11-11 | [texto](https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=260676) «En ningún caso las horas extras de trabajo, diurnas o nocturnas, podrán exceder de dos (2) horas diarias y doce (12) semanales.» |
+| `uvt` | 2026-01-01 | 52374 | Resolución DIAN 000238 de 2025 | **verificado** | 2026-11-24 | [texto](https://gestornormativo.creg.gov.co/gestor/entorno/docs/resolucion_dian_0238_2025.htm) «Fijar en cincuenta y dos mil trescientos setenta y cuatro pesos ($52.374) el valor de la Unidad de Valor Tributario -UVT que regirá durante el año 2026» |
 | `vacaciones_base_excluye` | 1954-01-01 | trabajo_dominical_festivo, horas_extra | Código Sustantivo del Trabajo | **verificado** | 2026-11-11 | [texto](https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=199983) (paráfrasis) |
 | `vacaciones_compensacion_proporcional` | 2005-11-10 | True | Ley 995 de 2005 | **verificado** | 2026-11-24 | [texto](https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=18192) «tendrán derecho a que estas se les reconozcan y compensen en dinero proporcionalmente por el tiempo efectivamente trabajado» |

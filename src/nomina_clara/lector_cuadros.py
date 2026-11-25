@@ -42,8 +42,11 @@ SINONIMOS = {
     "salario_mensual": {"salario", "salario mensual", "salario_mensual", "sueldo", "salario base"},
     "jornada_semanal": {"jornada", "jornada semanal", "jornada_semanal", "horas semanales", "horas pactadas"},
     "sector": {"sector"},
+    "dia_descanso": {"dia descanso", "dia de descanso", "dia_descanso", "descanso semanal", "dia de descanso pactado"},
     "nota": {"nota", "notas", "observacion", "observaciones", "comentario"},
 }
+DIAS = {"lunes": 0, "lun": 0, "martes": 1, "mar": 1, "miercoles": 2, "mie": 2, "jueves": 3, "jue": 3,
+        "viernes": 4, "vie": 4, "sabado": 5, "sab": 5, "domingo": 6, "dom": 6}
 DESCANSO = {"", "d", "descanso", "libre", "-", "x", "off", "compensatorio", "vacaciones", "l"}
 
 
@@ -64,6 +67,7 @@ class DatosEmpleado:
     salario_mensual: float | None = None
     jornada_semanal: float | None = None
     sector: str | None = None
+    dia_descanso: int | None = None      # 0 = lunes ... 6 = domingo; None = domingo (no pactado)
 
 
 @dataclass
@@ -392,6 +396,15 @@ def _datos_empleado(c: Cuadro, emp: str, val, celda, n: int) -> None:
             c.problemas.append(Problema(n, celda("sector"), f"Sector '{v}' no reconocido (seguridad, salud o vacío)", False))
             s = None
         d.sector = d.sector or s
+    v = val("dia_descanso")
+    if v not in (None, "") and _norm(v):
+        s = _norm(v).rstrip(".")
+        if s not in DIAS:
+            c.problemas.append(Problema(n, celda("dia_descanso"), f"Día de descanso '{v}' no reconocido (lunes a domingo)", True))
+        elif d.dia_descanso is not None and d.dia_descanso != DIAS[s]:
+            c.problemas.append(Problema(n, celda("dia_descanso"), f"{emp}: día de descanso distinto del anterior; se usa el primero", False))
+        else:
+            d.dia_descanso = DIAS[s]
 
 
 _RANGO = re.compile(r"^(.+?)\s*[-–—]\s*(.+)$|^(.+?)\s+(?:a|al|hasta)\s+(.+)$")
@@ -449,16 +462,15 @@ def _leer_cuadro(filas, inicio, mapa, fechas_cab) -> Cuadro:
                     break
                 t, cruza = _turno(fecha, ent, sal)
                 _agregar(c, emp, t, n, ref, cruza)
-    for campo in ("salario_mensual", "jornada_semanal", "sector"):
-        if campo in mapa:
-            for i in range(inicio + 1, len(filas)):
-                f = filas[i]
-                if not any(_norm(x) for x in f) or j_emp >= len(f) or not _norm(f[j_emp]):
-                    continue
-                emp = nombres.por_clave.get(_clave_empleado(re.sub(r"\s+", " ", str(f[j_emp]).strip())))
-                if emp:
-                    _datos_empleado(c, emp, lambda k, f=f: f[mapa[k]] if k in mapa and mapa[k] < len(f) else None,
-                                    lambda k, n=i + 1: f"{col_letra(mapa[k])}{n}", i + 1)
+    if any(campo in mapa for campo in ("salario_mensual", "jornada_semanal", "sector", "dia_descanso")):
+        for i in range(inicio + 1, len(filas)):
+            f = filas[i]
+            if not any(_norm(x) for x in f) or j_emp >= len(f) or not _norm(f[j_emp]):
+                continue
+            emp = nombres.por_clave.get(_clave_empleado(re.sub(r"\s+", " ", str(f[j_emp]).strip())))
+            if emp:
+                _datos_empleado(c, emp, lambda k, f=f: f[mapa[k]] if k in mapa and mapa[k] < len(f) else None,
+                                lambda k, n=i + 1: f"{col_letra(mapa[k])}{n}", i + 1)
     return c
 
 

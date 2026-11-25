@@ -19,6 +19,7 @@ salen de su equipo: la página web lee el archivo en el navegador.
 | `salario_mensual` | no | salario básico mensual, en la primera fila de la persona | `1750905` o `1.750.905` |
 | `jornada_semanal` | no | horas pactadas si es tiempo parcial; vacío = jornada máxima legal | `24` |
 | `sector` | no | `seguridad` o `salud` (exceptuados de los topes de extras); vacío = general | `seguridad` |
+| `dia_descanso` | no | día de descanso pactado **por escrito** si no es el domingo (CST art. 179, par. 3): `lunes` a `domingo` o `lun`…`dom`; vacío = domingo. Ese día lleva el recargo y el domingo no festivo es ordinario | `miércoles` |
 | `nota` | no | texto libre; no se usa | |
 
 Los encabezados se reconocen sin importar mayúsculas, tildes ni espacios, y con sinónimos:
@@ -32,7 +33,7 @@ Los encabezados se reconocen sin importar mayúsculas, tildes ni espacios, y con
 | Cajera 1 | 8-12 / 14-18 | 8am-2pm | |
 
 Celda vacía, `D`, `descanso`, `libre`, `L`, `-` o `X` = no trabaja. Dos turnos en un día se separan con
-`/`. También pueden ir las columnas `salario`, `jornada` y `sector`.
+`/`. También pueden ir las columnas `salario`, `jornada`, `sector` y `día de descanso`.
 
 ## Qué revisa el lector
 
@@ -49,6 +50,7 @@ Cada problema dice **fila y celda** como en Excel (`fila 5, celda C5`).
 | Fila repetida | aviso | se cuenta una vez |
 | Mismo nombre con otra escritura (`José Pérez`, `jose  perez`) | aviso | se tratan como la misma persona |
 | Salario distinto en dos filas de la misma persona | aviso | se usa el primero |
+| Día de descanso que no es un día de la semana (`Funday`) | error | la persona descansa el domingo |
 | Fecha repetida en el encabezado del cuadro | aviso | se suman los turnos de las dos columnas |
 | Archivo `.xls` (Excel 97-2003) | error | guárdelo como `.xlsx` o `.csv` |
 

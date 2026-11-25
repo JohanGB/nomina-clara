@@ -90,6 +90,7 @@ input[type=file] { font-size: 16px; width: 100%; padding: 14px 0; }
 .veredicto { padding: 18px 16px; border-radius: var(--radio); font-size: 18px; font-weight: 600; }
 .veredicto.bien { background: var(--bien-fondo); }
 .veredicto.falta { background: var(--alerta-fondo); color: var(--alerta); }
+.veredicto.revisar { background: #fff8db; color: #6b5200; }
 .renglon { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--linea); }
 .renglon:first-child { border-top: 0; }
 .renglon .valor { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }

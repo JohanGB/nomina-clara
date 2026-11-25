@@ -157,6 +157,29 @@ def test_trabajador_sin_horas_especiales_y_sin_pagado(pagina):
     assert pg.locator("#veredicto").count() == 0
 
 
+def test_trabajador_con_retencion_en_la_fuente(pagina):
+    # 15.000.000 al mes: el neto sin retención es 6.825.000 y el tope de retención del mes 1.190.532.
+    # Le pagan 6.230.000: la diferencia cabe en la retención, así que la página no dice «falta».
+    pg = pagina
+    pg.click("[data-flujo=trabajador]")
+    pg.fill("#campo-salario", "15000000")
+    siguiente(pg)
+    pg.select_option("#campo-quincena", "2026-11-2")
+    siguiente(pg)
+    pg.check("input[value=no]")
+    siguiente(pg)
+    pg.fill("#campo-pagado", "6.230.000")
+    siguiente(pg)
+    pg.wait_for_selector("#resultado", timeout=60_000)
+    esperado = web_api.revisar_quincena({"salario_mensual": 15_000_000, "anio": 2026, "mes": 11, "quincena": 2,
+                                         "pagado": 6_230_000})
+    assert esperado["veredicto"] == "revisar"
+    assert pg.get_attribute("#veredicto", "data-veredicto") == "revisar"
+    assert "1.190.532" in pg.inner_text("#veredicto")
+    assert valor(pg, "#retencion .renglon[data-concepto]") == pytest.approx(esperado["retencion"]["tope_mes"], abs=0.01)
+    sin_desborde(pg)
+
+
 def test_validacion_una_pregunta_por_pantalla(pagina):
     pg = pagina
     pg.click("[data-flujo=trabajador]")
