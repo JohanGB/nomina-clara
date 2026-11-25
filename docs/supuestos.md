@@ -58,10 +58,17 @@ y las decisiones en [decisiones.md](decisiones.md).
 | S31 | En una quincena la retención puede ir de 0 al tope del mes (D-T2) | `web_api.revisar_quincena` |
 | S32 | Con día de descanso pactado, la «semana siguiente» del compensatorio sigue siendo de lunes a domingo | `compensatorio.py` |
 
+## Supuestos nuevos (v1.2, OCR)
+
+| # | Supuesto | Dónde |
+|---|---|---|
+| S33 | En una foto, una celda de turno con un solo trazo es un descanso «D» (se marca dudosa) | `ocr_cuadros.py` |
+| S34 | Las columnas del encabezado son días seguidos; una fecha ilegible se completa con la secuencia (y se marca) | `ocr_cuadros.py` |
+
 ## Pendientes (orden previsto)
 1. Verificar a mano las reglas `por_verificar` (lista en verificacion_reglas.md).
 2. ~~Trabajo doméstico, aprendices, salario integral~~ (hecho en v1.0).
 3. Jornada de 36 h en turnos sucesivos, día de descanso distinto al domingo (art. 179, par. 3) y empleador que se acoge al 100 % dominical.
 4. Optimizador de turnos: cumplir la ley al menor costo (programación entera).
-5. Lectura de cuadros de turnos desde Excel o foto.
+5. ~~Lectura de cuadros de turnos desde Excel o foto~~ (Excel y CSV en v1.0; foto como borrador para revisar en v1.2).
 6. Vista simple del trabajador ("¿me pagaron bien?").

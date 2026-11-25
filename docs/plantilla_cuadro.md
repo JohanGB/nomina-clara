@@ -58,9 +58,10 @@ Lo leído (`Cuadro.turnos`) va directo al motor: `liquidar_turnos`, `alertas_leg
 `descanso_compensatorio`. Los topes legales (2 h diarias, 12 h semanales, descanso) los revisa el motor,
 no el lector.
 
-## Fotos del cuadro (OCR): no incluido
+## Fotos del cuadro (OCR): borrador para revisar
 
-La lectura de fotos con Tesseract no se hizo en v1.0: Tesseract no está instalado en el equipo de
-desarrollo y el tiempo se dedicó a la interfaz y a las pruebas. No hay cifras de precisión. Si se
-agrega, debe pasar por una cola de revisión humana antes de calcular nada y medirse contra cuadros
-construidos con su resultado conocido.
+Desde v1.2, `python -m nomina_clara.ocr_cuadros foto.jpg` lee la foto de un cuadro **con bordes** en
+el formato 2 (una fila por persona, una columna por día). Deja un CSV para corregir contra la foto y
+la lista de celdas dudosas. El CSV corregido se carga como cualquier cuadro. No lee letra a mano de
+forma confiable ni tablas sin líneas, y no está en la página web. Cómo funciona, cuánto acierta y qué
+no se midió: [ocr.md](ocr.md).

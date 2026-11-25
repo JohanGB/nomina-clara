@@ -1,6 +1,6 @@
 [project]
 name = "nomina-clara"
-version = "1.1.0"
+version = "1.2.0"
 description = "Nómina colombiana con cada peso explicado: recargos, costo, quincena, liquidación y cuadros de turnos (no es asesoría jurídica)"
 requires-python = ">=3.10"
 dependencies = ["holidays>=0.108", "pyyaml>=6"]
@@ -9,6 +9,7 @@ optimizador = ["pulp>=2.7"]
 excel = ["openpyxl>=3.1"]
 dev = ["pytest", "hypothesis", "pulp>=2.7", "openpyxl>=3.1"]
 e2e = ["playwright>=1.40"]
+ocr = ["opencv-python-headless>=4.8", "numpy>=1.24", "pillow>=10"]
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 markers = ["e2e: pruebas de extremo a extremo en el navegador (Playwright; necesitan red para Pyodide)"]

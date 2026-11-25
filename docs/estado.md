@@ -1,7 +1,7 @@
 # Estado del cierre v0.3 → v1.0
 
 Lista viva. Si la sesión se corta, la siguiente retoma desde la primera casilla sin marcar.
-Un commit por tarea (sin push). Última actualización: 2026-11-24.
+Un commit por tarea (sin push). Última actualización: 2026-11-25.
 
 ## Tareas
 
@@ -23,7 +23,7 @@ Un commit por tarea (sin push). Última actualización: 2026-11-24.
 - [x] **4. Lectura de cuadros de turnos**: `lector_cuadros.py` (CSV y .xlsx, formato por filas y formato cuadro),
   plantillas en `web/plantillas/`, documentación en `docs/plantilla_cuadro.md`. Errores con fila y celda; cruces de
   medianoche, repetidos, nombres con otra escritura y solapes. 32 pruebas (1 por propiedades).
-  **OCR de fotos: no hecho** (Tesseract no instalado; sin cifras de precisión). Documentado, no se promociona.
+  OCR de fotos: hecho aparte en la Tarea 9 (v1.2, solo consola).
 - [x] **5. Interfaz**: página estática en `web/` (Pyodide 0.29.5 en un Web Worker; primero celular; una pregunta
   por pantalla; aviso «no es asesoría» con enlace al CST). Tres flujos: empleador (cuadro → recargos, alertas, costo
   con citas), trabajador («¿me pagaron bien?») y liquidación. `web_api.py`, `web/construir.py` (holidays recortado
@@ -57,7 +57,19 @@ Un commit por tarea (sin push). Última actualización: 2026-11-24.
   (4 versiones, verificadas): **63 de 67**. Corregido de paso: el lector procesaba los datos de cada
   persona una vez por columna opcional (avisos repetidos). Siguen sin modelar: 36 h sucesivas, 100 %
   dominical voluntario y cotización del art. 34.
-- [ ] **9. OCR de fotos de cuadros** (Tesseract 5.4 instalado el 2026-11-24): en curso.
+- [x] **9. OCR de fotos de cuadros (v1.2)** (2026-11-25): `ocr_cuadros.py` lee la foto de un cuadro
+  impreso **con bordes** (OpenCV + Tesseract 5.4) y deja un CSV para revisar a mano, con la lista de
+  celdas dudosas; nada se calcula directo de la foto (D-T5). Se midió con cuadros sintéticos
+  (`ocr_sintetico.py`), 50 fotos por nivel, en semillas que no se usaron para ajustar el método. La
+  primera medición (5000–5049) encontró 11 turnos mal leídos sin marcar en `foto_dificil`. 5 eran
+  celdas `22:00-06:00` leídas como vacías: se corrigió el filtro de restos de línea y se añadió una
+  prueba. Los otros 6 eran un 5 leído como 6, con las dos lecturas de acuerdo: no se corrigió. En la
+  medición final (7000–7049, semillas nuevas) hubo **0** turnos y **0** fechas mal sin marcar en
+  `escaneo` y en `foto`, y **3 de 2811** turnos en `foto_dificil` (0,1 %, un 5 leído como 6 u 8).
+  Las 150 cuadrículas salieron bien. Son fotos sintéticas: una cota superior. **No se midió** la letra
+  a mano, las fotos reales ni las tablas sin bordes (estas últimas no se leen). **No está en la página
+  web.** Detalle en `ocr.md`. 195 pruebas sin navegador + 3 xfail; 204 + 3 xfail con navegador.
+  Etiqueta `v1.2.0`. **Sin push.**
 
 ## Hallazgos de la sesión del 2026-11-16 (no documentada hasta hoy)
 

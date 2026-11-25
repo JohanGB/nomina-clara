@@ -10,7 +10,7 @@ desde cuándo rige, de qué norma sale y si esa regla ya se contrastó con el te
 > real, lea el texto oficial ([Código Sustantivo del Trabajo](http://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html))
 > o consulte a un abogado laboral.
 
-Versión **1.1.0** (24-nov-2026). **63 de 67** versiones de reglas verificadas contra la fuente primaria.
+Versión **1.2.0** (25-nov-2026). **63 de 67** versiones de reglas verificadas contra la fuente primaria.
 
 ## Cómo correrlo
 
@@ -29,12 +29,15 @@ descarga el código de Pyodide, desde jsDelivr.
 - Ejemplos de consola: `python ejemplos/rotativo_noviembre.py`, `ejemplos/tiempo_parcial_dominicales.py`,
   `ejemplos/liquidacion_despido.py`.
 - Optimizador de turnos: `python -m nomina_clara.optimizador 16 4` (16 personas, 4 semanas).
+- Foto de un cuadro → CSV para revisar: `pip install -e ".[ocr]"`, instalar Tesseract 5 y
+  `python -m nomina_clara.ocr_cuadros foto.jpg` ([ocr.md](docs/ocr.md)).
 
 ## Qué hace
 
 | Para | Qué | Dónde |
 |---|---|---|
 | Empleador | Carga un cuadro de turnos (Excel o CSV) → recargos, alertas legales y costo total por persona, cada peso con su cita. Acepta un día de descanso pactado distinto al domingo (CST art. 179, par. 3) | página, `lector_cuadros.py`, `turnos.py`, `costo_empleador.py` |
+| Empleador | Lee la foto de un cuadro impreso con bordes y deja un CSV para revisar, con las celdas dudosas marcadas (no se calcula directo de la foto) | `ocr_cuadros.py` (Tesseract) |
 | Empleador | Arma el cuadro más barato que cubre la demanda y cumple jornada, topes de extras, descanso y compensatorios | `optimizador.py` (PuLP + CBC) |
 | Trabajador | «¿Me pagaron bien esta quincena?» con salario, quincena, horas especiales y lo recibido; estima el tope de la retención en la fuente para no confundirla con un faltante | página, `web_api.revisar_quincena`, `retencion.py` |
 | Ambos | Liquidación: cesantías, intereses, prima, vacaciones e indemnización | página, `liquidacion.py` |
@@ -136,7 +139,8 @@ Detalle, motivos de lo pendiente y enlaces en [docs/verificacion_reglas.md](docs
 [Estado del cierre](docs/estado.md) · [Verificación de reglas](docs/verificacion_reglas.md) ·
 [Casos validados a mano](docs/casos_validados.md) · [Supuestos](docs/supuestos.md) ·
 [Decisiones](docs/decisiones.md) · [Optimizador](docs/optimizador.md) ·
-[Plantilla del cuadro](docs/plantilla_cuadro.md) · [Uso de IA](docs/uso_de_ia.md)
+[Plantilla del cuadro](docs/plantilla_cuadro.md) · [Fotos del cuadro (OCR)](docs/ocr.md) ·
+[Uso de IA](docs/uso_de_ia.md)
 
 **Privacidad.** Los casos de prueba son construidos (no hay desprendibles reales). Use códigos en vez de
 nombres en los cuadros. La página no envía datos a ningún servidor; una prueba lo comprueba.
@@ -154,7 +158,7 @@ from and whether it was checked against the official text.
 > **This is not legal advice.** It is an educational tool. Every value cites its legal source; read the
 > official text or ask a labor lawyer before relying on it.
 
-Version **1.1.0**. **63 de 67** rule versions verified against primary sources.
+Version **1.2.0**. **63 de 67** rule versions verified against primary sources.
 
 ### Run it
 
@@ -172,7 +176,9 @@ and network access; skip them with `-m "not e2e"`).
 - **Employer:** upload a shift roster (Excel/CSV, tolerant reader with row and cell errors) to get
   surcharges, legal alerts and total cost per person, each peso with its citation. An integer-programming
   optimizer (PuLP + CBC) builds the cheapest roster that covers demand and meets hours, overtime caps,
-  weekly rest and compensatory rest. Every roster it returns is re-checked by the engine.
+  weekly rest and compensatory rest. Every roster it returns is re-checked by the engine. A command-line
+  OCR tool (Tesseract) turns a photo of a printed roster with gridlines into a CSV to review by hand, with
+  doubtful cells flagged; nothing is computed straight from the photo (`docs/ocr.md`).
 - **Worker:** "Was I paid correctly this fortnight?" with a few inputs. It estimates the maximum income-tax
   withholding so that a withheld amount is not reported as underpayment.
 - **Settlement:** severance (cesantías), interest, service bonus, vacation pay and dismissal indemnity.

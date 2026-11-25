@@ -155,6 +155,15 @@ Ningún valor legal **verificado** resultó distinto del que tenía v0.1: 19 h d
   `dia_descanso_pactado` limita los días: sábado o domingo desde la Ley 789 de 2002, cualquiera desde la
   Ley 2466 de 2025. El optimizador sigue suponiendo el domingo (no modelado allí).
 
+## v1.2 · Fotos de cuadros de turnos (25-nov-2026)
+
+- **D-T5. OCR como borrador, no como entrada** (`ocr_cuadros.py`, `docs/ocr.md`). La foto produce un CSV
+  para revisar y la lista de celdas dudosas; nada se calcula directo desde la foto. Se optimiza el
+  **error silencioso** (celda mal leída y no marcada), no la tasa de aciertos: se prefiere marcar de más.
+  Por eso hay doble lectura de los turnos, cotejo de las fechas con la secuencia de días y conteo de
+  trazos. Tesseract se llama como programa (sin `pytesseract`) y las pruebas de imagen se saltan si no
+  está. No va en la página: tesseract.js pesa unos 10 MB más y la medición no cubre letra a mano.
+
 ## Decisiones del autor (2026-11-24)
 
 Planteadas y cerradas el 2026-11-24: A1 y A2 las decidió el autor; A3 y A4 las resolvió el texto
