@@ -63,6 +63,8 @@ Ningún valor legal **verificado** resultó distinto del que tenía v0.1: 19 h d
   par. 1, con remisión a la Ley 2381 de 2024; no se halló decreto que lo reglamente); el Piso de Protección
   Social (inexequible desde el 20-jun-2023, C-276 de 2021); el redondeo del IBC al peso o al
   múltiplo que exija la planilla PILA.
+  Qué calcula hoy el motor en cinco de estos casos, frente a lo que pide la ley: [no_modelado.md](no_modelado.md)
+  (sondeo del 2026-11-24, con pruebas `xfail` en `tests/test_no_modelado.py`).
 - **D9. Rendimiento.** `regla()` usa caché; un mes de turnos de un trabajador se liquida en
   milisegundos. La suite completa (v1.0, con el optimizador) corre en unos 25 s en el portátil de
   referencia (8 GB, i3-1115G4); el grueso es el optimizador, que se verifica minuto a minuto con el motor.
