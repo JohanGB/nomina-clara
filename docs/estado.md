@@ -71,6 +71,10 @@ Un commit por tarea (sin push). Última actualización: 2026-11-25.
   web.** Detalle en `ocr.md`. 195 pruebas sin navegador + 3 xfail; 204 + 3 xfail con navegador.
   Etiqueta `v1.2.0`. **Sin push.**
 
+- [x] **10. Publicación en GitHub** (2026-12-19): se unió este historial con el de la v0.3 publicada, sin
+  reescribir ninguno de los dos. Se conservan la licencia MIT, las insignias y el enlace al portafolio. Los
+  «sin push» de arriba describen el estado de cada tarea en su fecha.
+
 ## Hallazgos de la sesión del 2026-11-16 (no documentada hasta hoy)
 
 Esa sesión verificó en el YAML varias reglas con el navegador (Senado, normograma de Colpensiones,

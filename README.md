@@ -1,6 +1,8 @@
 # Nómina Clara
 
-**Español** · [English below](#english)
+**Español** · [English below](#english) · [Ficha en el portafolio](https://johangb.github.io/proyectos/nomina-clara.html)
+
+![pruebas](https://github.com/JohanGB/nomina-clara/actions/workflows/pruebas.yml/badge.svg) ![Python](https://img.shields.io/badge/python-3.10%2B-3776AB) ![Licencia](https://img.shields.io/badge/licencia-MIT-green)
 
 Calcula recargos, horas extra, descansos compensatorios, el costo laboral total, la quincena del
 trabajador y la liquidación del contrato en Colombia, **con cada peso explicado**: qué regla se aplicó,
@@ -70,6 +72,8 @@ flowchart LR
 **Reglas como datos.** Ningún valor legal está escrito en Python: todo está en
 `src/nomina_clara/reglas/parametros.yaml`, con vigencia (`desde`), fuente y estado. `verificado` exige
 la URL del texto oficial, la fecha de consulta y una cita textual. El cargador rechaza lo que no cumpla.
+Algunas se leyeron en compilaciones institucionales (Senado, Función Pública, Colpensiones), no en el
+Diario Oficial; el detalle está en [docs/verificacion_reglas.md](docs/verificacion_reglas.md).
 
 ## Tabla de reglas
 
@@ -158,7 +162,7 @@ from and whether it was checked against the official text.
 > **This is not legal advice.** It is an educational tool. Every value cites its legal source; read the
 > official text or ask a labor lawyer before relying on it.
 
-Version **1.2.0**. **63 de 67** rule versions verified against primary sources.
+Version **1.2.0**. **63 of 67** rule versions verified against primary sources.
 
 ### Run it
 
@@ -193,4 +197,7 @@ The rules table above (in Spanish) lists every rule and whether it is `verificad
 official text) or `por_verificar` (with the reason). See `docs/` for assumptions, decisions and
 hand-validated cases.
 
-License and data: test cases are synthetic. Use codes instead of real names in rosters.
+Data: test cases are synthetic. Use codes instead of real names in rosters.
+
+---
+Proyecto personal de portafolio de **Johan Esteban García Bautista** · Licencia [MIT](LICENSE)
