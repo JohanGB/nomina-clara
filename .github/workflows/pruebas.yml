@@ -2,6 +2,7 @@ name: pruebas
 
 on:
   push:
+    branches: ["**"]  # las etiquetas no: su commit ya se probó en la rama
   pull_request:
 
 permissions:
