@@ -21,7 +21,7 @@ from __future__ import annotations
 import datetime as dt
 
 from .costo_empleador import (Rubro, exonerado, redondear, rubros_aportes, rubros_provisiones)
-from .reglas_motor import regla
+from .reglas_motor import aviso_valores_anuales, regla
 from .tiempo_parcial import costo_mensual_tiempo_parcial
 from .turnos import Linea, Turno, alertas_legales, liquidar_turnos, validar_turnos
 
@@ -89,7 +89,8 @@ def costo_mensual_domestico(
     cita_especie = validar_especie(fecha, salario_efectivo, salario_especie)
     total = salario_efectivo + salario_especie
     ce = regla("domestico_contrato_escrito", fecha)
-    alertas = [f"El contrato debe constar por escrito y registrarse en la PILA [{ce.cita()}]"]
+    alertas = [*aviso_valores_anuales(fecha),
+               f"El contrato debe constar por escrito y registrarse en la PILA [{ce.cita()}]"]
 
     if modalidad == "por_dias":
         if horas_semanales is None:

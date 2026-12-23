@@ -33,6 +33,8 @@ def retencion_mensual(fecha: dt.date, pago_laboral_mes: float, aportes_obligator
     if pago_laboral_mes < 0 or aportes_obligatorios_mes < 0:
         raise ValueError("Los valores no pueden ser negativos")
     uvt = regla("uvt", fecha)
+    if uvt.desde.year != fecha.year:     # cada resolución fija la UVT de un solo año
+        raise ValueError(f"No hay UVT de {fecha.year} en las reglas")
     r = regla("retencion_salarios", fecha)
     v = r.valor
     neto = max(pago_laboral_mes - aportes_obligatorios_mes, 0.0)

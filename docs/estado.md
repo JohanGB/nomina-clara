@@ -1,7 +1,7 @@
 # Estado del cierre v0.3 → v1.0
 
 Lista viva. Si la sesión se corta, la siguiente retoma desde la primera casilla sin marcar.
-Un commit por tarea (sin push). Última actualización: 2026-11-25.
+Un commit por tarea (sin push). Última actualización: 2026-12-22.
 
 ## Tareas
 
@@ -74,6 +74,20 @@ Un commit por tarea (sin push). Última actualización: 2026-11-25.
 - [x] **10. Publicación en GitHub** (2026-12-19): se unió este historial con el de la v0.3 publicada, sin
   reescribir ninguno de los dos. Se conservan la licencia MIT, las insignias y el enlace al portafolio. Los
   «sin push» de arriba describen el estado de cada tarea en su fecha.
+
+- [x] **11. Cambio de año** (2026-12-22): el 1 de enero el motor habría seguido con el salario mínimo, el
+  auxilio y la UVT de 2026, citados como «verificados» y sin decir nada. Ahora avisa en los tres flujos (y en
+  doméstico) cuando faltan los valores del año, y no estima la retención con una UVT de otro año.
+  5 pruebas nuevas (`test_valores_anuales.py`).
+
+## Pendiente con fecha
+
+- **Valores de 2027:** al 22-dic-2026 el salario mínimo y el auxilio están acordados, pero sin decreto, y la UVT solo
+  tiene proyecto de resolución. No se cargan hasta leer el texto oficial. Son tres entradas en
+  `parametros.yaml` (`salario_minimo`, `auxilio_transporte`, `uvt`) y `python -m nomina_clara.tabla_reglas`.
+- **1-jul-2027:** el recargo dominical pasa a 100 %; ya está en las reglas.
+- Las 4 reglas `por_verificar` no se cierran buscando más: dos son convenciones sin norma, una es
+  histórica (anterior a julio de 2025) y en la cuarta los textos leídos no resuelven la duda.
 
 ## Hallazgos de la sesión del 2026-11-16 (no documentada hasta hoy)
 
