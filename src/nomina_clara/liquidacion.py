@@ -30,7 +30,7 @@ import statistics
 from dataclasses import dataclass, field
 
 from .costo_empleador import Rubro
-from .reglas_motor import regla
+from .reglas_motor import aviso_valores_anuales, regla
 
 TIPOS = {"indefinido", "fijo", "obra_labor"}
 MOTIVOS_SIN_INDEMNIZACION = {"renuncia", "justa_causa", "mutuo_acuerdo", "vencimiento_plazo", "fin_obra"}
@@ -173,7 +173,7 @@ def liquidar(c: Contrato) -> Liquidacion:
     conv = regla("convencion_dias_comerciales", f)
     anio = conv.valor["dias_anio"]
     rubros: list[Rubro] = []
-    alertas: list[str] = []
+    alertas: list[str] = aviso_valores_anuales(f)
     supuestos = [f"Días contados con año de {anio} y meses de {conv.valor['dias_mes']} [{conv.cita()}]"]
     servicio = dias_360(c.fecha_ingreso, f)
 

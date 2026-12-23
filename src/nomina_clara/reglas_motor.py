@@ -121,6 +121,23 @@ def _regla(nombre: str, fecha: dt.date) -> Regla:
     return vigente
 
 
+def aviso_valores_anuales(fecha: dt.date) -> list[str]:
+    """Avisa si el salario mínimo o el auxilio de transporte del año de `fecha` aún no están en las reglas.
+
+    Se fijan por decreto cada año. Sin este aviso, el 1 de enero el motor seguiría con los del año
+    anterior, citados como verificados. Lista vacía si todo está al día.
+    """
+    viejas = [(texto, regla(nombre, fecha).desde.year)
+              for nombre, texto in (("salario_minimo", "el salario mínimo"),
+                                    ("auxilio_transporte", "el auxilio de transporte"))
+              if regla(nombre, fecha).desde.year < fecha.year]
+    if not viejas:
+        return []
+    cuales = " y ".join(texto for texto, _ in viejas)
+    return [f"ATENCIÓN: las reglas aún no tienen {cuales} de {fecha.year}. Se usó el valor de {viejas[0][1]}, así que "
+            "este resultado no es definitivo: compárelo con el decreto del año."]
+
+
 @lru_cache(maxsize=32)
 def _festivos(anio: int) -> dict[dt.date, str]:
     """Festivos de Colombia (Ley 51 de 1983, traslado a lunes) según la librería `holidays`,

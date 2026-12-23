@@ -17,7 +17,7 @@ from .compensatorio import descanso_compensatorio
 from .costo_empleador import costo_mensual, total
 from .lector_cuadros import leer_bytes
 from .liquidacion import Contrato, FueraDeAlcance, liquidar
-from .reglas_motor import DIAS_SEMANA, es_dominical_o_festivo, regla, versiones
+from .reglas_motor import DIAS_SEMANA, aviso_valores_anuales, es_dominical_o_festivo, regla, versiones
 from .retencion import retencion_mensual
 from .tiempo_parcial import costo_mensual_tiempo_parcial, dias_laborados_en_mes
 from .turnos import Linea, Turno, alertas_descanso_semanal, alertas_legales, liquidar_turnos, total_recargos
@@ -140,6 +140,8 @@ def analizar_cuadro(contenido: bytes, nombre: str, salario_por_defecto: float | 
         avisos_generales.append("El cuadro abarca más de un mes: los recargos se suman y el costo se calcula como un "
                                 "solo mes, con las reglas vigentes en el último día del cuadro.")
     ok = [p for p in personas if "error" not in p]
+    if ok:
+        avisos_generales += aviso_valores_anuales(dt.date.fromisoformat(max(p["fecha_reglas"] for p in ok)))
     return {
         "formato": c.formato,
         "problemas": problemas,
@@ -236,7 +238,7 @@ def revisar_quincena(datos: dict) -> dict:
     aux = regla("auxilio_transporte", fin)
     tope = regla("auxilio_transporte_tope_smmlv", fin)
     fraccion = dias / conv.valor["dias_mes"]
-    alertas: list[str] = []
+    alertas: list[str] = aviso_valores_anuales(fin)
     if salario + 0.005 < smmlv.valor:
         alertas.append(f"El salario mensual {salario:,.0f} es menor que el mínimo {smmlv.valor:,.0f} a tiempo completo "
                        f"[{smmlv.cita()}]. Si trabaja tiempo parcial, el mínimo es proporcional (CST art. 147).")
