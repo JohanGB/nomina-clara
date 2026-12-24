@@ -4,6 +4,8 @@
 
 ![pruebas](https://github.com/JohanGB/nomina-clara/actions/workflows/pruebas.yml/badge.svg) ![Python](https://img.shields.io/badge/python-3.10%2B-3776AB) ![Licencia](https://img.shields.io/badge/licencia-MIT-green)
 
+[![La historia del proyecto: qué es, cómo funciona y a qué se llegó](docs/historia.png)](https://johangb.github.io/proyectos/nomina-clara.html)
+
 Calcula recargos, horas extra, descansos compensatorios, el costo laboral total, la quincena del
 trabajador y la liquidación del contrato en Colombia, **con cada peso explicado**: qué regla se aplicó,
 desde cuándo rige, de qué norma sale y si esa regla ya se contrastó con el texto oficial.
