@@ -4,6 +4,8 @@
 
 ![tests](https://github.com/JohanGB/nomina-clara/actions/workflows/pruebas.yml/badge.svg) ![Python](https://img.shields.io/badge/python-3.10%2B-3776AB) ![License](https://img.shields.io/badge/license-MIT-green)
 
+[![The story of the project: what it is, how it works and where it got to](docs/historia.en.png)](https://johangb.github.io/en/projects/nomina-clara.html)
+
 **Nómina Clara** computes Colombian payroll items (night, Sunday and holiday surcharges, overtime,
 compensatory rest, the employer's total cost, a worker's fortnight pay and the end-of-contract
 settlement) **explaining every peso**: which rule applied, since when it is in force, which law it comes
