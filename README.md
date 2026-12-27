@@ -14,7 +14,7 @@ desde cuándo rige, de qué norma sale y si esa regla ya se contrastó con el te
 > real, lea el texto oficial ([Código Sustantivo del Trabajo](http://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html))
 > o consulte a un abogado laboral.
 
-Versión **1.2.0** (25-nov-2026). **63 de 67** versiones de reglas verificadas contra la fuente primaria.
+Versión **1.2.0** (25-nov-2026). **65 de 69** versiones de reglas verificadas contra la fuente primaria.
 
 ## Cómo correrlo
 
@@ -164,7 +164,7 @@ from and whether it was checked against the official text.
 > **This is not legal advice.** It is an educational tool. Every value cites its legal source; read the
 > official text or ask a labor lawyer before relying on it.
 
-Version **1.2.0**. **63 of 67** rule versions verified against primary sources.
+Version **1.2.0**. **65 of 69** rule versions verified against primary sources.
 
 ### Run it
 

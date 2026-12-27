@@ -26,9 +26,9 @@ en Función Pública el 2026-11-24 y coincide; la Ley 1 de 1963 no tiene ficha p
 
 ## Resultado
 
-**63 de 67 versiones de reglas verificadas** (eran 20 de 41 en v0.2, 39 de 48 al empezar el cierre,
-56 de 63 en v1.0.0 y 59 de 63 tras la consulta a Gemini). De
-las 63, 13 son de la Tarea 2 (salario integral, aprendices, servicio doméstico y dotación; 11 verificadas) y
+**65 de 69 versiones de reglas verificadas** (eran 20 de 41 en v0.2, 39 de 48 al empezar el cierre,
+56 de 63 en v1.0.0, 59 de 63 tras la consulta a Gemini y 63 de 67 en v1.1). De
+las 63 de entonces, 13 son de la Tarea 2 (salario integral, aprendices, servicio doméstico y dotación; 11 verificadas) y
 1 de la Tarea 3 (descanso semanal de 24 h) y 1 de la Tarea 5 (descuentos al trabajador, Ley 100 arts. 20 y 27), ambas verificadas.
 En esta revisión pasaron a `verificado`: el inicio nocturno de 2017 y el tope original de horas extra
 (con la fecha corregida), el festivo de la Virgen de Chiquinquirá (fecha corregida; la demanda sigue en
@@ -55,6 +55,12 @@ Y cambió una fecha por decisión del autor: el inicio nocturno a las 7 p. m. ri
 el Senado; la tabla del art. 383 es una imagen y se leyó como tal) y `dia_descanso_pactado` (Ley 789 de
 2002, art. 26, par. 1, y CST art. 179, par. 3). Total: **63 de 67**.
 
+**Valores de 2027 (2026-12-26).** Entraron `salario_minimo` ($1.927.746, Decreto 1985 de 2026) y
+`auxilio_transporte` ($294.254, Decreto 1986 de 2026). Los PDF de Presidencia son escaneados y el lector no los
+abrió: el texto se leyó por medio de un buscador. En el auxilio, el extracto del artículo 1 se corta antes de la
+cifra, que se tomó de los considerandos. Al publicarse en un normograma conviene releerlos y anotar el Diario
+Oficial. La UVT de 2027 sigue sin resolución definitiva. Total: **65 de 69**.
+
 La **fecha de publicación de la Ley 2101 de 2021** quedó verificada el 2026-11-16 en el Senado: Diario
 Oficial 51.736 de 15-jul-2021, y la ley «empezará a regir a partir de la fecha de su publicación»
 (art. 8). Por eso los escalones de la jornada caen cada 15 de julio.
@@ -80,7 +86,7 @@ Oficial 51.736 de 15-jul-2021, y la ley «empezará a regir a partir de la fecha
 
 ## Tabla por regla
 
-**63 de 67** versiones de reglas verificadas contra el texto oficial.
+**65 de 69** versiones de reglas verificadas contra el texto oficial.
 
 | Regla | Desde | Valor | Norma | Estado | Consulta | Cita o motivo |
 |---|---|---|---|---|---|---|
@@ -91,6 +97,7 @@ Oficial 51.736 de 15-jul-2021, y la ley «empezará a regir a partir de la fecha
 | `aprendiz_parafiscales` | 2025-06-25 | lectiva: …; practica: …; base_cotizacion_smmlv: 1; prestaciones_cue… | Decreto 1072 de 2015 (Sección 3, Contrato de aprendizaje, reglamentaria de la Ley 2466 de 2025) | **verificado** | 2026-11-24 | [texto](https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=72173) «El empleador tiene la obligación de realizar los aportes parafiscales durante la fase práctica o durante toda la formación dual, y se le aplicara la exoneración de dichos aportes en los términos del artículo 114-1 del Estatuto Tributario.» |
 | `auxilio_transporte` | 2025-01-01 | 200000 | Decreto 1573 de 2024 | **verificado** | 2026-11-16 | [texto](https://normativa.colpensiones.gov.co/compilacion/docs/decreto_1573_2024.htm) «en la suma de doscientos mil ($200.000) pesos» |
 | `auxilio_transporte` | 2026-01-01 | 249095 | Decreto 1470 de 2025 | **verificado** | 2026-11-24 | [texto](https://sidn.ramajudicial.gov.co/SIDN//NORMATIVA/TEXTOS_COMPLETOS/5_DECRETOS/DECRETOS%202025/Decreto%201470%20de%202025.pdf) «que devengan hasta dos (2) veces el Salario Mínimo Legal Mensual Vigente, en la suma de doscientos cuarenta y nueve mil noventa y cinco pesos ($249.095)» |
+| `auxilio_transporte` | 2027-01-01 | 294254 | Decreto 1986 de 2026 | **verificado** | 2026-12-26 | [texto](https://dapre.presidencia.gov.co/normativa/normativa/DECRETO%20No.%201986%20DEL%2023%20DE%20DICIEMBRE%20DE%202026.pdf) «Fijar a partir del primero (1.°) de enero de 2027 el auxilio de transporte de los trabajadores particulares y de los servidores públicos que tengan derecho a él conforme al régimen aplicable y devenguen hasta dos (2) veces» |
 | `auxilio_transporte_en_base_prestaciones` | 1963-01-01 | cesantias: True; prima: True; vacaciones: False; ibc: False | Ley 1 de 1963 | **verificado** | 2026-11-11 | [texto](https://normativa.colpensiones.gov.co/compilacion/docs/ley_0001_1963.htm) «Considérase incorporado al salario, para todos los efectos de liquidación de prestaciones sociales, el auxilio de transporte» |
 | `auxilio_transporte_tiempo_parcial` | 1990-01-01 | proporcional_dias_laborados | Decreto 1258 de 1959 (transcrito en el Concepto 005171 de 2026 de Función Pública) | **verificado** | 2026-11-24 | [texto](https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=274217) «El auxilio de transporte se pagará únicamente en los días en que el trabajador preste sus servicios al respectivo patrono» |
 | `auxilio_transporte_tope_smmlv` | 1990-01-01 | 2 | Decreto 1470 de 2025 y Decreto 1573 de 2024 | **verificado** | 2026-11-16 | [texto](https://normativa.colpensiones.gov.co/compilacion/docs/decreto_1470_2025.htm) «que devengan hasta dos (2) veces el Salario Mínimo Legal Mensual Vigente» |
@@ -145,6 +152,7 @@ Oficial 51.736 de 15-jul-2021, y la ley «empezará a regir a partir de la fecha
 | `salario_integral_base_aportes` | 2003-01-01 | salud: 0.7; pension: 0.7; arl: 0.7 | UGPP, ABC Trabajadores dependientes que devengan salario integral (2026) | **verificado** | 2026-11-24 | [texto](https://www.ugpp.gov.co/wp-content/uploads/2026/02/ABC-Trabajadores-dependientes-que-devengan-salario-integral.pdf) «para el sistema de salud, pensión y riesgos laborales, el Ingreso Base de Cotización (IBC) debe ser sobre el 70% de ese salario» |
 | `salario_minimo` | 2025-01-01 | 1423500 | Decreto 1572 de 2024 | **verificado** | 2026-11-11 | [texto](https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=257156) «Fijar a partir del primero (1) de enero de 2025 como Salario Mínimo Legal Mensual ... ($1.423.500)» |
 | `salario_minimo` | 2026-01-01 | 1750905 | Decreto 1469 de 2025 | **verificado** | 2026-11-24 | [texto](https://sidn.ramajudicial.gov.co/SIDN//NORMATIVA/TEXTOS_COMPLETOS/5_DECRETOS/DECRETOS%202025/Decreto%201469%20de%202025.pdf) «Fijar a partir del primero (1º) de enero de 2026 como Salario Mínimo Legal Mensual, la suma de un millón setecientos cincuenta mil novecientos cinco pesos ($1.750.905)» |
+| `salario_minimo` | 2027-01-01 | 1927746 | Decreto 1985 de 2026 | **verificado** | 2026-12-26 | [texto](https://dapre.presidencia.gov.co/normativa/normativa/DECRETO%20No.%201985%20DEL%2023%20DE%20DICIEMBRE%20DE%202026.pdf) «Fijar a partir del primero (1.°) de enero de 2027 el salario mínimo mensual legal en la suma de UN MILLÓN NOVECIENTOS VEINTISIETE MIL SETECIENTOS CUARENTA Y SEIS PESOS ($1.927.746)» |
 | `salario_minimo_proporcional` | 1990-12-28 | horas_efectivamente_trabajadas | Código Sustantivo del Trabajo | **verificado** | 2026-11-11 | [texto](https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=199983) «en proporción al número de horas efectivamente trabajadas» |
 | `tope_horas_extra` | 1991-01-01 | diario: 2; semanal: 12; sectores_exceptuados: … | Ley 50 de 1990 | **verificado** | 2026-11-16 | [texto](https://normativa.colpensiones.gov.co/compilacion/docs/ley_0050_1990.htm) «podrán exceder de dos (2) horas diarias y doce (12) semanales» |
 | `tope_horas_extra` | 2025-06-25 | diario: 2; semanal: 12; sectores_exceptuados: … | Ley 2466 de 2025 | **verificado** | 2026-11-11 | [texto](https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=260676) «En ningún caso las horas extras de trabajo, diurnas o nocturnas, podrán exceder de dos (2) horas diarias y doce (12) semanales.» |
