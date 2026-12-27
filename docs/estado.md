@@ -80,11 +80,14 @@ Un commit por tarea (sin push). Última actualización: 2026-12-22.
   doméstico) cuando faltan los valores del año, y no estima la retención con una UVT de otro año.
   5 pruebas nuevas (`test_valores_anuales.py`).
 
+- [x] **12. Salario mínimo y auxilio de 2027** (2026-12-26): $1.927.746 y $294.254, Decretos 1985 y 1986 de 2026.
+  **65 de 69** versiones verificadas.
+
 ## Pendiente con fecha
 
-- **Valores de 2027:** al 22-dic-2026 el salario mínimo y el auxilio están acordados, pero sin decreto, y la UVT solo
-  tiene proyecto de resolución. No se cargan hasta leer el texto oficial. Son tres entradas en
-  `parametros.yaml` (`salario_minimo`, `auxilio_transporte`, `uvt`) y `python -m nomina_clara.tabla_reglas`.
+- **UVT de 2027:** al 26-dic-2026 la DIAN solo tiene el proyecto de resolución ($55.673). Se carga al salir la
+  definitiva, en `uvt` de `parametros.yaml`; mientras tanto el motor no estima la retención de 2027 y lo dice.
+- **Decretos 1985 y 1986 de 2026:** releerlos en un normograma y anotar el número del Diario Oficial.
 - **1-jul-2027:** el recargo dominical pasa a 100 %; ya está en las reglas.
 - Las 4 reglas `por_verificar` no se cierran buscando más: dos son convenciones sin norma, una es
   histórica (anterior a julio de 2025) y en la cuarta los textos leídos no resuelven la duda.

@@ -54,6 +54,19 @@ salario_minimo:
       - "https://normativa.colpensiones.gov.co/compilacion/docs/decreto_1469_2025.htm"
       - "https://normativa.colpensiones.gov.co/compilacion/docs/decreto_0159_2026.htm"
       - "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/97_JURISPRUDENCIA_RELACIONADA/11001-03-25-000-2026-00004-00%20(0004-2026).PDF"
+  - desde: 2027-01-01
+    valor: 1927746
+    fuente: "Decreto 1985 de 2026, art. 1"
+    estado: verificado
+    norma: "Decreto 1985 de 2026"
+    articulo: "1"
+    url: "https://dapre.presidencia.gov.co/normativa/normativa/DECRETO%20No.%201985%20DEL%2023%20DE%20DICIEMBRE%20DE%202026.pdf"
+    consultado: 2026-12-26
+    cita_textual: "Fijar a partir del primero (1.°) de enero de 2027 el salario mínimo mensual legal en la suma de UN MILLÓN NOVECIENTOS VEINTISIETE MIL SETECIENTOS CUARENTA Y SEIS PESOS ($1.927.746)"
+    nota: >-
+      Expedido el 23-dic-2026. Texto del PDF de Presidencia (DAPRE), leído por medio de un buscador
+      porque el archivo es escaneado y el lector no lo abrió. La derogatoria del Decreto 1469 de 2025 se
+      conoce por la prensa (El País). Falta anotar el número del Diario Oficial.
 
 auxilio_transporte:
   - desde: 2025-01-01
@@ -87,6 +100,21 @@ auxilio_transporte:
       - "https://normativa.colpensiones.gov.co/compilacion/docs/decreto_1470_2025.htm"
       - "https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?dt=S&i=191926"
       - "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=274217"
+  - desde: 2027-01-01
+    valor: 294254
+    fuente: "Decreto 1986 de 2026, art. 1"
+    estado: verificado
+    norma: "Decreto 1986 de 2026"
+    articulo: "1 (vigencia: art. 2)"
+    url: "https://dapre.presidencia.gov.co/normativa/normativa/DECRETO%20No.%201986%20DEL%2023%20DE%20DICIEMBRE%20DE%202026.pdf"
+    consultado: 2026-12-26
+    cita_textual: "Fijar a partir del primero (1.°) de enero de 2027 el auxilio de transporte de los trabajadores particulares y de los servidores públicos que tengan derecho a él conforme al régimen aplicable y devenguen hasta dos (2) veces"
+    nota: >-
+      Expedido el 23-dic-2026; rige desde el 1-ene-2027 y deroga el Decreto 1470 de 2025 (art. 2). Texto
+      del PDF de Presidencia (DAPRE), leído por medio de un buscador porque el archivo es escaneado y el
+      lector no lo abrió: el extracto del art. 1 se corta antes de la cifra, que se tomó de los
+      considerandos («un auxilio de transporte de $294.254 para 2027») y coincide con la prensa. Falta
+      anotar el número del Diario Oficial.
 
 # Tope de salario que da derecho al auxilio de transporte (en SMMLV).
 auxilio_transporte_tope_smmlv:

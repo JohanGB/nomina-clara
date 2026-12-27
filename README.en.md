@@ -14,7 +14,7 @@ from and whether it was checked against the official text.
 > **This is not legal advice.** It is an educational tool. Every value cites its legal source; read the
 > official text or ask a labor lawyer before relying on it.
 
-Version **1.2.0**. **63 of 67** rule versions verified against primary sources.
+Version **1.2.0**. **65 of 69** rule versions verified against primary sources.
 
 ## Run it
 
